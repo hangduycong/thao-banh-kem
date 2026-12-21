@@ -585,7 +585,8 @@ window.CONFIG = {
     { id: 'cuoi', name: 'Cưới hỏi' },
     { id: 'kyniem', name: 'Kỷ niệm' },
     { id: 'be', name: 'Cho bé' },
-    { id: 'me', name: 'Tặng mẹ' }
+    { id: 'me', name: 'Tặng mẹ' },
+    { id: 'thayco', name: 'Thầy cô' }
   ],
 
   categories: [
@@ -619,6 +620,16 @@ window.CONFIG = {
   // MẪU CÓ SẴN: CHỈ dùng ảnh bánh tiệm đã tự làm, để khách nhận đúng như ảnh.
   // tiers = số tầng (để gợi ý ảnh tham khảo khi tự thiết kế) · extra = phụ thu thêm vào giá size
   readyCakes: [
+    // Ảnh bánh thật của tiệm (extra: 0 = giá theo size, chưa phụ thu — tiệm chỉnh lại nếu cần)
+    { id: 'tm-hoa-cuc', name: 'Trứng muối chà bông, hoa cúc trắng', img: 'images/tm-hoa-cuc.jpg', imgs: ['images/tm-hoa-cuc.jpg', 'images/tm-hoa-cuc-2.jpg'], tiers: 1, occasion: 'sinhnhat', badge: 'Bán chạy', extra: 0 },
+    { id: 'tm-trai-tim-me', name: 'Trái tim trứng muối, mừng thọ mẹ', img: 'images/tm-trai-tim-me.jpg', tiers: 1, occasion: 'me', badge: 'Bán chạy', extra: 0 },
+    { id: 'tm-ky-niem', name: 'Trứng muối chà bông, topper cô dâu chú rể', img: 'images/tm-ky-niem.jpg', tiers: 1, occasion: 'kyniem', badge: 'Bán chạy', extra: 0 },
+    { id: 'tm-mo-cam', name: 'Trứng muối mơ cam, topper cô gái nón hoa', img: 'images/tm-mo-cam.jpg', tiers: 1, occasion: 'sinhnhat', badge: 'Bán chạy', extra: 0 },
+    { id: 'le-thanh-hon', name: 'Hoa hồng kem đỏ, topper vòm cưới', img: 'images/le-thanh-hon.jpg', tiers: 1, occasion: 'cuoi', extra: 0 },
+    { id: 'day-thang-be-gai', name: 'Đầy tháng bé gái, tông hồng', img: 'images/day-thang-be-gai.jpg', tiers: 1, occasion: 'be', extra: 0 },
+    { id: 'bo-hoa-me', name: 'Bó hoa kem trên nền sô-cô-la', img: 'images/bo-hoa-me.jpg', tiers: 1, occasion: 'me', extra: 0 },
+    { id: 'hoa-kem-thay-co', name: 'Hoa kem trắng hồng, tặng thầy cô', img: 'images/hoa-kem-thay-co.jpg', tiers: 1, occasion: 'thayco', extra: 0 },
+    { id: 'red-velvet', name: 'Red velvet, túi xách và giày cao gót', img: 'images/red-velvet.jpg', tiers: 1, occasion: 'sinhnhat', extra: 0 },
     { id: 'cuoi-hoa-hong', name: 'Cưới hoa hồng đỏ, topper vàng', img: 'images/hero-banh-cuoi.jpg', tiers: 1, occasion: 'cuoi', extra: 150000 },
     { id: 'trai-tim',      name: 'Trái tim hoa trắng, nhẫn cưới', img: 'images/mau-banh-trai-tim.jpg', tiers: 1, occasion: 'cuoi', extra: 120000 },
     { id: 'ky-niem',       name: 'Kỷ niệm ngày cưới, topper đen', img: 'images/mau-banh-ky-niem.jpg', tiers: 1, occasion: 'kyniem', extra: 130000 },
@@ -656,7 +667,7 @@ window.CONFIG = {
   ],
   flavors: [
     { name: 'Sữa tươi', color: '#FFF8EC' }, { name: 'Phô mai', color: '#F7E7B5' }, { name: 'Bắp phô mai', color: '#F6D978' },
-    { name: 'Sô-cô-la', color: '#5B3423' }, { name: 'Sữa tươi ít ngọt', color: '#FFFBF4' }
+    { name: 'Sô-cô-la', color: '#5B3423' }, { name: 'Sữa tươi ít ngọt', color: '#FFFBF4' }, { name: 'Trứng muối chà bông', color: '#F3C76A' }
   ],
   coats: [
     { id: 'whip',      name: 'Kem tươi',            extra: 0, note: 'Mịn, nhẹ, dễ ăn. Phổ biến nhất cho bánh sinh nhật.' },
@@ -770,7 +781,8 @@ window.CONFIG = {
     { name: 'Trái tim bé gái', set: { shape: 'heart', tiersCount: 1, sizeIdx: 1, coat: 'whip', tiers: [{ color: 'pink', border: 'ruffle' }], flowerType: 'butter', flowerLayout: 'crescent', flowerColor: 'white', fruits: ['strawberry'], acc: ['crown', 'macaron'], msg: 'Bé Na', subMsg: 'Tròn 1 tuổi', textPos: 'top', textFont: 'cute', textColor: 'wine' } },
     { name: 'Trái cây tươi', set: { shape: 'round', tiersCount: 1, sizeIdx: 1, coat: 'seminaked', sponge: 'chiffon', tiers: [{ color: 'white', border: 'none' }], flowerType: 'none', fruits: ['strawberry', 'blueberry', 'grape', 'mango'], fruitLayout: 'pile', acc: ['plaque'], plaqueText: 'Happy Birthday', msg: '', subMsg: '', textPos: 'front' } },
     { name: 'Tối giản Hàn Quốc', set: { shape: 'square', tiersCount: 1, sizeIdx: 0, coat: 'whip', tiers: [{ color: 'peach', border: 'none', effect: 'smooth' }], flowerType: 'none', fruits: [], acc: [], msg: 'Happy day', subMsg: 'love you', textPos: 'top', textFont: 'script', textColor: 'choco' } },
-    { name: 'Bánh số tuổi', set: { shape: 'number', digits: '18', sizeIdx: 2, coat: 'whip', tiers: [{ color: 'white', border: 'pearl' }], flowerType: 'butter', flowerColor: 'pink', fruits: ['strawberry', 'blueberry'], acc: ['macaron'], msg: 'Chúc mừng sinh nhật', subMsg: '', textPos: 'board', textFont: 'script', textColor: 'wine' } }
+    { name: 'Bánh số tuổi', set: { shape: 'number', digits: '18', sizeIdx: 2, coat: 'whip', tiers: [{ color: 'white', border: 'pearl' }], flowerType: 'butter', flowerColor: 'pink', fruits: ['strawberry', 'blueberry'], acc: ['macaron'], msg: 'Chúc mừng sinh nhật', subMsg: '', textPos: 'board', textFont: 'script', textColor: 'wine' } },
+    { name: 'Hoa hồng tươi & baby', set: { shape: 'round', tiersCount: 1, sizeIdx: 1, coat: 'whip', tiers: [{ color: 'white', effect: 'comb', border: 'pearl' }], flowerType: 'fresh', flowerLayout: 'crescent', flowerColor: 'red', fruits: [], acc: [], msg: '', subMsg: '', textPos: 'front' } }
   ],
   slots: ['08:00 – 11:00', '11:00 – 14:00', '14:00 – 17:00', '17:00 – 20:00']
 };
