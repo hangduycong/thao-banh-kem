@@ -604,6 +604,7 @@ window.CONFIG = {
     { id: 'chuoixao',  cat: 'tet', name: 'Mứt chuối xào đậu phộng', per100g: 15000, step: 50, minGram: 100, img: 'images/mut-chuoi-xao.jpg', mix: true, color: '#8A5638' },
     { id: 'keokhom',   cat: 'tet', name: 'Kẹo khóm',                per100g: 12000, step: 50, minGram: 100, img: 'images/keo-khom.jpg',      mix: true, color: '#E0C46C' },
     { id: 'mexung',    cat: 'tet', name: 'Kẹo mè xửng',             per100g: 12000, step: 50, minGram: 100, img: 'images/keo-me-xung.jpg',   mix: true, color: '#B98A4E' },
+    { id: 'bonglantm', cat: 'kem', name: 'Bánh bông lan trứng muối', unit: 'Nhiều size', range: [150000, 500000], img: 'images/tm-hoa-cuc.jpg', imgs: ['images/tm-hoa-cuc.jpg', 'images/tm-hoa-cuc-2.jpg', 'images/tm-mat-cuoi.jpg', 'images/tm-trai-tim-me.jpg', 'images/tm-mo-cam.jpg', 'images/tm-ky-niem.jpg'], badge: 'Bán chạy', ready: 'tm-hoa-cuc' },
     { id: 'kemsua',    cat: 'kem', name: 'Bánh kem thiết kế (1–3 tầng)', unit: 'Size 16–30 cm', price: null, img: 'images/hero-banh-cuoi.jpg', cake: true, badge: 'Bán chạy' },
     { id: 'banhnuong', cat: 'trungthu', name: 'Bánh Trung thu nướng', unit: 'Cái 150g', price: null, img: 'images/banh-trung-thu.jpg' }
   ],
@@ -620,11 +621,12 @@ window.CONFIG = {
   // MẪU CÓ SẴN: CHỈ dùng ảnh bánh tiệm đã tự làm, để khách nhận đúng như ảnh.
   // tiers = số tầng (để gợi ý ảnh tham khảo khi tự thiết kế) · extra = phụ thu thêm vào giá size
   readyCakes: [
-    // Ảnh bánh thật của tiệm (extra: 0 = giá theo size, chưa phụ thu — tiệm chỉnh lại nếu cần)
-    { id: 'tm-hoa-cuc', name: 'Trứng muối chà bông, hoa cúc trắng', img: 'images/tm-hoa-cuc.jpg', imgs: ['images/tm-hoa-cuc.jpg', 'images/tm-hoa-cuc-2.jpg'], tiers: 1, occasion: 'sinhnhat', badge: 'Bán chạy', extra: 0 },
-    { id: 'tm-trai-tim-me', name: 'Trái tim trứng muối, mừng thọ mẹ', img: 'images/tm-trai-tim-me.jpg', tiers: 1, occasion: 'me', badge: 'Bán chạy', extra: 0 },
-    { id: 'tm-ky-niem', name: 'Trứng muối chà bông, topper cô dâu chú rể', img: 'images/tm-ky-niem.jpg', tiers: 1, occasion: 'kyniem', badge: 'Bán chạy', extra: 0 },
-    { id: 'tm-mo-cam', name: 'Trứng muối mơ cam, topper cô gái nón hoa', img: 'images/tm-mo-cam.jpg', tiers: 1, occasion: 'sinhnhat', badge: 'Bán chạy', extra: 0 },
+    // Ảnh bánh thật của tiệm. extra = phụ thu thêm vào giá size · range: [thấp, cao] = mẫu có khoảng giá riêng (tiệm báo giá theo size)
+    { id: 'tm-hoa-cuc', name: 'Trứng muối chà bông, hoa cúc trắng', img: 'images/tm-hoa-cuc.jpg', imgs: ['images/tm-hoa-cuc.jpg', 'images/tm-hoa-cuc-2.jpg'], tiers: 1, occasion: 'sinhnhat', badge: 'Bán chạy', range: [150000, 500000], extra: 0 },
+    { id: 'tm-trai-tim-me', name: 'Trái tim trứng muối, mừng thọ mẹ', img: 'images/tm-trai-tim-me.jpg', tiers: 1, occasion: 'me', badge: 'Bán chạy', range: [150000, 500000], extra: 0 },
+    { id: 'tm-ky-niem', name: 'Trứng muối chà bông, topper cô dâu chú rể', img: 'images/tm-ky-niem.jpg', tiers: 1, occasion: 'kyniem', badge: 'Bán chạy', range: [150000, 500000], extra: 0 },
+    { id: 'tm-mat-cuoi', name: 'Trứng muối mặt cười, cho bé', img: 'images/tm-mat-cuoi.jpg', tiers: 1, occasion: 'be', badge: 'Bán chạy', range: [150000, 500000], extra: 0 },
+    { id: 'tm-mo-cam', name: 'Trứng muối mơ cam, topper cô gái nón hoa', img: 'images/tm-mo-cam.jpg', tiers: 1, occasion: 'sinhnhat', badge: 'Bán chạy', range: [150000, 500000], extra: 0 },
     { id: 'le-thanh-hon', name: 'Hoa hồng kem đỏ, topper vòm cưới', img: 'images/le-thanh-hon.jpg', tiers: 1, occasion: 'cuoi', extra: 0 },
     { id: 'day-thang-be-gai', name: 'Đầy tháng bé gái, tông hồng', img: 'images/day-thang-be-gai.jpg', tiers: 1, occasion: 'be', extra: 0 },
     { id: 'bo-hoa-me', name: 'Bó hoa kem trên nền sô-cô-la', img: 'images/bo-hoa-me.jpg', tiers: 1, occasion: 'me', extra: 0 },
@@ -794,6 +796,8 @@ const C = window.CONFIG;
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const money = (n) => (n == null ? 'Liên hệ' : Number(n).toLocaleString('vi-VN') + 'đ');
+const rangeTxt = (r) => money(r[0]) + ' – ' + money(r[1]);
+const readyPrice = (r) => r.range ? rangeTxt(r.range) : 'Từ ' + money(C.sizes[0].price + (r.extra || 0));
 const digits = (s) => String(s || '').replace(/\D/g, '');
 const zaloUrl = () => 'https://zalo.me/' + digits(C.shop.zalo);
 const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
@@ -834,10 +838,10 @@ function renderGrid() {
     '<article class="card"><div class="pic">' + (p.cake ? cakeSVG(Object.assign(designOf(withPreset(BASE, C.presets[1])), { uid: 'gc', dims: false, msg: '', sub: '' })) : zoomImg(p.img, p.name, 'p:' + p.id)) + badgeHTML(p.badge) +
     '<button class="add" type="button" data-add="' + esc(p.id) + '" aria-label="' + (p.cake ? 'Đặt ' : 'Chọn ') + esc(p.name) + '">' + plus + '</button></div>' +
     '<div><h3>' + esc(p.name) + '</h3><p class="price">' +
-    (byWeight(p) ? '<b>' + money(p.per100g * 10) + '/kg</b> · ' + money(p.per100g) + '/100g' : esc(p.unit) + ' · <b>' + (p.cake ? 'Từ ' + money(C.sizes[0].price) : money(p.price)) + '</b>' + (p.oldPrice ? '<s>' + money(p.oldPrice) + '</s>' : '')) +
-    '</p>' + (p.cake ? qaHTML(p.name) : '') + '</div></article>').join('');
+    (byWeight(p) ? '<b>' + money(p.per100g * 10) + '/kg</b> · ' + money(p.per100g) + '/100g' : esc(p.unit) + ' · <b>' + (p.range ? rangeTxt(p.range) : p.cake ? 'Từ ' + money(C.sizes[0].price) : money(p.price)) + '</b>' + (p.oldPrice ? '<s>' + money(p.oldPrice) + '</s>' : '')) +
+    '</p>' + (p.cake || p.ready ? qaHTML(p.name) : '') + '</div></article>').join('');
   // Tab Bánh kem: hiện thêm các mẫu bánh có sẵn của tiệm (lọc theo dịp nếu có)
-  if (activeTab === 'kem') h += C.readyCakes.filter((r) => activeOcc === 'all' || r.occasion === activeOcc).map((r) => '<article class="card"><div class="pic">' + zoomImg(r.img, r.name, 'r:' + r.id) + badgeHTML(r.badge) + '<button class="add" type="button" data-readycard="' + esc(r.id) + '" aria-label="Đặt mẫu ' + esc(r.name) + '">' + plus + '</button></div><div><h3>' + esc(r.name) + '</h3><p class="price">Mẫu có sẵn · <b>Từ ' + money(C.sizes[0].price + (r.extra || 0)) + '</b>' + (r.oldFrom ? '<s>' + money(r.oldFrom) + '</s>' : '') + '</p>' + qaHTML(r.name) + '</div></article>').join('');
+  if (activeTab === 'kem') h += C.readyCakes.filter((r) => activeOcc === 'all' || r.occasion === activeOcc).map((r) => '<article class="card"><div class="pic">' + zoomImg(r.img, r.name, 'r:' + r.id) + badgeHTML(r.badge) + '<button class="add" type="button" data-readycard="' + esc(r.id) + '" aria-label="Đặt mẫu ' + esc(r.name) + '">' + plus + '</button></div><div><h3>' + esc(r.name) + '</h3><p class="price">Mẫu có sẵn · <b>' + readyPrice(r) + '</b>' + (r.oldFrom ? '<s>' + money(r.oldFrom) + '</s>' : '') + '</p>' + qaHTML(r.name) + '</div></article>').join('');
   $('#grid').innerHTML = h;
   fixImgs($('#grid'));
   // Chọn danh mục nào thì cả trang chỉ hiện phần của danh mục đó
@@ -863,6 +867,7 @@ $('#grid').addEventListener('click', (e) => {
   const b = e.target.closest('[data-add]'); if (!b) return;
   const p = C.products.find((x) => x.id === b.dataset.add); if (!p) return;
   if (p.cake) { $('#banh-kem').scrollIntoView(); return; }
+  if (p.ready) { S.mode = 'ready'; S.readyId = p.ready; S.confirmed = false; renderStep(); $('#banh-kem').scrollIntoView(); return; }
   if (byWeight(p)) { openWeigh(p); return; }
   addToCart({ key: p.id, name: p.name, detail: p.unit, price: p.price, img: p.img });
 });
@@ -1319,13 +1324,13 @@ function extrasOf(st) {
   return list;
 }
 function calcPrice() {
-  if (S.mode === 'ready') { const r = C.readyCakes.find((x) => x.id === S.readyId); return C.sizes[S.sizeIdx].price + (r ? r.extra || 0 : 0); }
+  if (S.mode === 'ready') { const r = C.readyCakes.find((x) => x.id === S.readyId); if (r && r.range) return null; return C.sizes[S.sizeIdx].price + (r ? r.extra || 0 : 0); }
   const ex = extrasOf(S); if (ex.some((x) => x === null)) return null;
   return C.sizes[S.sizeIdx].price + (C.tierExtra[SINGLE(S.shape) ? 1 : S.tiersCount] || 0) + ex.reduce((a, b) => a + b, 0);
 }
 function tierCm(i) { const D = C.sizes[S.sizeIdx].cm; return Math.max(10, D - i * (D >= 24 ? 6 : 4)); }
 function specRows() {
-  if (S.mode === 'ready') { const r = C.readyCakes.find((x) => x.id === S.readyId) || {}; return [['Mẫu', r.name || ''], ['Size & vị', C.sizes[S.sizeIdx].label + ' · ' + S.flavor], ['Tạm tính', money(calcPrice())]]; }
+  if (S.mode === 'ready') { const r = C.readyCakes.find((x) => x.id === S.readyId) || {}; return [['Mẫu', r.name || ''], ['Size & vị', C.sizes[S.sizeIdx].label + ' · ' + S.flavor], ['Tạm tính', r.range ? rangeTxt(r.range) + ' (tiệm báo theo size)' : money(calcPrice())]]; }
   const n = SINGLE(S.shape) ? 1 : S.tiersCount, naked = S.coat === 'naked' || S.coat === 'seminaked';
   const tiers = S.tiers.slice(0, n).map((t, i) => (n > 1 ? 'T' + (i + 1) + ' ' + tierCm(i) + 'cm: ' : '') + (naked ? '' : nm(C.colors, t.color) + ', ' + nm(C.effects, t.effect).toLowerCase() + ', ') + (t.border === 'none' ? 'không viền' : 'viền ' + nm(C.borders, t.border).toLowerCase().replace(/^viền /, ''))).join(' · ');
   const fl = S.flowerType === 'none' ? 'Không' : nm(C.flowerTypes, S.flowerType) + ' ' + nm(C.flowerColors, S.flowerColor).toLowerCase() + ', ' + nm(C.flowerLayouts, S.flowerLayout).toLowerCase();
@@ -1376,6 +1381,7 @@ function flavorOpts() { return '<fieldset><legend>Vị nhân</legend><div class=
 function dateOpts() { return '<div class="opts"><label class="f">Ngày nhận bánh<input class="in" id="cDate" type="date" min="' + today() + '" value="' + esc(S.date) + '"></label><label class="f">Khung giờ<select class="in" id="cSlot">' + C.slots.map((s) => '<option' + (S.slot === s ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></label></div><div id="cLead">' + leadHint(S.date) + '</div>'; }
 const nav = (b, f, label) => '<div style="display:flex;gap:8px">' + (b ? '<button class="btn btn-o" type="button" data-go="' + b + '">← Quay lại</button>' : '') + '<button class="btn btn-p" type="button" data-go="' + f + '" style="flex:1">' + label + '</button></div>';
 function renderStep() {
+  if (S.mode === 'ready') { const r0 = C.readyCakes.find((x) => x.id === S.readyId); if (r0 && r0.range && S.autoFl !== r0.id) { S.autoFl = r0.id; if (C.flavors.some((x) => x.name === 'Trứng muối chà bông')) S.flavor = 'Trứng muối chà bông'; } }
   document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)));
   $('#stepNav').hidden = S.mode === 'ready';
   document.querySelectorAll('#stepNav button').forEach((b) => { b.className = +b.dataset.step === S.step ? 'on' : ''; });
@@ -1383,11 +1389,11 @@ function renderStep() {
   let h = '';
   if (S.mode === 'ready') {
     h = '<div class="form" style="margin-top:14px"><fieldset><legend>Chọn mẫu bánh</legend><div class="ready">' + C.readyCakes.map((r) =>
-      '<button class="rc" type="button" data-ready="' + esc(r.id) + '" aria-pressed="' + (S.readyId === r.id) + '"><span class="pic">' + picHTML(r.img, r.name) + '</span><b>' + esc(r.name) + '</b><span>' + (r.extra ? '+' + money(r.extra) + ' trang trí' : 'Giá theo size') + '</span></button>').join('') + '</div></fieldset>' +
+      '<button class="rc" type="button" data-ready="' + esc(r.id) + '" aria-pressed="' + (S.readyId === r.id) + '"><span class="pic">' + picHTML(r.img, r.name) + '</span><b>' + esc(r.name) + '</b><span>' + (r.range ? rangeTxt(r.range) : r.extra ? '+' + money(r.extra) + ' trang trí' : 'Giá theo size') + '</span></button>').join('') + '</div></fieldset>' +
       sizeOpts() + flavorOpts() +
       '<label class="f">Chữ viết trên bánh<input class="in" id="rMsg" maxlength="40" placeholder="VD: Mừng sinh nhật mẹ" value="' + esc(S.readyMsg) + '"></label>' +
       '<label class="f">Ghi chú cho thợ bánh<textarea class="in" id="cNote" placeholder="VD: đổi hoa đỏ thành hoa trắng, ít ngọt">' + esc(S.note) + '</textarea></label>' + dateOpts() +
-      '<p class="err" id="cErr" hidden></p><button class="btn btn-p" type="button" id="btnAddCake">Thêm vào giỏ · ' + money(calcPrice()) + '</button></div>';
+      '<p class="err" id="cErr" hidden></p><button class="btn btn-p" type="button" id="btnAddCake">Thêm vào giỏ · ' + (calcPrice() == null && (C.readyCakes.find((x) => x.id === S.readyId) || {}).range ? rangeTxt(C.readyCakes.find((x) => x.id === S.readyId).range) : money(calcPrice())) + '</button></div>';
   } else if (S.step === 1) {
     h = '<div class="form"><fieldset><legend>Bắt đầu nhanh từ mẫu gợi ý</legend><div class="presets">' + C.presets.map((p, i) => '<button class="preset" type="button" data-preset="' + i + '">' + cakeSVG(Object.assign(designOf(withPreset(BASE, p)), { uid: 'p' + i, dims: false, msg: '', sub: '' })).replace('<svg ', '<svg aria-hidden="true" ') + esc(p.name) + '</button>').join('') + '</div></fieldset>' +
       '<fieldset><legend>Hình dáng</legend>' + chips(C.shapes, 'shape', S.shape) + (single ? '<p class="muted" style="font-size:14px">Dáng này làm 1 tầng.</p>' : '') + '</fieldset>' +
@@ -1512,7 +1518,7 @@ function addCake() {
   const when = 'Nhận ' + vnDate(S.date) + ', ' + S.slot;
   if (S.mode === 'ready') {
     const r = C.readyCakes.find((x) => x.id === S.readyId);
-    const detail = 'Mẫu: ' + r.name + ' · ' + C.sizes[S.sizeIdx].label + ' · Nhân ' + S.flavor + (S.readyMsg.trim() ? ' · Chữ: "' + S.readyMsg.trim() + '"' : '') + (S.note.trim() ? ' · Ghi chú: ' + S.note.trim() : '') + ' · ' + when;
+    const detail = 'Mẫu: ' + r.name + ' · ' + C.sizes[S.sizeIdx].label + ' · Nhân ' + S.flavor + (S.readyMsg.trim() ? ' · Chữ: "' + S.readyMsg.trim() + '"' : '') + (S.note.trim() ? ' · Ghi chú: ' + S.note.trim() : '') + ' · ' + when + (r.range ? ' · Giá ' + rangeTxt(r.range) + ', tiệm báo theo size' : '');
     addToCart({ key: 'cake-' + Date.now(), name: 'Bánh kem theo mẫu', detail, price: calcPrice(), img: r.img, date: S.date });
     openCart(); return;
   }
@@ -1681,7 +1687,7 @@ function renderCart() {
     '<div id="coLead">' + leadHint(co.date) + '</div>' + (co.ship === 'Giao tận nơi' ? '<p class="' + (shipFree() ? 'ship-ok' : 'hint') + '">' + shipMsg() + '</p>' : '') +
     '<label class="f">Ghi chú<textarea class="in" id="coNote" rows="2">' + esc(co.note) + '</textarea></label><p class="err" id="coErr" hidden></p></form>';
   fixImgs(body);
-  foot.innerHTML = '<div class="sum"><span>Tạm tính</span><b>' + money(sum) + (unknown ? ' + món báo giá' : '') + '</b></div><button class="btn btn-p" type="button" id="coSend">Gửi đơn đặt hàng</button><p class="muted" style="font-size:13px;text-align:center">Không cần tài khoản. Tiệm gọi hoặc nhắn Zalo để xác nhận.</p>';
+  foot.innerHTML = '<div class="sum"><span>Tạm tính</span><b>' + (sum === 0 && unknown ? 'Tiệm báo giá' : money(sum) + (unknown ? ' + món báo giá' : '')) + ('') + '</b></div><button class="btn btn-p" type="button" id="coSend">Gửi đơn đặt hàng</button><p class="muted" style="font-size:13px;text-align:center">Không cần tài khoản. Tiệm gọi hoặc nhắn Zalo để xác nhận.</p>';
 }
 function readCo() {
   const v = (id) => { const el = $('#' + id); return el ? el.value.trim() : null; };
@@ -1788,10 +1794,10 @@ function drawLB() {
   const it = lb.it, many = lb.list.length > 1, img = $('#lbImg');
   img.src = lb.list[lb.i]; img.alt = it.name;
   document.querySelectorAll('#lb .lb-nav').forEach((b) => { b.hidden = !many; });
-  const price = lb.t === 'r' ? 'Mẫu có sẵn · Từ ' + money(C.sizes[0].price + (it.extra || 0)) : byWeight(it) ? money(it.per100g) + '/100g' : it.price != null ? money(it.price) : '';
+  const price = lb.t === 'r' ? 'Mẫu có sẵn · ' + readyPrice(it) : it.range ? rangeTxt(it.range) + ' · tùy size' : byWeight(it) ? money(it.per100g) + '/100g' : it.price != null ? money(it.price) : '';
   $('#lbCap').innerHTML = (many ? '<div class="lb-dots">' + lb.list.map((_, k) => '<i class="' + (k === lb.i ? 'on' : '') + '"></i>').join('') + '</div>' : '') +
     '<b>' + esc(it.name) + '</b>' + (price ? '<small>' + esc(price) + '</small>' : '') +
-    '<button class="btn btn-p" type="button" data-lb="order">' + (lb.t === 'r' ? 'Đặt mẫu này' : byWeight(it) ? 'Chọn số gram' : 'Thêm vào giỏ') + '</button>';
+    '<button class="btn btn-p" type="button" data-lb="order">' + (lb.t === 'r' || it.ready ? 'Đặt mẫu này' : byWeight(it) ? 'Chọn số gram' : 'Thêm vào giỏ') + '</button>';
 }
 function closeLB() { $('#lb').classList.remove('open'); document.body.style.overflow = ''; if (lb.back && lb.back.focus) lb.back.focus(); }
 function stepLB(d) { if (lb.list.length < 2) return; lb.i = (lb.i + d + lb.list.length) % lb.list.length; drawLB(); }
@@ -1803,7 +1809,7 @@ $('#lb').addEventListener('click', (e) => {
   else if (a === 'order') {
     closeLB();
     if (lb.t === 'r') { S.mode = 'ready'; S.readyId = lb.it.id; S.confirmed = false; renderStep(); $('#banh-kem').scrollIntoView(); }
-    else { const p = lb.it; if (p.cake) $('#banh-kem').scrollIntoView(); else if (byWeight(p)) openWeigh(p); else addToCart({ key: p.id, name: p.name, detail: p.unit, price: p.price, img: p.img }); }
+    else { const p = lb.it; if (p.ready) { S.mode = 'ready'; S.readyId = p.ready; S.confirmed = false; renderStep(); $('#banh-kem').scrollIntoView(); } else if (p.cake) $('#banh-kem').scrollIntoView(); else if (byWeight(p)) openWeigh(p); else addToCart({ key: p.id, name: p.name, detail: p.unit, price: p.price, img: p.img }); }
   } else stepLB(+a);
 });
 document.addEventListener('keydown', (e) => {
