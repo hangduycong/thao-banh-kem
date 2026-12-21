@@ -96,6 +96,8 @@ function doPost(e) {
   if (sh.getLastRow() === 0) sh.appendRow(['Thời gian', 'Mã', 'Tên', 'SĐT', 'Nhận', 'Ngày', 'Tổng', 'Nội dung']);
   var d = JSON.parse(e.postData.contents), c = d.customer || {};
   sh.appendRow([new Date(), d.code, c.name, "'" + c.phone, c.ship, c.date, d.total, d.text]);
+  // Báo đơn mới qua email (điện thoại có app Gmail sẽ hiện thông báo). Thay bằng email của tiệm:
+  MailApp.sendEmail('EMAIL-CUA-TIEM@gmail.com', 'Đơn mới ' + d.code + ' – ' + c.name + ' ' + c.phone, d.text);
   return ContentService.createTextOutput('ok');
 }
 ```

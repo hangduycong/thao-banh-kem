@@ -253,6 +253,8 @@ pre.order{white-space:pre-wrap;background:var(--card);border:1px solid var(--lin
   .note-m:empty{display:none!important}
 }
 
+.warn-box{background:#FFF4E5;border:1px solid #F0C27B;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5}
+.ok-box{background:#EAF6EE;border:1px solid #9FD3B0;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5}
 /* nhãn, lọc theo dịp, gọi/zalo, xem ảnh to, lưu ý đặt bánh */
 
 .pbadge{position:absolute;left:8px;top:8px;right:auto;width:auto;z-index:2;padding:4px 10px;border-radius:14px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em;box-shadow:0 2px 6px rgba(43,33,28,.2)}
@@ -1747,6 +1749,7 @@ $('#pBody').addEventListener('click', (e) => {
   else if (b.id === 'btnCopy') copyOrder(b);
   else if (b.id === 'btnShare') shareOrder(b);
 });
+$('#pBody').addEventListener('click', (e) => { if (e.target.closest('#btnZalo') && lastOrder) { try { navigator.clipboard.writeText(lastOrder.text).catch(() => {}); } catch (er) {} } });
 $('#pFoot').addEventListener('click', (e) => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.id === 'weighAdd') { const p = C.products.find((x) => x.id === weigh.id); addToCart({ key: p.id + '-' + weigh.g, name: p.name, detail: fmtG(weigh.g), price: gPrice(p, weigh.g), img: p.img }); openCart(); }
@@ -1765,12 +1768,17 @@ function sendOrder() {
     cart.map((i) => '- ' + i.qty + ' × ' + i.name + '\n  ' + i.detail + ' (' + (i.price != null ? money(i.price * i.qty) : 'báo giá') + ')').join('\n') + '\n\nTạm tính: ' + money(sum) + (co.note ? '\nGhi chú: ' + co.note : '');
   lastOrder = { code, text, items: cart.slice() };
   if (C.orderWebhook) { try { fetch(C.orderWebhook, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ code, customer: co, items: cart.map((i) => ({ name: i.name, detail: i.detail, qty: i.qty, price: i.price })), total: sum, text }) }).catch(() => {}); } catch (e) {} }
-  const hasImg = cart.some((i) => i.design || refImages[i.key] || photoImages[i.key]);
-  $('#pTitle').textContent = 'Đã tạo đơn ' + code;
-  $('#pBody').innerHTML = '<div class="form" style="gap:14px"><p><b>Bước cuối:</b> gửi đơn' + (hasImg ? ' kèm ảnh phác thảo' : '') + ' qua Zalo <b>' + esc(C.shop.phone) + '</b> để tiệm xác nhận.</p>' +
+  const hasImg = cart.some((i) => i.design || refImages[i.key] || photoImages[i.key]), auto = !!C.orderWebhook;
+  try { navigator.clipboard.writeText(text).catch(() => {}); } catch (e) {}
+  $('#pTitle').textContent = auto ? 'Tiệm đã nhận đơn ' + code : 'Còn 1 bước: gửi đơn ' + code;
+  $('#pBody').innerHTML = '<div class="form" style="gap:14px">' +
+    (auto
+      ? '<p class="ok-box"><b>✓ Đơn đã được gửi tới tiệm.</b> Tiệm sẽ gọi hoặc nhắn Zalo cho bạn để xác nhận.' + (hasImg ? ' Bạn gửi thêm ảnh phác thảo qua Zalo để tiệm làm đúng mẫu nhé.' : '') + '</p>'
+      : '<p class="warn-box"><b>Đơn chưa tới tiệm.</b> Nội dung đơn đã được <b>sao chép sẵn</b>: bấm nút bên dưới để mở Zalo ' + esc(C.shop.phone) + ', <b>dán vào ô chat và bấm Gửi</b>.</p>') +
     (hasImg ? '<button class="btn btn-p" type="button" id="btnShare"><span class="zl">Z</span>Gửi đơn + ảnh qua Zalo</button><p class="muted" style="font-size:13px">Trên điện thoại: chọn Zalo trong bảng chia sẻ. Trên máy tính: ảnh được tải về, bạn gửi kèm trong Zalo.</p>' : '') +
-    '<pre class="order" id="orderText"></pre><button class="btn btn-o" type="button" id="btnCopy">Sao chép nội dung đơn</button>' +
-    '<a class="btn ' + (hasImg ? 'btn-o' : 'btn-p') + '" href="' + zaloUrl() + '" target="_blank" rel="noopener"><span class="zl">Z</span>Mở Zalo ' + esc(C.shop.phone) + '</a></div>';
+    '<a class="btn ' + (hasImg || auto ? 'btn-o' : 'btn-p') + '" id="btnZalo" href="' + zaloUrl() + '" target="_blank" rel="noopener"><span class="zl">Z</span>' + (auto ? 'Nhắn Zalo cho tiệm' : 'Mở Zalo, dán và gửi đơn') + '</a>' +
+    '<a class="btn btn-o" href="tel:' + esc(digits(C.shop.phone)) + '">📞 Hoặc gọi đọc đơn: ' + esc(C.shop.phone) + '</a>' +
+    '<pre class="order" id="orderText"></pre><button class="btn btn-o" type="button" id="btnCopy">Sao chép lại nội dung đơn</button></div>';
   $('#orderText').textContent = text;
   $('#pFoot').innerHTML = '<button class="btn btn-o" type="button" id="doneClose">Đóng</button>';
   cart = []; saveCart();
