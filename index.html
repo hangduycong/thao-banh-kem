@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thảo Bánh Kem</title>
+<meta name="description" content="Bánh kem phô mai, sữa tươi vẽ mẫu theo yêu cầu, bánh cưới hỏi, bánh Trung thu và mứt Tết nhà làm. Đặt online, giao tận nơi.">
+<!-- Ảnh và tiêu đề hiện khi gửi link qua Zalo/Facebook. Khi có tên miền, đổi images/... thành link đầy đủ, VD https://thaobanhkem.vn/images/hero-banh-cuoi.jpg -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thảo Bánh Kem – Bánh kem vẽ mẫu & Mứt Tết nhà làm">
+<meta property="og:description" content="Tự thiết kế bánh kem, xem bản phác thảo ngay. Mix hộp mứt Tết theo gram. Giao tận nơi.">
+<meta property="og:image" content="images/hero-banh-cuoi.jpg">
+<meta name="theme-color" content="#5C1520">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Dancing+Script:wght@600;700&family=Mali:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,600&display=swap">
+<style>
+/* VOICE  family bakery, warm and quietly premium; the cake studio works like a baker's order sketch
+   IDEA   the order slip a baker draws for a custom cake: a front-view drawing plus the specs
+   PICTURE a live drawing of the customer's cake that changes with every choice
+   COLOUR ivory ground, wine red #7A1F2B for main actions, gold for fine lines
+   TYPE   Playfair Display titles + Be Vietnam Pro text; Dancing Script / Mali only for writing on the cake
+   LAYOUT phone: sticky drawing on top, choices below; laptop: drawing left, choices right */
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF6F0,#17110F);--ink:light-dark(#2B211C,#F2E9DE);--muted:light-dark(#6B5E55,#BCAB9C);
+--line:light-dark(#E7DDD0,#3A2E28);--line2:light-dark(#D8CBBB,#4A3C35);--card:light-dark(#FFFFFF,#221A17);
+--ph:light-dark(#EDE4D8,#2C2320);--acc:#7A1F2B;--link:light-dark(#7A1F2B,#E8A3AE);--gold:light-dark(#8C6A3A,#D9B98A);
+--sel:light-dark(#F5E9E6,#3A1E22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#FAF6F0;--ink:#2B211C;--muted:#6B5E55;--line:#E7DDD0;--line2:#D8CBBB;--card:#FFFFFF;--ph:#EDE4D8;--acc:#7A1F2B;--link:#7A1F2B;--gold:#8C6A3A;--sel:#F5E9E6}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+a{color:var(--link)}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,38px)}
+p{margin:0}
+button,select{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.sec{padding-block:clamp(40px,6vw,84px)}
+.lbl{font-size:14px;font-weight:600;color:var(--gold);margin-bottom:6px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:6px;border:1px solid transparent;font-weight:600;text-decoration:none;background:transparent;color:var(--ink);white-space:nowrap}
+.btn-p{background:var(--acc);color:#fff}
+.btn-p:hover{background:#5C1520}
+.btn-o{border-color:var(--line2);background:var(--card)}
+.btn-o:hover{border-color:var(--ink)}
+.btn[disabled]{background:var(--line);color:var(--muted);cursor:not-allowed;border-color:transparent}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{height:58px;display:flex;align-items:center;gap:16px}
+.logo{font-family:'Playfair Display',serif;font-size:21px;font-weight:600;text-decoration:none;color:var(--ink);margin-right:auto}
+.nav{display:none;gap:22px}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.nav a:hover{color:var(--link)}
+.icon{width:44px;height:44px;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;position:relative;color:var(--ink)}
+.badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.hero{color:#F6EDE0;background:#5C1520}
+.hero .wrap{display:grid;gap:20px;padding-block:24px 44px}
+.arch{position:relative;width:min(280px,70%);aspect-ratio:4/5;margin:0 auto;border-radius:999px 999px 6px 6px;overflow:hidden;outline:1px solid #C9A96A;outline-offset:8px;background:#4A1019}
+.arch img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
+.htext{display:flex;flex-direction:column;gap:14px;text-align:center;align-items:center;max-width:560px;margin:0 auto}
+.htext h1{font-size:clamp(32px,5vw,48px);line-height:1.12;color:#fff}
+.htext p{font-size:17px;color:#EBDDCB}
+.hbtns{display:flex;flex-direction:column;gap:8px;width:100%}
+.hero .btn-p{background:#E2C99A;color:#3A0E14}
+.hero .btn-p:hover{background:#EBD6AE}
+.hero .tlink{color:#F6EDE0;font-weight:600;font-size:15px;padding:12px;text-decoration:none}
+.promo{display:flex;gap:14px;align-items:center;border:1px solid var(--line2);background:var(--card);padding:14px 16px;margin-top:20px;border-radius:6px;font-size:15px}
+.promo svg{flex:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:18px 0 24px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line2);background:transparent;font-size:15px}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+.card{display:flex;flex-direction:column;gap:8px}
+.pic{position:relative;aspect-ratio:4/5;background:var(--ph);overflow:hidden;border-radius:6px}
+.pic img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
+.pic>svg{position:absolute;inset:0;width:100%;height:100%}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13px;color:var(--muted)}
+.add{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:22px;border:0;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(43,33,28,.18);z-index:2}
+.add:hover{background:var(--acc);color:#fff}
+.card h3{font-family:inherit;font-size:16px;font-weight:600;line-height:1.35}
+.price{font-size:14px;color:var(--muted)}
+.price b{color:var(--ink);font-weight:600;white-space:nowrap}
+.split{display:grid;gap:24px}
+.about{background:var(--card);border-bottom:1px solid var(--line)}
+.about .wrap{display:grid;gap:28px;align-items:center}
+.about-art{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#5C1520;color:#F6EDE0;display:flex;align-items:center;justify-content:center;gap:14px;outline:1px solid #C9A96A;outline-offset:-10px}
+.about-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about-art{outline:0}
+.about-art .flora{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.about-art img{z-index:1}
+.ab-center{position:relative;z-index:3;display:flex;align-items:center;gap:14px;opacity:0;transform:scale(.92);transition:opacity 1s ease .2s,transform 1.2s cubic-bezier(.2,.8,.2,1) .2s}
+.about-art.shown .ab-center{opacity:1;transform:none}
+.about-art .big{font-family:'Playfair Display',serif;font-size:clamp(110px,18vw,170px);line-height:.8;background:linear-gradient(110deg,#B88A2E 15%,#F3D98C 35%,#FFF4CC 45%,#E2C99A 55%,#B88A2E 80%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s ease-in-out infinite;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.about-art .lbl2{font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,34px);line-height:1.15;color:#F6EDE0;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+@keyframes shimmer{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.flora .vine{stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 2.2s cubic-bezier(.4,0,.2,1)}
+.about-art.shown .vine{stroke-dashoffset:0}
+.flora .fl{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .9s ease var(--d),transform 1.1s cubic-bezier(.2,1.4,.4,1) var(--d)}
+.about-art.shown .fl{opacity:1;transform:none}
+.flora .sway{transform-box:view-box;animation:sway 7s ease-in-out infinite alternate}
+.flora .sway-bl{transform-origin:0 300px}
+.flora .sway-tr{transform-origin:400px 0;animation-duration:8s;animation-delay:-3s}
+@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+.flora .pt{opacity:0;animation:fall var(--t) linear var(--dl) infinite}
+@keyframes fall{0%{transform:translate(var(--x),-20px) rotate(0);opacity:0}10%{opacity:.9}50%{transform:translate(calc(var(--x) + 30px),150px) rotate(200deg)}90%{opacity:.8}100%{transform:translate(calc(var(--x) - 10px),320px) rotate(420deg);opacity:0}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.shown{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.flora .vine{stroke-dashoffset:0;transition:none}.flora .fl,.ab-center,.reveal{opacity:1;transform:none;transition:none}.flora .sway,.about-art .big{animation:none}.flora .pt{display:none}}
+.about-points{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0}
+.about-points li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.about-points li:last-child{border-bottom:0}
+.about-points svg{flex:none;margin-top:2px;color:var(--gold)}
+.about-points b{display:block;font-weight:600}
+.about-points span{color:var(--muted);font-size:15px}
+.filter-note{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-8px 0 20px;font-size:14px;color:var(--muted)}
+
+/* --- XƯỞNG BÁNH KEM: MẪU CÓ SẴN + BẢN PHÁC THẢO --- */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--ph);padding:4px;border-radius:8px;margin:16px 0 4px}
+.modes button{min-height:44px;border:0;border-radius:6px;background:transparent;font-weight:600;font-size:15px;color:var(--muted)}
+.modes button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(43,33,28,.15)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 14px}
+.steps button{min-height:44px;border:1px solid var(--line2);background:var(--card);border-radius:6px;font-size:13px;font-weight:600;color:var(--muted);padding:0 4px;line-height:1.2}
+.steps button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+legend{font-weight:600;font-size:15px;padding:0 0 6px;color:var(--ink)}
+.form{display:flex;flex-direction:column;gap:20px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{min-height:46px;padding:6px 10px;border-radius:6px;border:1px solid var(--line2);background:var(--card);font-size:14px;text-align:center}
+.opt[aria-pressed=true]{border:1.5px solid var(--acc);background:var(--sel);color:var(--acc);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid var(--line2);background:var(--card);font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{border:1.5px solid var(--acc);background:var(--sel);color:var(--acc);font-weight:600}
+.chip small{color:var(--muted);font-weight:400}
+.swatch{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line2);background:var(--card);font-size:14px}
+.swatch[aria-pressed=true]{border:1.5px solid var(--acc);background:var(--sel);font-weight:600}
+.swatch i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.22);flex:none}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.in{width:100%;min-height:48px;border:1px solid var(--line2);border-radius:6px;padding:10px 12px;font:inherit;font-size:16px;font-weight:400;background:var(--card);color:var(--ink)}
+textarea.in{resize:vertical;min-height:80px}
+.err{color:#B3261E;font-size:14px;font-weight:600}
+.studio-left{display:flex;flex-direction:column;gap:10px}
+.preview-box{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;border:1px solid var(--line2);background:#F4EDE3}
+.preview-box svg,.preview-box img{position:absolute;inset:0;width:100%;height:100%}
+.preview-box img{object-fit:cover}
+.studio-badge{position:absolute;left:10px;top:10px;z-index:4;background:rgba(255,255,255,.95);color:#2B211C;border:1px solid #D8CBBB;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.studio-badge.ok{background:var(--acc);color:#fff;border-color:var(--acc)}
+.prev-note{font-size:13px;color:var(--muted);line-height:1.5}
+.note-m{display:none;margin-top:10px}
+.refs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.refs button{flex:none;width:64px;padding:0;border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:var(--ph);aspect-ratio:4/5}
+.refs img{width:100%;height:100%;object-fit:cover}
+.cake-spec{background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.cake-spec.confirmed{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.spec-row{display:flex;justify-content:space-between;gap:12px}
+.spec-row span{color:var(--muted);flex:none}
+.spec-row b{text-align:right;font-weight:600}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.preset{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line2);border-radius:8px;background:var(--card);text-align:left;font-size:14px;font-weight:600;min-height:64px}
+.preset svg{flex:none;width:52px;height:60px}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.minis figure{margin:0;display:flex;flex-direction:column;gap:4px}
+.mini-art{aspect-ratio:1;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:#FBF6EE}
+.mini-art svg,.mini-m svg{width:100%;height:100%;display:block}
+.minis figcaption{font-size:12px;color:var(--muted);line-height:1.35}
+.m-only{display:none}
+.mini-m{flex-direction:column;align-items:center;gap:4px}
+.mini-m>div{width:min(60%,220px);aspect-ratio:1;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:#FBF6EE}
+.mini-m>div:first-child:has(svg[viewBox='0 0 200 120']){aspect-ratio:5/3}
+.chip i{flex:none}
+.tier-tabs{display:flex;gap:6px}
+.tier-tabs button{flex:1;min-height:44px;border-radius:6px;border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:600}
+.tier-tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tier-card{background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:16px}
+.ready{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+.rc{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:transparent;text-align:left}
+.rc .pic{outline:1px solid var(--line);aspect-ratio:4/5}
+.rc[aria-pressed=true] .pic{outline:2.5px solid var(--acc);outline-offset:2px}
+.rc b{font-size:14px;line-height:1.35}
+.rc span{font-size:13px;color:var(--muted)}
+.upl{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px dashed var(--line2);border-radius:8px;background:var(--card);font-size:14px}
+.upl img{width:56px;height:56px;object-fit:cover;border-radius:6px}
+.confirm-box{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:8px;border:1.5px solid var(--line2);background:var(--card);cursor:pointer}
+.confirm-box.checked{border-color:var(--acc);background:var(--sel)}
+.confirm-box input{width:22px;height:22px;margin-top:1px;accent-color:var(--acc);flex:none}
+.confirm-box span{font-size:14px;line-height:1.5}
+
+/* --- HỘP QUÀ, CƯỚI HỎI, CHÂN TRANG, GIỎ HÀNG --- */
+.box{background:#5C1520;padding:20px;color:#F6EDE0;display:flex;flex-direction:column;gap:14px;border-radius:8px}
+.slots{display:grid;gap:6px;border:1px solid #B8925A;padding:6px;border-radius:4px}
+.slot{height:60px;border:1px dashed #8C5A5A;background:transparent;color:#D9C4B0;font-size:13px;border-radius:4px}
+.slot.full{border:0;background:#F6EDE0;color:#2B211C;font-weight:500}
+.mix{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mix .pic{width:56px;flex:none;aspect-ratio:1}
+.mix .ph{font-size:0}
+.mix>div:nth-child(2){flex:1}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:40px;height:40px;border:1px solid var(--line2);border-radius:6px;background:var(--card);font-size:18px}
+.qty button[disabled]{color:var(--line2);cursor:not-allowed}
+.qty span{min-width:30px;text-align:center;font-weight:600}
+.wed{background:#5C1520;color:#F6EDE0}
+.wed .wrap{display:grid;gap:28px;align-items:center}
+.wed h2{color:#fff}
+.wed .btn{border-color:#E2C99A;color:#fff}
+.wed .btn:hover{background:#7A1F2B}
+.wed .pic{aspect-ratio:4/5;background:#4A1019}
+.foot{border-top:1px solid var(--line);padding-block:40px 104px;display:grid;gap:24px;font-size:15px}
+.foot b{display:block;font-family:'Playfair Display',serif;font-size:21px;margin-bottom:8px}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 96%,transparent);border-top:1px solid var(--line)}
+.mbar .btn{min-height:48px;flex:1;font-size:15px;padding:0 12px}
+.mbar .sq{flex:none;width:48px;padding:0}
+.zl{width:20px;height:20px;border-radius:6px;background:#0068FF;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(20,12,10,.55);display:none;justify-content:flex-end}
+.ov.open{display:flex}
+.panel{width:min(460px,100%);height:100%;background:var(--bg);display:flex;flex-direction:column}
+.phead{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line)}
+.phead h2{font-size:22px}
+.pbody{flex:1;overflow-y:auto;padding:18px}
+.pfoot{border-top:1px solid var(--line);padding:14px 18px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.ci{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci .thumb{width:76px;height:92px;object-fit:cover;border-radius:6px;border:1px solid var(--line2);flex:none;background:var(--ph)}
+.ci .grow{flex:1;display:flex;flex-direction:column;gap:5px}
+.ci small{color:var(--muted);font-size:13px;line-height:1.45}
+.link{border:0;background:none;color:var(--link);font-weight:600;padding:6px 0;text-decoration:underline;font-size:14px;align-self:flex-start}
+.sum{display:flex;justify-content:space-between;font-size:15px}
+.sum b{white-space:nowrap}
+pre.order{white-space:pre-wrap;background:var(--card);border:1px solid var(--line2);padding:12px;font:14px/1.55 'Be Vietnam Pro',sans-serif;margin:0;border-radius:6px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(16px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;z-index:70;transition:.25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+@media(max-width:759px){
+  .studio-left{position:sticky;top:58px;z-index:15;background:var(--card);padding:8px 0;margin-inline:-16px;padding-inline:16px;border-bottom:1px solid var(--line)}
+  .preview-box{aspect-ratio:auto;height:min(34vh,290px)}
+  .studio-left #refWrap,.studio-left .cake-spec,.studio-left .prev-note,.studio-left .minis{display:none!important}
+  .m-only{display:flex!important}
+  .note-m{display:block!important}
+  .note-m:empty{display:none!important}
+}
+@media(min-width:760px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .split{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+  .studio-left{position:sticky;top:76px}
+  .wed .wrap{grid-template-columns:1fr 1fr}
+  .about .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .foot{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hbtns{flex-direction:row;justify-content:center}
+  .ready{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1000px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .nav{display:flex}
+  .mbar{display:none}
+  .foot{padding-bottom:44px}
+  .hero .wrap{grid-template-columns:1fr 1fr;align-items:center}
+  .htext{text-align:left;align-items:flex-start;order:-1}
+  .hbtns{justify-content:flex-start}
+  .toast{bottom:32px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a class="logo" href="#" id="logo">Thảo Bánh Kem</a>
+<nav class="nav" aria-label="Chính">
+<a href="#gioi-thieu">Về tiệm</a>
+<a href="#san-pham">Mứt Tết &amp; Bánh</a>
+<a href="#banh-kem">Đặt bánh kem</a>
+<a href="#hop-qua">Mix hộp quà</a>
+<a href="#cuoi-hoi">Cưới hỏi</a>
+<a href="#lien-he">Liên hệ</a>
+</nav>
+<button class="icon" id="cartBtn" aria-label="Mở giỏ hàng">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+<span class="badge" id="cartCount" hidden>0</span>
+</button>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="wrap">
+<div class="arch">
+  <div class="ph" style="color:#E9DCCB">Ảnh bánh của tiệm</div>
+  <img src="images/hero-banh-cuoi.jpg" alt="Bánh kem cưới hoa hồng đỏ của Thảo Bánh Kem" fetchpriority="high">
+</div>
+<div class="htext">
+<p class="lbl" style="color:#E2C99A;margin:0">Nhà làm mỗi ngày · Xuân Đinh Mùi 2027</p>
+<h1>Bánh kem vẽ mẫu theo ý bạn &amp; Mứt Tết nhà làm</h1>
+<p>Chọn mẫu bánh thật của tiệm, hoặc tự phối tầng, màu, trang trí và xem ngay bản phác thảo. Mix hộp mứt Tết 7 vị theo gram.</p>
+<div class="hbtns">
+  <a class="btn btn-p" href="#banh-kem">Đặt bánh kem</a>
+  <a class="tlink" href="#hop-qua">Mix hộp mứt Tết →</a>
+</div>
+</div>
+</div>
+</section>
+
+<div class="wrap" data-cats="tet">
+<div class="promo">
+  <svg width="26" height="34" viewBox="0 0 28 36" aria-hidden="true"><rect x="1" y="1" width="26" height="34" rx="2" fill="#7A1F2B"/><path d="M1 4 L14 14 L27 4" fill="none" stroke="#D9B36C" stroke-width="1.2"/><circle cx="14" cy="23" r="5" fill="none" stroke="#D9B36C" stroke-width="1.2"/></svg>
+  <p>Tặng bao lì xì cho mỗi đơn hộp quà Tết. Bánh kem đặt trước 24 giờ để tiệm làm mới trong ngày.</p>
+</div>
+</div>
+
+<section class="sec about" id="gioi-thieu">
+<div class="wrap">
+  <div class="about-art" id="aboutArt">
+    <svg class="flora" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="abGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8A2E3C" stop-opacity=".9"/><stop offset="1" stop-color="#5C1520" stop-opacity="0"/></radialGradient>
+        <radialGradient id="pRed" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#5E0E1A"/><stop offset=".55" stop-color="#B3243A"/><stop offset="1" stop-color="#E2697C"/></radialGradient>
+        <radialGradient id="pBlush" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#C9707F"/><stop offset=".55" stop-color="#EFB3BF"/><stop offset="1" stop-color="#FCE3E8"/></radialGradient>
+        <radialGradient id="pCream" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#D9C3A0"/><stop offset=".55" stop-color="#F6E9D3"/><stop offset="1" stop-color="#FFFBF3"/></radialGradient>
+        <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FA862"/><stop offset="1" stop-color="#2F5A2A"/></linearGradient>
+        <g id="petals6"><ellipse cx="0" cy="-9" rx="10" ry="8"/><ellipse cx="0" cy="-9" rx="10" ry="8" transform="rotate(60)"/><ellipse cx="0" cy="-9" rx="10" ry="8" transform="rotate(120)"/><ellipse cx="0" cy="-9" rx="10" ry="8" transform="rotate(180)"/><ellipse cx="0" cy="-9" rx="10" ry="8" transform="rotate(240)"/><ellipse cx="0" cy="-9" rx="10" ry="8" transform="rotate(300)"/></g>
+        <g id="petals4"><ellipse cx="0" cy="-5" rx="7" ry="5.5" transform="rotate(30)"/><ellipse cx="0" cy="-5" rx="7" ry="5.5" transform="rotate(120)"/><ellipse cx="0" cy="-5" rx="7" ry="5.5" transform="rotate(210)"/><ellipse cx="0" cy="-5" rx="7" ry="5.5" transform="rotate(300)"/></g>
+        <symbol id="roseRed" viewBox="-20 -20 40 40" overflow="visible"><use href="#petals6" fill="url(#pRed)" stroke="#6E1020" stroke-width=".5"/><use href="#petals4" fill="#B3243A" stroke="#6E1020" stroke-width=".5"/><circle r="4.5" fill="#7E1424"/><path d="M-3 0 A3 3 0 1 1 1 3 M-1.2 -.3 A1.4 1.4 0 1 1 .8 1.2" fill="none" stroke="#4A0A14" stroke-width="1" stroke-linecap="round"/></symbol>
+        <symbol id="roseBlush" viewBox="-20 -20 40 40" overflow="visible"><use href="#petals6" fill="url(#pBlush)" stroke="#C9707F" stroke-width=".5"/><use href="#petals4" fill="#EFB3BF" stroke="#C9707F" stroke-width=".5"/><circle r="4.5" fill="#D98896"/><path d="M-3 0 A3 3 0 1 1 1 3 M-1.2 -.3 A1.4 1.4 0 1 1 .8 1.2" fill="none" stroke="#A9505F" stroke-width="1" stroke-linecap="round"/></symbol>
+        <symbol id="roseCream" viewBox="-20 -20 40 40" overflow="visible"><use href="#petals6" fill="url(#pCream)" stroke="#CDB48C" stroke-width=".5"/><use href="#petals4" fill="#F6E9D3" stroke="#CDB48C" stroke-width=".5"/><circle r="4.5" fill="#E4CFA9"/><path d="M-3 0 A3 3 0 1 1 1 3 M-1.2 -.3 A1.4 1.4 0 1 1 .8 1.2" fill="none" stroke="#B89A6C" stroke-width="1" stroke-linecap="round"/></symbol>
+        <symbol id="leaf" viewBox="0 -8 30 16" overflow="visible"><path d="M0 0 C6 -8 22 -8 30 0 C22 8 6 8 0 0 Z" fill="url(#lf)"/><path d="M1 0 L28 0" stroke="#24461F" stroke-width=".8" opacity=".6"/></symbol>
+        <symbol id="bud" viewBox="-6 -10 12 20" overflow="visible"><path d="M0 -9 C5 -6 5 2 0 4 C-5 2 -5 -6 0 -9 Z" fill="#C93A50"/><path d="M-4 1 L0 8 L4 1 Z" fill="#4E7A3A"/></symbol>
+        <g id="breath"><circle r="1.8" fill="#FFF8EE"/><circle cx="5" cy="-3" r="1.5" fill="#FFF8EE"/><circle cx="-4" cy="-4" r="1.4" fill="#FFF8EE"/><circle cx="2" cy="4" r="1.3" fill="#FFF8EE"/><circle cx="-6" cy="2" r="1.2" fill="#FFF8EE"/></g>
+      </defs>
+      <ellipse cx="200" cy="150" rx="170" ry="120" fill="url(#abGlow)"/>
+      <rect x="14" y="14" width="372" height="272" rx="4" fill="none" stroke="#C9A96A" stroke-width=".8" opacity=".7"/>
+      <rect x="20" y="20" width="360" height="260" rx="3" fill="none" stroke="#C9A96A" stroke-width=".4" opacity=".45"/>
+      <!-- góc dưới trái -->
+      <g class="sway sway-bl">
+        <path class="vine" d="M-6 300 C30 262 52 232 98 220 C140 210 160 238 196 262" fill="none" stroke="#5E8A4A" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="vine" d="M40 262 C30 236 34 210 52 190" fill="none" stroke="#5E8A4A" stroke-width="1.6" stroke-linecap="round"/>
+        <g class="fl" style="--d:.5s"><use href="#leaf" x="0" y="0" width="30" height="16" transform="translate(98 222) rotate(-30)"/><use href="#leaf" width="30" height="16" transform="translate(140 220) rotate(20)"/><use href="#leaf" width="30" height="16" transform="translate(54 196) rotate(-110)"/><use href="#leaf" width="30" height="16" transform="translate(170 246) rotate(-10)"/><use href="#leaf" width="30" height="16" transform="translate(20 268) rotate(-150)"/></g>
+        <g class="fl" style="--d:.8s"><use href="#roseRed" x="-34" y="-34" width="68" height="68" transform="translate(52 252)"/></g>
+        <g class="fl" style="--d:1s"><use href="#roseBlush" x="-24" y="-24" width="48" height="48" transform="translate(100 272)"/></g>
+        <g class="fl" style="--d:1.15s"><use href="#roseCream" x="-20" y="-20" width="40" height="40" transform="translate(30 210)"/></g>
+        <g class="fl" style="--d:1.3s"><use href="#roseRed" x="-15" y="-15" width="30" height="30" transform="translate(146 280)"/><use href="#bud" x="-6" y="-10" width="12" height="20" transform="translate(196 258) rotate(40)"/><use href="#bud" x="-6" y="-10" width="12" height="20" transform="translate(54 186) rotate(-10)"/></g>
+        <g class="fl" style="--d:1.5s"><use href="#breath" transform="translate(84 238)"/><use href="#breath" transform="translate(124 258)"/><use href="#breath" transform="translate(18 236)"/><use href="#breath" transform="translate(76 290)"/></g>
+      </g>
+      <!-- góc trên phải -->
+      <g class="sway sway-tr">
+        <path class="vine" d="M406 0 C370 38 350 66 302 78 C262 88 238 62 206 40" fill="none" stroke="#5E8A4A" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="vine" d="M360 40 C372 64 368 90 350 110" fill="none" stroke="#5E8A4A" stroke-width="1.6" stroke-linecap="round"/>
+        <g class="fl" style="--d:.7s"><use href="#leaf" width="30" height="16" transform="translate(302 78) rotate(150)"/><use href="#leaf" width="30" height="16" transform="translate(262 82) rotate(200)"/><use href="#leaf" width="30" height="16" transform="translate(348 106) rotate(70)"/><use href="#leaf" width="30" height="16" transform="translate(232 56) rotate(170)"/><use href="#leaf" width="30" height="16" transform="translate(384 30) rotate(30)"/></g>
+        <g class="fl" style="--d:1s"><use href="#roseBlush" x="-30" y="-30" width="60" height="60" transform="translate(350 50)"/></g>
+        <g class="fl" style="--d:1.2s"><use href="#roseRed" x="-21" y="-21" width="42" height="42" transform="translate(300 28)"/></g>
+        <g class="fl" style="--d:1.35s"><use href="#roseCream" x="-19" y="-19" width="38" height="38" transform="translate(376 96)"/><use href="#bud" x="-6" y="-10" width="12" height="20" transform="translate(208 42) rotate(-140)"/><use href="#bud" x="-6" y="-10" width="12" height="20" transform="translate(350 116) rotate(170)"/></g>
+        <g class="fl" style="--d:1.55s"><use href="#breath" transform="translate(318 66)"/><use href="#breath" transform="translate(276 48)"/><use href="#breath" transform="translate(386 66)"/><use href="#breath" transform="translate(250 76)"/></g>
+      </g>
+      <!-- cánh hoa rơi -->
+      <g class="petals">
+        <ellipse class="pt" style="--x:70px;--t:11s;--dl:0s" cx="0" cy="0" rx="5" ry="3" fill="#EFB3BF"/>
+        <ellipse class="pt" style="--x:150px;--t:13s;--dl:2.5s" cx="0" cy="0" rx="4" ry="2.6" fill="#C93A50"/>
+        <ellipse class="pt" style="--x:230px;--t:10s;--dl:5s" cx="0" cy="0" rx="5" ry="3" fill="#FCE3E8"/>
+        <ellipse class="pt" style="--x:300px;--t:14s;--dl:1.2s" cx="0" cy="0" rx="4.5" ry="2.8" fill="#EFB3BF"/>
+        <ellipse class="pt" style="--x:110px;--t:12s;--dl:7s" cx="0" cy="0" rx="4" ry="2.5" fill="#F6E9D3"/>
+        <ellipse class="pt" style="--x:260px;--t:15s;--dl:8.5s" cx="0" cy="0" rx="4.5" ry="2.8" fill="#C93A50"/>
+      </g>
+    </svg>
+    <div class="ab-center"><span class="big">2</span><span class="lbl2">đời<br>gia truyền</span></div>
+  </div>
+  <div class="about-text">
+    <p class="lbl reveal" id="aboutLbl"></p>
+    <h2 class="reveal" id="aboutTitle" style="transition-delay:.1s"></h2>
+    <p class="muted reveal" id="aboutStory" style="margin-top:12px;font-size:17px;transition-delay:.2s"></p>
+    <ul class="about-points" id="aboutPoints"></ul>
+  </div>
+</div>
+</section>
+
+<section class="sec" id="san-pham">
+<div class="wrap">
+<p class="lbl">Nhà làm sạch, ít ngọt</p>
+<h2>Mứt Tết &amp; Bánh các loại</h2>
+<div class="tabs" id="tabs" role="toolbar" aria-label="Lọc theo danh mục"></div>
+<p class="filter-note" id="filterNote" hidden></p>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+
+<!-- ĐẶT BÁNH KEM: (1) Mẫu có sẵn = ảnh bánh thật của tiệm · (2) Tự thiết kế = bản phác thảo vẽ theo đúng từng lựa chọn -->
+<section class="sec" id="banh-kem" data-cats="kem" style="background:var(--card);border-block:1px solid var(--line)">
+<div class="wrap split">
+<div class="studio-left">
+  <div class="preview-box" id="previewBox">
+    <div id="cakeArt" role="img" aria-label="Bản phác thảo bánh kem"></div>
+    <img id="readyImg" alt="" hidden>
+    <span class="studio-badge" id="studioBadge"></span>
+  </div>
+  <div class="minis" id="minis"><figure><div id="secArt" class="mini-art"></div><figcaption id="secCap"></figcaption></figure><figure><div id="tvArt" class="mini-art"></div><figcaption>Nhìn từ trên xuống (mặt bánh, mặt đế)</figcaption></figure></div>
+  <p class="prev-note" id="prevNote"></p>
+  <div id="refWrap" hidden><p class="prev-note" style="margin-bottom:6px">Bánh thật tiệm đã làm có kiểu gần giống:</p><div class="refs" id="refs"></div></div>
+  <div class="cake-spec" id="cakeSpec"></div>
+</div>
+
+<div>
+  <p class="lbl">Bánh kem phô mai, sữa tươi</p>
+  <h2>Đặt bánh kem theo ý bạn</h2>
+  <div class="modes" role="group" aria-label="Cách đặt bánh">
+    <button type="button" data-mode="custom" aria-pressed="true">Tự thiết kế</button>
+    <button type="button" data-mode="ready" aria-pressed="false">Chọn mẫu có sẵn</button>
+  </div>
+  <div class="steps" id="stepNav">
+    <button type="button" data-step="1" class="on">1. Dáng &amp; cốt</button>
+    <button type="button" data-step="2">2. Kem &amp; viền</button>
+    <button type="button" data-step="3">3. Trang trí</button>
+    <button type="button" data-step="4">4. Chữ &amp; chốt</button>
+  </div>
+  <p class="prev-note note-m" id="prevNoteM"></p>
+  <div id="cakeBody"></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="hop-qua" data-cats="tet">
+<div class="wrap split">
+<div style="display:flex;flex-direction:column;gap:18px">
+  <div><p class="lbl">Quà Tết tự chọn</p><h2>Mix hộp mứt theo gram</h2><p class="muted" style="margin-top:6px">Chọn loại hộp, chọn vị và số gram từng vị trong 7 món mứt kẹo nhà làm. Giá tính ngay.</p></div>
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;gap:8px;font-size:15px"><span id="boxName"></span><b style="color:#E2C99A;white-space:nowrap" id="boxFill"></b></div>
+    <div style="height:4px;background:#7A3A3F;border-radius:2px"><div id="boxBar" style="height:100%;width:0;background:#E2C99A;transition:width .2s"></div></div>
+    <div class="slots" id="slots"></div>
+    <p style="font-size:13px;color:#D9C4B0">Chạm vào ngăn để bỏ vị đó ra.</p>
+  </div>
+</div>
+<div class="form">
+  <fieldset><legend>1. Loại hộp</legend><div class="opts" id="boxSizes" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div></fieldset>
+  <fieldset><legend>2. Chọn vị mứt &amp; số gram</legend><p class="muted" id="mixHint" style="font-size:14px"></p><div id="mixList"></div></fieldset>
+  <label class="f">3. Lời chúc in trên thiệp (không bắt buộc)<textarea class="in" id="boxMsg" rows="2" placeholder="VD: An khang thịnh vượng, vạn sự như ý"></textarea></label>
+  <div style="display:flex;align-items:center;justify-content:space-between"><span>Số hộp</span><div class="qty"><button type="button" id="bMinus" aria-label="Giảm số hộp">−</button><span id="bQty">1</span><button type="button" id="bPlus" aria-label="Tăng số hộp">+</button></div></div>
+  <div id="boxSum" style="display:flex;flex-direction:column;gap:6px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:6px"></div>
+  <button class="btn btn-p" id="boxAdd" type="button"></button>
+</div>
+</div>
+</section>
+
+<section class="sec wed" id="cuoi-hoi" data-cats="kem">
+<div class="wrap">
+  <div class="pic">
+    <div class="ph" style="color:#E9DCCB">Ảnh bánh cưới</div>
+    <img src="images/banh-cuoi.jpg" alt="Bánh cưới hỏi Thảo Bánh Kem" loading="lazy">
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+    <p class="lbl" style="color:#E2C99A;margin:0">Bánh cưới, bánh hỏi</p>
+    <h2>Thiết kế riêng cho ngày trọng đại</h2>
+    <p style="color:#E9DCCB">Chọn 2–3 tầng, màu, hoa và tượng cô dâu chú rể, xem ngay bản phác thảo. Tiệm gọi tư vấn trước khi làm, giao tận sảnh tiệc.</p>
+    <button class="btn" type="button" id="wedStart">Tự thiết kế bánh cưới</button>
+  </div>
+</div>
+</section>
+</main>
+
+<footer class="wrap foot" id="lien-he">
+<div>
+  <b id="fName">Thảo Bánh Kem</b>
+  <p style="margin-bottom:10px"><strong>Chi nhánh 1:</strong> Chợ Tân Hiệp, Châu Thành, Tiền Giang (cũ)<br>
+    <a href="https://maps.app.goo.gl/aHBsj3NZmgS1fCu49" target="_blank" rel="noopener">Xem bản đồ chi nhánh 1 →</a></p>
+  <p><strong>Chi nhánh 2:</strong> 60 Một Quang, Trung An, Đồng Tháp<br>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=10.4502736,106.3456146" target="_blank" rel="noopener">Xem bản đồ chi nhánh 2 →</a></p>
+</div>
+<div>
+  <p style="font-weight:600;margin-bottom:8px">Liên hệ đặt bánh &amp; mứt</p>
+  <p style="margin-bottom:4px">Gọi điện: <a href="tel:0946783608"><strong>0946 783 608</strong></a></p>
+  <p>Zalo: <a href="https://zalo.me/0946783608" target="_blank" rel="noopener"><strong>0946 783 608</strong></a></p>
+  <p class="muted" style="margin-top:8px">Mở cửa 7:00 – 21:00 mỗi ngày</p>
+</div>
+<div>
+  <p style="font-weight:600;margin-bottom:8px">Giao hàng</p>
+  <p class="muted">Làm mới mỗi ngày. Giao tận nơi nội thành, gửi hàng đi tỉnh cho các loại mứt Tết.</p>
+</div>
+</footer>
+
+<div class="mbar">
+<a class="btn btn-o sq" href="tel:0946783608" aria-label="Gọi 0946 783 608"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+<a class="btn btn-o" href="https://zalo.me/0946783608" target="_blank" rel="noopener"><span class="zl">Z</span>Nhắn Zalo</a>
+<button class="btn btn-p" id="mCart" type="button">Giỏ hàng</button>
+</div>
+
+<div class="ov" id="ov" aria-hidden="true">
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+<div class="phead"><h2 id="pTitle">Giỏ hàng</h2><button class="icon" id="pClose" aria-label="Đóng"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="pbody" id="pBody"></div>
+<div class="pfoot" id="pFoot"></div>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   CONFIG — CHỈ CẦN SỬA PHẦN NÀY. Xem HUONG-DAN.md.
+   Ảnh: bỏ vào thư mục images/, tên không dấu, không dấu cách, đuôi .jpg
+   ===================================================================== */
+window.CONFIG = {
+  shop: {
+    name: 'Thảo Bánh Kem', phone: '0946 783 608', zalo: '0946783608',
+    pickup: ['Chi nhánh 1 – Chợ Tân Hiệp', 'Chi nhánh 2 – 60 Một Quang, Trung An']
+  },
+
+  // TRANG GIỚI THIỆU: chỉ ghi điều đúng với tiệm. img = ảnh gia đình / gian bếp (để '' nếu chưa có)
+  about: {
+    label: 'Về Thảo Bánh Kem',
+    title: 'Hai đời làm bánh, một công thức nhà làm',
+    story: 'Tiệm bắt đầu từ gian bếp của gia đình. Công thức bánh và mứt được truyền lại qua hai thế hệ, vẫn làm thủ công từng mẻ như ngày đầu.',
+    img: '',
+    points: [
+      { title: 'Hai đời gia truyền', text: 'Công thức gia đình, giữ hương vị quen thuộc qua nhiều năm.' },
+      { title: 'Tự nhiên, không hóa chất', text: 'Không dùng chất bảo quản hay phụ gia. Màu và vị từ nguyên liệu thật.' },
+      { title: 'Làm mới mỗi ngày', text: 'Bánh kem làm trong ngày giao. Mứt Tết sên theo từng mẻ nhỏ.' },
+      { title: 'Hai chi nhánh', text: 'Chợ Tân Hiệp (Châu Thành) và Trung An (Đồng Tháp).' }
+    ]
+  },
+
+  // Tùy chọn: dán link Google Apps Script để đơn tự về Google Sheets (xem HUONG-DAN.md)
+  orderWebhook: '',
+
+  categories: [
+    { id: 'tet', name: 'Mứt & kẹo Tết' },
+    { id: 'kem', name: 'Bánh kem' },
+    { id: 'trungthu', name: 'Trung thu' }
+  ],
+
+  // per100g = giá 100g · step = mỗi lần bấm +/− · minGram = mua ít nhất · mix: true = cho vào hộp quà
+  products: [
+    { id: 'duadeo',    cat: 'tet', name: 'Mứt dừa dẻo',             per100g: 20000, step: 50, minGram: 100, img: 'images/mut-dua-deo.jpg',   mix: true, color: '#E8DCC2' },
+    { id: 'mangcau',   cat: 'tet', name: 'Mứt mãng cầu',            per100g: 25000, step: 50, minGram: 100, img: 'images/mut-mang-cau.jpg',  mix: true, color: '#C7BC93' },
+    { id: 'me',        cat: 'tet', name: 'Mứt me',                  per100g: 20000, step: 50, minGram: 100, img: 'images/mut-me.jpg',        mix: true, color: '#9A6A3E' },
+    { id: 'chumruot',  cat: 'tet', name: 'Mứt chùm ruột',           per100g: 15000, step: 50, minGram: 100, img: 'images/mut-chum-ruot.jpg', mix: true, color: '#C9707A' },
+    { id: 'chuoixao',  cat: 'tet', name: 'Mứt chuối xào đậu phộng', per100g: 15000, step: 50, minGram: 100, img: 'images/mut-chuoi-xao.jpg', mix: true, color: '#8A5638' },
+    { id: 'keokhom',   cat: 'tet', name: 'Kẹo khóm',                per100g: 12000, step: 50, minGram: 100, img: 'images/keo-khom.jpg',      mix: true, color: '#E0C46C' },
+    { id: 'mexung',    cat: 'tet', name: 'Kẹo mè xửng',             per100g: 12000, step: 50, minGram: 100, img: 'images/keo-me-xung.jpg',   mix: true, color: '#B98A4E' },
+    { id: 'kemsua',    cat: 'kem', name: 'Bánh kem thiết kế (1–3 tầng)', unit: 'Size 16–30 cm', price: null, img: 'images/hero-banh-cuoi.jpg', cake: true },
+    { id: 'banhnuong', cat: 'trungthu', name: 'Bánh Trung thu nướng', unit: 'Cái 150g', price: null, img: 'images/banh-trung-thu.jpg' }
+  ],
+
+  weightPresets: [100, 250, 500, 1000],
+  boxes: [
+    { n: 4, maxGram: 600,  price: 40000 },
+    { n: 6, maxGram: 900,  price: 60000 },
+    { n: 9, maxGram: 1200, price: 90000 }
+  ],
+  boxDefault: [['duadeo', 150], ['mangcau', 150], ['me', 150], ['chumruot', 150]],
+
+  /* ---------- BÁNH KEM ---------- */
+  // MẪU CÓ SẴN: CHỈ dùng ảnh bánh tiệm đã tự làm, để khách nhận đúng như ảnh.
+  // tiers = số tầng (để gợi ý ảnh tham khảo khi tự thiết kế) · extra = phụ thu thêm vào giá size
+  readyCakes: [
+    { id: 'cuoi-hoa-hong', name: 'Cưới hoa hồng đỏ, topper vàng', img: 'images/hero-banh-cuoi.jpg', tiers: 1, extra: 150000 },
+    { id: 'trai-tim',      name: 'Trái tim hoa trắng, nhẫn cưới', img: 'images/mau-banh-trai-tim.jpg', tiers: 1, extra: 120000 },
+    { id: 'ky-niem',       name: 'Kỷ niệm ngày cưới, topper đen', img: 'images/mau-banh-ky-niem.jpg', tiers: 1, extra: 130000 },
+    { id: 'toi-gian-chu',  name: 'Tối giản, chữ nhũ vàng', img: 'images/mau-banh-chu.jpg', tiers: 1, extra: 0 },
+    { id: 'cuoi-silhouette', name: 'Cưới hoa hồng, topper cầu hôn', img: 'images/banh-cuoi.jpg', tiers: 1, extra: 150000 }
+  ],
+
+  sizes: [
+    { cm: 16, label: '16 cm', guests: '4–6 khách', price: 250000 },
+    { cm: 20, label: '20 cm', guests: '8–12 khách', price: 390000 },
+    { cm: 24, label: '24 cm', guests: '15–18 khách', price: 540000 },
+    { cm: 26, label: '26 cm', guests: '18–22 khách', price: 620000 },
+    { cm: 30, label: '30 cm', guests: 'tiệc cưới', price: 850000 }
+  ],
+  tierExtra: { 1: 0, 2: 280000, 3: 580000 },   // phụ thu theo số tầng (tầng trên nhỏ dần)
+
+  // extra = phụ thu (đồng). 0 = không phụ thu. null = tiệm báo giá sau.
+  // CÁC MỤC MỚI ĐANG ĐỂ 0đ: ĐIỀN GIÁ THẬT CỦA TIỆM. Không đổi id (id quyết định cách vẽ).
+  shapes: [
+    { id: 'round',  name: 'Tròn',            extra: 0 },
+    { id: 'square', name: 'Vuông',           extra: 0 },
+    { id: 'rect',   name: 'Chữ nhật',        extra: 0 },
+    { id: 'heart',  name: 'Trái tim',        extra: 0 },
+    { id: 'oval',   name: 'Bầu dục (oval)',  extra: 0 },
+    { id: 'number', name: 'Chữ số / chữ cái', extra: 0, single: true },
+    { id: 'dome',   name: 'Hình vòm (dome)', extra: 0, single: true },
+    { id: 'theme',  name: 'Tạo hình 3D theo chủ đề', extra: null, single: true }
+  ],
+  sponges: [
+    { id: 'chiffon',   name: 'Bông lan (chiffon)', color: '#F2D59A', extra: 0, note: 'Mềm, nhẹ, xốp. Phổ biến nhất, hợp mọi kiểu trang trí.' },
+    { id: 'cheese',    name: 'Phô mai / Tiramisu', color: '#F4E3BC', extra: 0, note: 'Béo ngậy, đặc và mịn hơn bông lan.' },
+    { id: 'butter',    name: 'Butter cake',        color: '#E9C27E', extra: 0, note: 'Cốt chắc, chịu lực tốt, hợp bánh nhiều tầng hoặc bọc fondant.' },
+    { id: 'redvelvet', name: 'Red velvet',         color: '#9C2A33', extra: 0, note: 'Cốt đỏ mềm ẩm, cốt chắc.' },
+    { id: 'choco',     name: 'Socola đậm',         color: '#4E2D20', extra: 0, note: 'Cốt socola đậm, chắc.' }
+  ],
+  flavors: [
+    { name: 'Sữa tươi', color: '#FFF8EC' }, { name: 'Phô mai', color: '#F7E7B5' }, { name: 'Bắp phô mai', color: '#F6D978' },
+    { name: 'Sô-cô-la', color: '#5B3423' }, { name: 'Sữa tươi ít ngọt', color: '#FFFBF4' }
+  ],
+  coats: [
+    { id: 'whip',      name: 'Kem tươi',            extra: 0, note: 'Mịn, nhẹ, dễ ăn. Phổ biến nhất cho bánh sinh nhật.' },
+    { id: 'butter',    name: 'Kem bơ',              extra: 0, note: 'Đứng form, sắc nét, hợp bắt hoa nổi và viền cổ điển.' },
+    { id: 'fondant',   name: 'Fondant (đường dẻo)', extra: 0, note: 'Láng mịn, dễ tạo hình 3D, giữ dáng ở nhiệt độ thường.' },
+    { id: 'naked',     name: 'Bánh trần',           extra: 0, note: 'Trét kem rất mỏng, lộ cốt bánh, mộc mạc và hiện đại.' },
+    { id: 'seminaked', name: 'Bán trần',            extra: 0, note: 'Kem mỏng hơn bình thường, lộ nhẹ cốt bánh.' }
+  ],
+  colors: [
+    { id: 'white',  name: 'Trắng tinh',   hex: '#FBFAF6' },
+    { id: 'ivory',  name: 'Kem bơ',       hex: '#F4E6CC' },
+    { id: 'pink',   name: 'Hồng pastel',  hex: '#F5C9D5' },
+    { id: 'peach',  name: 'Cam đào',      hex: '#F7CFB4' },
+    { id: 'blue',   name: 'Xanh baby',    hex: '#C6DEF4' },
+    { id: 'mint',   name: 'Xanh mint',    hex: '#C8EADB' },
+    { id: 'yellow', name: 'Vàng bơ',      hex: '#F8E2A6' },
+    { id: 'lilac',  name: 'Tím lavender', hex: '#DCCCEE' },
+    { id: 'wine',   name: 'Đỏ rượu vang', hex: '#8A2636' },
+    { id: 'choco',  name: 'Nâu sô-cô-la', hex: '#6B4232' },
+    { id: 'black',  name: 'Đen',          hex: '#2A2523' }
+  ],
+  effects: [
+    { id: 'smooth', name: 'Trơn mịn',                extra: 0 },
+    { id: 'comb',   name: 'Gợn sóng (chải lược)',    extra: 0 },
+    { id: 'marble', name: 'Vân đá cẩm thạch',        extra: 0, two: true },
+    { id: 'ombre',  name: 'Loang màu (ombre)',       extra: 0, two: true },
+    { id: 'knife',  name: 'Quét bay (palette knife)', extra: 0, two: true }
+  ],
+  borders: [
+    { id: 'shell',   name: 'Viền sò',                   extra: 0 },
+    { id: 'rope',    name: 'Dây thừng',                 extra: 0 },
+    { id: 'pearl',   name: 'Hạt ngọc / chấm bi',        extra: 0 },
+    { id: 'star',    name: 'Viền sao',                  extra: 0 },
+    { id: 'ruffle',  name: 'Bèo / ruy băng',            extra: 0 },
+    { id: 'lambeth', name: 'Cổ điển nhiều lớp (Lambeth)', extra: 0 },
+    { id: 'drip',    name: 'Sốt chảy (drip)',           extra: 0 },
+    { id: 'none',    name: 'Không viền, cạnh sắc',      extra: 0 }
+  ],
+  flowerTypes: [
+    { id: 'none',   name: 'Không hoa' },
+    { id: 'butter', name: 'Hoa kem bơ', extra: 60000 },
+    { id: 'fresh',  name: 'Hoa tươi',   extra: 0 }
+  ],
+  flowerLayouts: [
+    { id: 'crescent', name: 'Trăng khuyết (lệch 1 bên)' },
+    { id: 'wreath',   name: 'Vòng nguyệt quế' },
+    { id: 'full',     name: 'Phủ kín mặt bánh' }
+  ],
+  flowerColors: [
+    { id: 'red', name: 'Đỏ', hex: '#B3243A' }, { id: 'pink', name: 'Hồng', hex: '#E89AAE' }, { id: 'white', name: 'Trắng', hex: '#FBF5EC' },
+    { id: 'peach', name: 'Cam đào', hex: '#F2B48A' }, { id: 'yellow', name: 'Vàng', hex: '#F2D06B' }, { id: 'purple', name: 'Tím', hex: '#9C7BC4' }
+  ],
+  fruits: [
+    { id: 'strawberry', name: 'Dâu tây',  extra: 50000 },
+    { id: 'blueberry',  name: 'Việt quất', extra: 0 },
+    { id: 'grape',      name: 'Nho',      extra: 0 },
+    { id: 'mango',      name: 'Xoài',     extra: 0 }
+  ],
+  fruitLayouts: [ { id: 'ring', name: 'Xếp viền mặt bánh' }, { id: 'pile', name: 'Chất giữa mặt bánh' } ],
+  accessories: [
+    { id: 'mica',     name: 'Bảng chữ mica',          extra: 0 },
+    { id: 'plaque',   name: 'Bảng chữ socola',        extra: 0 },
+    { id: 'photo',    name: 'Ảnh in giấy gạo',        extra: 0 },
+    { id: 'gold',     name: 'Lá vàng ăn được',        extra: 40000 },
+    { id: 'ribbon',   name: 'Nơ ruy băng',            extra: 0 },
+    { id: 'sprinkle', name: 'Cốm / ngọc trai đường',  extra: 0 },
+    { id: 'macaron',  name: 'Macaron',                extra: 50000 },
+    { id: 'couple',   name: 'Tượng cô dâu chú rể',    extra: 90000 },
+    { id: 'crown',    name: 'Vương miện',             extra: 70000 },
+    { id: 'bear',     name: 'Gấu nặn',                extra: 80000 },
+    { id: 'dino',     name: 'Khủng long',             extra: 80000 },
+    { id: 'car',      name: 'Xe ô tô',                extra: 70000 },
+    { id: 'rainbow',  name: 'Cầu vồng',               extra: 50000 }
+  ],
+  ribbonColor: '#8A2636',
+  // Phong cách: bấm 1 lần để có sẵn bộ trang trí phù hợp
+  styles: [
+    { id: 'minimal', name: 'Tối giản / Hàn Quốc', set: { border: 'none', effect: 'smooth', flowerType: 'none', fruits: [], acc: [], textFont: 'script' } },
+    { id: 'classic', name: 'Cổ điển',             set: { border: 'lambeth', effect: 'smooth', flowerType: 'none', fruits: [], acc: ['ribbon'] } },
+    { id: 'floral',  name: 'Hoa',                 set: { border: 'pearl', flowerType: 'butter', flowerLayout: 'crescent', fruits: [] } },
+    { id: 'fruit',   name: 'Trái cây tươi',       set: { border: 'none', flowerType: 'none', fruits: ['strawberry', 'blueberry', 'grape', 'mango'], fruitLayout: 'pile' } },
+    { id: 'theme',   name: 'Nhân vật / chủ đề',   set: { border: 'star', flowerType: 'none', fruits: [], acc: ['bear', 'sprinkle'] } }
+  ],
+  // ẢNH THẬT ĐỒ TRANG TRÍ (tùy chọn): chụp đồ thật, xóa nền (PNG trong suốt), bỏ vào images/deco/ rồi ghi tên file.
+  // Có ảnh thì bản phác thảo dùng ảnh thật thay cho hình vẽ.
+  decorPhotos: {
+    strawberry: '', blueberry: '', grape: '', grape_purple: '', mango: '', rose_butter: '', rose_fresh: '', macaron: '',
+    couple: '', crown: '', bear: '', dino: '', car: '', rainbow: ''
+  },
+  textColors: [
+    { id: 'gold',  name: 'Vàng ánh kim', hex: '#C9A13C' },
+    { id: 'wine',  name: 'Đỏ rượu vang', hex: '#8F1D2C' },
+    { id: 'white', name: 'Trắng kem',    hex: '#FFFFFF' },
+    { id: 'choco', name: 'Nâu sô-cô-la', hex: '#4A2C2A' },
+    { id: 'pink',  name: 'Hồng đậm',     hex: '#C9547A' }
+  ],
+  textFonts: [
+    { id: 'script',  name: 'Viết tay bay bổng', css: "'Dancing Script', cursive", k: 1.15 },
+    { id: 'classic', name: 'Sang trọng',        css: "'Playfair Display', serif", k: 0.95 },
+    { id: 'modern',  name: 'Hiện đại',          css: "'Be Vietnam Pro', sans-serif", k: 0.85 },
+    { id: 'cute',    name: 'Dễ thương cho bé',  css: "'Mali', cursive", k: 0.95 }
+  ],
+  textPos: [
+    { id: 'front', name: 'Thân bánh' },
+    { id: 'top',   name: 'Mặt bánh' },
+    { id: 'board', name: 'Mặt đế bánh' }
+  ],
+  presets: [
+    { name: 'Cưới sang trọng', set: { shape: 'round', tiersCount: 2, sizeIdx: 4, coat: 'butter', tiers: [{ color: 'white', border: 'lambeth' }, { color: 'ivory', border: 'pearl' }], flowerType: 'fresh', flowerLayout: 'crescent', flowerColor: 'white', fruits: [], acc: ['couple', 'gold'], msg: 'Nhân & Thảo', subMsg: '20.12.2026', textPos: 'board', textFont: 'script', textColor: 'wine' } },
+    { name: 'Sinh nhật bé trai', set: { shape: 'round', tiersCount: 1, sizeIdx: 1, coat: 'whip', tiers: [{ color: 'blue', effect: 'ombre', color2: 'white', border: 'drip' }], flowerType: 'none', fruits: ['blueberry'], fruitLayout: 'ring', acc: ['dino', 'car', 'sprinkle'], msg: 'Happy Birthday', subMsg: 'Bé Bin 3 tuổi', textPos: 'front', textFont: 'cute', textColor: 'choco' } },
+    { name: 'Trái tim bé gái', set: { shape: 'heart', tiersCount: 1, sizeIdx: 1, coat: 'whip', tiers: [{ color: 'pink', border: 'ruffle' }], flowerType: 'butter', flowerLayout: 'crescent', flowerColor: 'white', fruits: ['strawberry'], acc: ['crown', 'macaron'], msg: 'Bé Na', subMsg: 'Tròn 1 tuổi', textPos: 'top', textFont: 'cute', textColor: 'wine' } },
+    { name: 'Trái cây tươi', set: { shape: 'round', tiersCount: 1, sizeIdx: 1, coat: 'seminaked', sponge: 'chiffon', tiers: [{ color: 'white', border: 'none' }], flowerType: 'none', fruits: ['strawberry', 'blueberry', 'grape', 'mango'], fruitLayout: 'pile', acc: ['plaque'], plaqueText: 'Happy Birthday', msg: '', subMsg: '', textPos: 'front' } },
+    { name: 'Tối giản Hàn Quốc', set: { shape: 'square', tiersCount: 1, sizeIdx: 0, coat: 'whip', tiers: [{ color: 'peach', border: 'none', effect: 'smooth' }], flowerType: 'none', fruits: [], acc: [], msg: 'Happy day', subMsg: 'love you', textPos: 'top', textFont: 'script', textColor: 'choco' } },
+    { name: 'Bánh số tuổi', set: { shape: 'number', digits: '18', sizeIdx: 2, coat: 'whip', tiers: [{ color: 'white', border: 'pearl' }], flowerType: 'butter', flowerColor: 'pink', fruits: ['strawberry', 'blueberry'], acc: ['macaron'], msg: 'Chúc mừng sinh nhật', subMsg: '', textPos: 'board', textFont: 'script', textColor: 'wine' } }
+  ],
+  slots: ['08:00 – 11:00', '11:00 – 14:00', '14:00 – 17:00', '17:00 – 20:00']
+};
+</script>
+
+<script>
+{
+const C = window.CONFIG;
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const money = (n) => (n == null ? 'Liên hệ' : Number(n).toLocaleString('vi-VN') + 'đ');
+const digits = (s) => String(s || '').replace(/\D/g, '');
+const zaloUrl = () => 'https://zalo.me/' + digits(C.shop.zalo);
+const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const vnDate = (d) => (d ? d.split('-').reverse().join('/') : '');
+const byWeight = (p) => p && p.per100g !== undefined;
+const gPrice = (p, g) => Math.round(p.per100g * g / 100);
+const fmtG = (g) => (g >= 1000 ? (g / 1000).toLocaleString('vi-VN') + ' kg' : g + 'g');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let toastT;
+const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400); };
+function picHTML(src, label) { return '<div class="ph">' + esc(label) + '</div>' + (src ? '<img src="' + esc(src) + '" alt="' + esc(label) + '" loading="lazy">' : ''); }
+function fixImgs(root) { (root || document).querySelectorAll('img').forEach((im) => { if (im.complete && im.src && im.naturalWidth === 0) im.style.opacity = 0; im.addEventListener('error', () => { im.style.opacity = 0; }, { once: true }); }); }
+
+/* ---------- SẢN PHẨM ---------- */
+let activeTab = 'all';
+function renderTabs() {
+  const list = [{ id: 'all', name: 'Tất cả' }].concat(C.categories);
+  $('#tabs').innerHTML = list.map((c) => '<button class="tab" type="button" data-tab="' + esc(c.id) + '" aria-pressed="' + (c.id === activeTab) + '">' + esc(c.name) + '</button>').join('');
+}
+function renderGrid() {
+  const items = C.products.filter((p) => activeTab === 'all' || p.cat === activeTab);
+  const plus = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  let h = items.map((p) =>
+    '<article class="card"><div class="pic">' + (p.cake ? cakeSVG(Object.assign(designOf(withPreset(BASE, C.presets[1])), { uid: 'gc', dims: false, msg: '', sub: '' })) : picHTML(p.img, p.name)) +
+    '<button class="add" type="button" data-add="' + esc(p.id) + '" aria-label="' + (p.cake ? 'Đặt ' : 'Chọn ') + esc(p.name) + '">' + plus + '</button></div>' +
+    '<div><h3>' + esc(p.name) + '</h3><p class="price">' +
+    (byWeight(p) ? '<b>' + money(p.per100g * 10) + '/kg</b> · ' + money(p.per100g) + '/100g' : esc(p.unit) + ' · <b>' + (p.cake ? 'Từ ' + money(C.sizes[0].price) : money(p.price)) + '</b>') +
+    '</p></div></article>').join('');
+  // Tab Bánh kem: hiện thêm các mẫu bánh có sẵn của tiệm
+  if (activeTab === 'kem') h += C.readyCakes.map((r) => '<article class="card"><div class="pic">' + picHTML(r.img, r.name) + '<button class="add" type="button" data-readycard="' + esc(r.id) + '" aria-label="Đặt mẫu ' + esc(r.name) + '">' + plus + '</button></div><div><h3>' + esc(r.name) + '</h3><p class="price">Mẫu có sẵn · <b>Từ ' + money(C.sizes[0].price + (r.extra || 0)) + '</b></p></div></article>').join('');
+  $('#grid').innerHTML = h;
+  fixImgs($('#grid'));
+  // Chọn danh mục nào thì cả trang chỉ hiện phần của danh mục đó
+  document.querySelectorAll('[data-cats]').forEach((sec) => { sec.hidden = activeTab !== 'all' && !sec.dataset.cats.split(' ').includes(activeTab); });
+  const cat = C.categories.find((c) => c.id === activeTab), fn = $('#filterNote');
+  fn.hidden = !cat;
+  if (cat) fn.innerHTML = '<span>Đang xem: <b style="color:var(--ink)">' + esc(cat.name) + '</b>' + (activeTab === 'kem' ? ' · kèm phần đặt bánh và bánh cưới bên dưới' : activeTab === 'tet' ? ' · kèm phần mix hộp quà bên dưới' : '') + '</span><button class="link" type="button" data-tab="all">Xem tất cả</button>';
+}
+$('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) { activeTab = b.dataset.tab; renderTabs(); renderGrid(); } });
+$('#filterNote').addEventListener('click', (e) => { if (e.target.closest('[data-tab]')) { activeTab = 'all'; renderTabs(); renderGrid(); } });
+// Bấm link tới phần đang bị ẩn (VD menu "Đặt bánh kem" khi đang lọc Mứt Tết) thì bỏ lọc trước khi cuộn
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]'); if (!a || a.getAttribute('href').length < 2) return;
+  const t = document.querySelector(a.getAttribute('href')); if (!t) return;
+  const sec = t.closest('[data-cats]');
+  if (sec && sec.hidden) { activeTab = 'all'; renderTabs(); renderGrid(); }
+}, true);
+$('#grid').addEventListener('click', (e) => {
+  const rc = e.target.closest('[data-readycard]');
+  if (rc) { S.mode = 'ready'; S.readyId = rc.dataset.readycard; S.confirmed = false; renderStep(); $('#banh-kem').scrollIntoView(); return; }
+  const b = e.target.closest('[data-add]'); if (!b) return;
+  const p = C.products.find((x) => x.id === b.dataset.add); if (!p) return;
+  if (p.cake) { $('#banh-kem').scrollIntoView(); return; }
+  if (byWeight(p)) { openWeigh(p); return; }
+  addToCart({ key: p.id, name: p.name, detail: p.unit, price: p.price, img: p.img });
+});
+
+/* =====================================================================
+   BẢN PHÁC THẢO BÁNH KEM — vẽ theo đúng từng lựa chọn, có ánh sáng, bóng và chất kem
+   ===================================================================== */
+const rgb = (h) => { h = String(h).replace('#', ''); if (h.length === 3) h = h.split('').map((c) => c + c).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const mixc = (h, to, a) => 'rgb(' + rgb(h).map((v, i) => Math.round(v + ([255, 255, 255][i] * (to === 'w') - v) * a)).join(',') + ')';
+const dk = (h, a) => mixc(h, 'k', a), lt = (h, a) => mixc(h, 'w', a);
+const lum = (h) => { const [r, g, b] = rgb(h); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+const R = (n) => Math.round(n * 10) / 10;
+const rnd = (seed) => { let s = (seed % 2147483646) + 1; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; };
+const pick = (arr, id) => arr.find((x) => x.id === id) || arr[0];
+const P = (pts) => pts.map((q, i) => (i ? 'L' : 'M') + R(q[0]) + ' ' + R(q[1])).join(' ');
+
+// Ảnh thật của đồ trang trí (PNG đã xóa nền) — nếu tiệm khai báo trong CONFIG.decorPhotos
+const PHOTO = {};
+Object.keys(C.decorPhotos || {}).forEach((k) => {
+  const src = C.decorPhotos[k]; if (!src) return;
+  const im = new Image();
+  im.onload = () => { try { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); PHOTO[k] = c.toDataURL('image/png'); } catch (e) { PHOTO[k] = src; } if (typeof updatePreview === 'function') updatePreview(); };
+  im.src = src;
+});
+const photoOr = (key, x, y, size, vec) => PHOTO[key] ? '<image href="' + PHOTO[key] + '" x="' + R(x - size / 2) + '" y="' + R(y - size / 2) + '" width="' + R(size) + '" height="' + R(size) + '" preserveAspectRatio="xMidYMid meet"/>' : vec();
+
+/* ---------- hình học ---------- */
+function outline(shape, a, b, n) {
+  const p = [];
+  for (let j = 0; j < n; j++) {
+    const t = Math.PI * 2 * j / n, c = Math.cos(t), s = Math.sin(t);
+    if (shape === 'square' || shape === 'rect') { const q = 2 / 9; p.push([a * Math.sign(c) * Math.abs(c) ** q, b * Math.sign(s) * Math.abs(s) ** q]); }
+    else if (shape === 'heart') { const x = 16 * s ** 3, y = 13 * c - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); p.push([x / 16 * a, -(y + 2.5) / 14.5 * b]); }
+    else p.push([a * c, b * s]);
+  }
+  return p;
+}
+function frontIdx(p) {
+  let iMin = 0, iMax = 0;
+  p.forEach((q, i) => { if (q[0] < p[iMin][0] - 0.01) iMin = i; if (q[0] > p[iMax][0] + 0.01) iMax = i; });
+  const out = []; for (let i = iMax; ; i = (i + 1) % p.length) { out.push(i); if (i === iMin || out.length > p.length) break; }
+  return out;
+}
+const DEPTH = { round: 1, oval: 0.82, square: 1, rect: 0.72, heart: 1.05, dome: 1, theme: 1 };
+const WIDTHF = { round: 1, oval: 1.2, square: 1, rect: 1.32, heart: 1.08, dome: 1, theme: 1, number: 1 };
+function tierGeo(shape, w, h, cx, yB, ratio) {
+  const base = shape === 'dome' || shape === 'theme' ? 'round' : shape;
+  const a = w / 2, b = a * ratio * (DEPTH[shape] || 1), n = 120;
+  const rel = outline(base, a, b, n), yT = yB - h;
+  const top = rel.map((q) => [cx + q[0], yT + q[1]]);
+  const fi = frontIdx(rel), ft = fi.map((i) => top[i]), fb = fi.map((i) => [top[i][0], top[i][1] + h]);
+  const side = P([ft[0]].concat(fb, ft.slice().reverse())) + ' Z';
+  return { shape, a, b, w, h, yT, yB, cx, rel, top, ft, fb, side, topD: P(top) + ' Z', ratio: b / a };
+}
+// điểm trên mặt bánh: t = 0..1 quanh viền (0 = phải, .25 = trước, .5 = trái, .75 = sau), rf = 0..1 từ tâm ra viền
+function onTop(g, t, rf) {
+  if (g.shape === 'heart') { const q = g.rel[Math.round(((t + 0.25) % 1) * g.rel.length) % g.rel.length]; return [g.cx + q[0] * rf, g.yT + q[1] * rf + g.b * 0.05]; }
+  const q = g.rel[Math.round((t % 1) * g.rel.length) % g.rel.length]; return [g.cx + q[0] * rf, g.yT + q[1] * rf];
+}
+
+/* ---------- đồ trang trí vẽ chi tiết ---------- */
+function defsCommon(u) {
+  return '<radialGradient id="' + u + 'gStraw" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#FF6B6B"/><stop offset=".55" stop-color="#D81E2C"/><stop offset="1" stop-color="#8E0E18"/></radialGradient>' +
+    '<radialGradient id="' + u + 'gBlue" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7C8FC9"/><stop offset=".5" stop-color="#34437A"/><stop offset="1" stop-color="#171E3B"/></radialGradient>' +
+    '<radialGradient id="' + u + 'gGrapeG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E6F3A0"/><stop offset=".6" stop-color="#9DC24A"/><stop offset="1" stop-color="#5E8424"/></radialGradient>' +
+    '<radialGradient id="' + u + 'gGrapeP" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#C58BD3"/><stop offset=".6" stop-color="#6E2F82"/><stop offset="1" stop-color="#36123F"/></radialGradient>' +
+    '<linearGradient id="' + u + 'gMango" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE07A"/><stop offset=".6" stop-color="#FFB632"/><stop offset="1" stop-color="#E8891C"/></linearGradient>' +
+    '<linearGradient id="' + u + 'gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8DB86A"/><stop offset="1" stop-color="#3E6B2E"/></linearGradient>' +
+    '<linearGradient id="' + u + 'gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".35" stop-color="#E2B84A"/><stop offset=".6" stop-color="#B48422"/><stop offset=".8" stop-color="#F3D677"/><stop offset="1" stop-color="#9C7017"/></linearGradient>' +
+    '<linearGradient id="' + u + 'gChoc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E4128"/><stop offset="1" stop-color="#3A1F12"/></linearGradient>' +
+    '<filter id="' + u + 'blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>' +
+    '<filter id="' + u + 'soft"><feGaussianBlur stdDeviation=".5"/></filter>' +
+    '<filter id="' + u + 'grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>' +
+    '<filter id="' + u + 'crumb" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .2  0 0 0 0 .1  -1.6 0 0 0 1.05"/><feComposite in2="SourceGraphic" operator="in"/></filter>';
+}
+function strawberry(u, x, y, s, half) {
+  return photoOr('strawberry', x, y, 22 * s, () => '<g transform="translate(' + R(x) + ' ' + R(y) + ') scale(' + R(s) + ')"><ellipse cx="0" cy="9" rx="7" ry="2" fill="#000" opacity=".15"/>' +
+    (half ? '<path d="M0 -8 C8 -8 10 0 0 10 C-10 0 -8 -8 0 -8 Z" fill="url(#' + u + 'gStraw)"/><path d="M0 -6 C6 -6 7 0 0 7 C-7 0 -6 -6 0 -6 Z" fill="#FFE3E0"/><path d="M0 -5 C3 -4 3 1 0 5 C-3 1 -3 -4 0 -5 Z" fill="#F7A6A6"/>'
+      : '<path d="M0 -7 C8 -7 10 1 0 10 C-10 1 -8 -7 0 -7 Z" fill="url(#' + u + 'gStraw)"/>' + [[-3, -2], [2, -3], [-1, 2], [3, 2], [-4, 3], [0, 6], [4, -1]].map((p) => '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx=".55" ry=".8" fill="#F7D774"/>').join('') +
+      '<ellipse cx="-3" cy="-3" rx="2.4" ry="1.4" fill="#fff" opacity=".35"/>') +
+    '<path d="M0 -6 L-6 -9 L-2 -7 L-4 -11 L0 -8 L4 -11 L2 -7 L6 -9 Z" fill="url(#' + u + 'gLeaf)"/></g>');
+}
+function blueberry(u, x, y, s) {
+  return photoOr('blueberry', x, y, 14 * s, () => '<g transform="translate(' + R(x) + ' ' + R(y) + ') scale(' + R(s) + ')"><ellipse cx="0" cy="5" rx="5" ry="1.5" fill="#000" opacity=".15"/><circle r="5.5" fill="url(#' + u + 'gBlue)"/><circle r="5.5" fill="#C9D3EA" opacity=".16"/><path d="M-1.6 -3.6 L0 -2.4 L1.6 -3.6 L1 -1.8 L-1 -1.8 Z" fill="#1A2140"/><circle cx="-2" cy="-1.5" r="1.2" fill="#fff" opacity=".3"/></g>');
+}
+function grape(u, x, y, s, purple) {
+  return photoOr(purple ? 'grape_purple' : 'grape', x, y, 16 * s, () => '<g transform="translate(' + R(x) + ' ' + R(y) + ') scale(' + R(s) + ')"><ellipse cx="0" cy="6" rx="5" ry="1.4" fill="#000" opacity=".15"/><ellipse rx="5.2" ry="6.4" fill="url(#' + u + (purple ? 'gGrapeP' : 'gGrapeG') + ')"/><ellipse cx="-1.8" cy="-2.6" rx="1.4" ry="2" fill="#fff" opacity=".45"/></g>');
+}
+function mango(u, x, y, s, rot) {
+  return photoOr('mango', x, y, 18 * s, () => '<g transform="translate(' + R(x) + ' ' + R(y) + ') rotate(' + R(rot) + ') scale(' + R(s) + ')"><rect x="-7" y="-5" width="14" height="10" rx="2.5" fill="url(#' + u + 'gMango)"/><rect x="-5" y="-4" width="6" height="2" rx="1" fill="#FFF3C2" opacity=".6"/></g>');
+}
+function leaf(u, x, y, r, a) { return '<g transform="translate(' + R(x) + ' ' + R(y) + ') rotate(' + R(a) + ')"><path d="M0 0 C' + R(r * 0.4) + ' ' + R(-r * 0.45) + ' ' + R(r * 1.4) + ' ' + R(-r * 0.4) + ' ' + R(r * 1.9) + ' 0 C' + R(r * 1.4) + ' ' + R(r * 0.4) + ' ' + R(r * 0.4) + ' ' + R(r * 0.45) + ' 0 0 Z" fill="url(#' + u + 'gLeaf)"/><path d="M0 0 L' + R(r * 1.8) + ' 0" stroke="#2F5222" stroke-width=".5" opacity=".6"/></g>'; }
+const roseGrads = {};
+function roseDef(u, col) {
+  const id = u + 'r' + col.replace(/[^0-9a-z]/gi, '');
+  if (!roseGrads[id]) roseGrads[id] = '<radialGradient id="' + id + '" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="' + dk(col, 0.35) + '"/><stop offset=".55" stop-color="' + col + '"/><stop offset="1" stop-color="' + lt(col, 0.18) + '"/></radialGradient>';
+  return id;
+}
+function rose(u, x, y, r, col, fresh) {
+  return photoOr(fresh ? 'rose_fresh' : 'rose_butter', x, y, r * 2.4, () => {
+    const g = roseDef(u, col);
+    let o = '<g transform="translate(' + R(x) + ' ' + R(y) + ') scale(1 .82)"><ellipse cx="0" cy="' + R(r * 0.9) + '" rx="' + R(r * 1.05) + '" ry="' + R(r * 0.35) + '" fill="#000" opacity=".16"/>';
+    for (let k = 0; k < 6; k++) { const a = k * 60 + 15, ca = Math.cos(a * Math.PI / 180), sa = Math.sin(a * Math.PI / 180); o += '<ellipse cx="' + R(ca * r * 0.5) + '" cy="' + R(sa * r * 0.5) + '" rx="' + R(r * 0.6) + '" ry="' + R(r * 0.46) + '" transform="rotate(' + a + ' ' + R(ca * r * 0.5) + ' ' + R(sa * r * 0.5) + ')" fill="url(#' + g + ')" stroke="' + dk(col, 0.22) + '" stroke-width="' + (fresh ? '.4' : '.7') + '"/>'; }
+    for (let k = 0; k < 4; k++) { const a = k * 90 + 45, ca = Math.cos(a * Math.PI / 180), sa = Math.sin(a * Math.PI / 180); o += '<ellipse cx="' + R(ca * r * 0.25) + '" cy="' + R(sa * r * 0.25) + '" rx="' + R(r * 0.4) + '" ry="' + R(r * 0.3) + '" transform="rotate(' + a + ' ' + R(ca * r * 0.25) + ' ' + R(sa * r * 0.25) + ')" fill="' + col + '" stroke="' + dk(col, 0.25) + '" stroke-width=".5"/>'; }
+    o += '<circle r="' + R(r * 0.3) + '" fill="' + dk(col, 0.18) + '"/><path d="M' + R(-r * 0.2) + ' 0 A' + R(r * 0.2) + ' ' + R(r * 0.2) + ' 0 1 1 ' + R(r * 0.06) + ' ' + R(r * 0.18) + ' M' + R(-r * 0.08) + ' ' + R(-r * 0.02) + ' A' + R(r * 0.09) + ' ' + R(r * 0.09) + ' 0 1 1 ' + R(r * 0.05) + ' ' + R(r * 0.08) + '" fill="none" stroke="' + dk(col, 0.45) + '" stroke-width="' + R(Math.max(0.6, r * 0.07)) + '" stroke-linecap="round"/>';
+    if (!fresh) for (let k = 0; k < 6; k++) { const a = (k * 60 + 15) * Math.PI / 180; o += '<path d="M' + R(Math.cos(a) * r * 0.35) + ' ' + R(Math.sin(a) * r * 0.35) + ' L' + R(Math.cos(a) * r * 0.85) + ' ' + R(Math.sin(a) * r * 0.85) + '" stroke="' + lt(col, 0.35) + '" stroke-width=".6" opacity=".7"/>'; }
+    return o + '</g>';
+  });
+}
+function babysBreath(x, y, s, r1) { let o = ''; for (let i = 0; i < 7; i++) o += '<circle cx="' + R(x + (r1() - 0.5) * s * 2.4) + '" cy="' + R(y + (r1() - 0.5) * s * 1.2) + '" r="' + R(s * 0.16) + '" fill="#FFFFFF" stroke="#D9D3C8" stroke-width=".35"/>'; return o; }
+function macaron(x, y, s, c) {
+  return photoOr('macaron', x, y, 20 * s, () => '<g transform="translate(' + R(x) + ' ' + R(y) + ') scale(' + R(s) + ')"><ellipse cx="0" cy="5" rx="9" ry="2.4" fill="#000" opacity=".15"/><ellipse cx="0" cy="3" rx="9" ry="3.6" fill="' + dk(c, 0.1) + '"/><rect x="-8.6" y="1.5" width="17.2" height="1.6" fill="' + dk(c, 0.22) + '" opacity=".5"/><rect x="-8" y="-1" width="16" height="3" fill="#FFF8EC"/><rect x="-8.6" y="-2.6" width="17.2" height="1.6" fill="' + dk(c, 0.22) + '" opacity=".5"/><ellipse cx="0" cy="-3" rx="9" ry="3.9" fill="' + c + '"/><ellipse cx="-2.5" cy="-4" rx="4" ry="1.2" fill="#FFFFFF" opacity=".5"/></g>');
+}
+const TOPPERS = {
+  couple: '<g fill="url(#UgGold)" stroke="#8E6A1E" stroke-width=".5"><rect x="-1" y="-6" width="2" height="12"/><circle cx="-9" cy="-60" r="5.5"/><path d="M-15 -54 h12 v22 h-2 v24 h-3 v-24 h-2 v24 h-3 v-24 h-2 z"/><circle cx="9" cy="-60" r="5"/><path d="M5 -55 h8 l9 38 h-26 z"/><path d="M0 -74 c-3 -4 -8 -1 -5 3 l5 5 l5 -5 c3 -4 -2 -7 -5 -3z"/><rect x="-26" y="-12" width="52" height="3" rx="1.5"/></g>',
+  crown: '<g><path d="M-24 0 L-28 -28 L-13 -14 L0 -36 L13 -14 L28 -28 L24 0 Z" fill="url(#UgGold)" stroke="#8E6A1E" stroke-width="1"/><rect x="-24" y="-5" width="48" height="6" fill="#C9A13C"/><circle cx="0" cy="-36" r="3" fill="#E54B6A"/><circle cx="-28" cy="-28" r="2.5" fill="#6FB1E3"/><circle cx="28" cy="-28" r="2.5" fill="#6FB1E3"/><circle cx="0" cy="-16" r="3.5" fill="#E54B6A"/><circle cx="-12" cy="-6" r="1.6" fill="#fff"/><circle cx="0" cy="-6" r="1.6" fill="#fff"/><circle cx="12" cy="-6" r="1.6" fill="#fff"/></g>',
+  bear: '<g><ellipse cx="0" cy="-14" rx="17" ry="15" fill="#A8774F"/><ellipse cx="0" cy="-10" rx="9" ry="9" fill="#E8C9A6"/><circle cx="-12" cy="-50" r="6.5" fill="#A8774F"/><circle cx="12" cy="-50" r="6.5" fill="#A8774F"/><circle cx="-12" cy="-50" r="3.2" fill="#E8C9A6"/><circle cx="12" cy="-50" r="3.2" fill="#E8C9A6"/><circle cx="0" cy="-38" r="15" fill="#A8774F"/><ellipse cx="0" cy="-33" rx="6.5" ry="5" fill="#E8C9A6"/><circle cx="-5.5" cy="-41" r="1.8" fill="#2B211C"/><circle cx="5.5" cy="-41" r="1.8" fill="#2B211C"/><ellipse cx="0" cy="-35" rx="2.4" ry="1.8" fill="#2B211C"/><circle cx="-10" cy="-35" r="2.5" fill="#F3A5A5" opacity=".7"/><circle cx="10" cy="-35" r="2.5" fill="#F3A5A5" opacity=".7"/><ellipse cx="-5" cy="-46" rx="5" ry="3" fill="#fff" opacity=".18"/></g>',
+  dino: '<g><path d="M-30 0 C-34 -10 -22 -22 -6 -20 C2 -34 10 -46 18 -46 C27 -46 29 -38 23 -36 C17 -34 14 -32 13 -24 C24 -18 30 -8 34 0 Z" fill="#6DB36D"/><path d="M-20 -21 l4 -8 l4 7 l4 -9 l4 8 l4 -8 l3 7" fill="#4C8E4C"/><circle cx="20" cy="-41" r="1.8" fill="#2B211C"/><rect x="-18" y="-4" width="7" height="6" rx="2" fill="#4C8E4C"/><rect x="10" y="-4" width="7" height="6" rx="2" fill="#4C8E4C"/><path d="M-20 -14 C-10 -18 4 -18 12 -14" stroke="#9BD49B" stroke-width="2" fill="none" opacity=".6"/></g>',
+  car: '<g><path d="M-30 -8 C-30 -16 -26 -18 -18 -19 L-10 -30 C-8 -32 10 -32 13 -30 L21 -19 C28 -18 31 -15 31 -8 Z" fill="#D94A4A"/><path d="M-6 -28 L10 -28 L16 -19 L-12 -19 Z" fill="#CFE6F7"/><line x1="2" y1="-28" x2="2" y2="-19" stroke="#D94A4A" stroke-width="2"/><path d="M-26 -14 H26" stroke="#F28B8B" stroke-width="2"/><circle cx="-17" cy="-6" r="6.5" fill="#333"/><circle cx="18" cy="-6" r="6.5" fill="#333"/><circle cx="-17" cy="-6" r="2.5" fill="#BBB"/><circle cx="18" cy="-6" r="2.5" fill="#BBB"/></g>',
+  rainbow: '<g fill="none" stroke-width="4.5">' + ['#E55B5B', '#F2994A', '#F2D04A', '#6FBF73', '#5B9BE5'].map((c, i) => '<path d="M' + (-32 + i * 4.5) + ' -4 A' + (32 - i * 4.5) + ' ' + (32 - i * 4.5) + ' 0 0 1 ' + (32 - i * 4.5) + ' -4" stroke="' + c + '"/>').join('') +
+    '</g><g fill="#FFFFFF" stroke="#E2DCD2" stroke-width=".6"><circle cx="-30" cy="-4" r="7"/><circle cx="-23" cy="-6" r="6"/><circle cx="30" cy="-4" r="7"/><circle cx="23" cy="-6" r="6"/></g>'
+};
+const TOPPER_H = { couple: 76, crown: 36, bear: 58, dino: 46, car: 32, rainbow: 38, mica: 46 };
+
+/* ---------- vẽ bánh (nhìn chếch từ trước) ---------- */
+function cakeSVG(d) {
+  const u = d.uid || 'm', W = 400, H = 520, cx = 200, ratio = 0.34;
+  const r1 = rnd(String(JSON.stringify([d.shape, d.cm, d.tiers, d.acc, d.fruits])).split('').reduce((s, c) => s + c.charCodeAt(0), 7));
+  const single = d.shape === 'number' || d.shape === 'dome' || d.shape === 'theme';
+  const n = single ? 1 : d.tiers.length, D = d.cm;
+  const diam = (i) => Math.max(10, D - i * (D >= 24 ? 6 : 4));
+  const hcm = (i) => (i === 0 ? 10 : 9);
+  let totH = 0; for (let i = 0; i < n; i++) totH += hcm(i);
+  const tops = d.acc.filter((x) => TOPPERS[x] || x === 'mica');
+  const wf = WIDTHF[d.shape] || 1;
+  const k = Math.min(265 / (D * wf), (tops.length ? 230 : 280) / (totH + D * ratio * 0.5), 11.5);
+  const base = 440;
+  let defs = defsCommon(u), back = [], front = [], body = '';
+  const g0w = D * k * wf;
+  const boardShape = d.shape === 'square' || d.shape === 'rect' ? d.shape : 'round';
+  const boardText = d.pos === 'board' && (d.msg || d.sub);
+  const bg = tierGeo(boardShape, g0w + (boardText ? 70 : 38), 9, cx, base + 9, ratio);
+  // nền studio + mặt bàn + đế bánh
+  defs += '<radialGradient id="' + u + 'bg" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#FBF6EE"/><stop offset="1" stop-color="#E9DECF"/></radialGradient>';
+  let out = '<rect x="-400" y="-200" width="1200" height="1000" fill="url(#' + u + 'bg)"/><rect x="-400" y="' + (base + 6) + '" width="1200" height="400" fill="#E4D6C2"/>' +
+    '<ellipse cx="' + cx + '" cy="' + (base + 16) + '" rx="' + R(bg.a + 18) + '" ry="' + R(bg.b * 0.8) + '" fill="#4A3020" opacity=".18" filter="url(#' + u + 'blur)"/>' +
+    '<path d="' + bg.side + '" fill="#B8913F"/><path d="' + bg.topD + '" fill="#E5C77F"/><path d="' + bg.topD + '" fill="url(#' + u + 'gGold)" opacity=".35"/>';
+  const G = [];
+  if (d.shape === 'number') return numberCake(d, u, defs, out, cx, base, k, bg);
+  let y = base;
+  for (let i = 0; i < n; i++) { const g = tierGeo(d.shape, diam(i) * k * wf, hcm(i) * k * (d.shape === 'dome' ? 1.25 : 1), cx, y, ratio); G.push(g); y = g.yT; }
+  G.forEach((g, i) => {
+    const t = d.tiers[Math.min(i, d.tiers.length - 1)], c = t.color, c2 = t.color2 || '#FFFFFF';
+    const coat = d.coat, naked = coat === 'naked' || coat === 'seminaked';
+    const sideCol = naked ? d.sponge.color : c;
+    // bóng của tầng này đổ lên tầng dưới / đế
+    out += '<ellipse cx="' + cx + '" cy="' + R(g.yB + g.b * 0.15) + '" rx="' + R(g.a * 1.02) + '" ry="' + R(g.b * 0.9) + '" fill="#3A2416" opacity=".2" filter="url(#' + u + 'blur)"/>';
+    const flat = g.shape === 'square' || g.shape === 'rect';
+    defs += '<linearGradient id="' + u + 'sd' + i + '" gradientUnits="userSpaceOnUse" x1="' + R(cx - g.a) + '" x2="' + R(cx + g.a) + '" y1="0" y2="0">' + (flat
+      ? '<stop offset="0" stop-color="' + dk(sideCol, 0.1) + '"/><stop offset=".08" stop-color="' + sideCol + '"/><stop offset=".5" stop-color="' + lt(sideCol, 0.08) + '"/><stop offset=".92" stop-color="' + sideCol + '"/><stop offset="1" stop-color="' + dk(sideCol, 0.14) + '"/>'
+      : '<stop offset="0" stop-color="' + dk(sideCol, 0.2) + '"/><stop offset=".22" stop-color="' + sideCol + '"/><stop offset=".38" stop-color="' + lt(sideCol, coat === 'fondant' ? 0.4 : 0.22) + '"/><stop offset=".6" stop-color="' + sideCol + '"/><stop offset="1" stop-color="' + dk(sideCol, 0.26) + '"/>') + '</linearGradient>';
+    defs += '<radialGradient id="' + u + 'tp' + i + '" cx=".42" cy=".35" r=".7"><stop offset="0" stop-color="' + lt(naked ? '#FFF8EC' : c, 0.18) + '"/><stop offset="1" stop-color="' + (naked ? '#F3E7D3' : dk(c, 0.04)) + '"/></radialGradient>';
+    defs += '<clipPath id="' + u + 'cp' + i + '"><path d="' + (g.shape === 'dome' ? domePath(g) : g.side) + '"/></clipPath>';
+    const clip = ' clip-path="url(#' + u + 'cp' + i + ')"';
+    const box = ' x="' + R(cx - g.a - 2) + '" y="' + R(g.yT - g.b * 2 - (g.shape === 'dome' ? g.h : 0)) + '" width="' + R(g.w + 4) + '" height="' + R(g.h + g.b * 4 + g.h) + '"';
+    let s = '<path d="' + (g.shape === 'dome' ? domePath(g) : g.side) + '" fill="url(#' + u + 'sd' + i + ')"/>';
+    // lớp kem: bánh trần lộ cốt và lớp nhân, kem quét mỏng
+    if (naked) {
+      const layers = 3; for (let j = 1; j < layers; j++) { const yy = g.yT + g.h * j / layers; s += '<path d="' + P(g.ft.map((q) => [q[0], q[1] + (yy - g.yT)])) + '" stroke="' + d.filling + '" stroke-width="' + R(Math.max(2.5, g.h * 0.07)) + '" fill="none"' + clip + '/>'; }
+      s += '<rect' + box + ' fill="#000" filter="url(#' + u + 'crumb)" opacity=".55"' + clip + '/>';
+      defs += '<filter id="' + u + 'scr' + i + '" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".03 .11" numOctaves="2" seed="' + (7 + i) + '"/><feColorMatrix values="0 0 0 0 .99  0 0 0 0 .96  0 0 0 0 .9  -3.2 0 0 0 ' + (coat === 'seminaked' ? 1.95 : 1.35) + '"/><feComposite in2="SourceGraphic" operator="in"/></filter>';
+      s += '<rect' + box + ' fill="#fff" filter="url(#' + u + 'scr' + i + ')"' + clip + '/>';
+    } else {
+      // hiệu ứng thành bánh
+      if (t.effect === 'comb' && g.shape !== 'dome') { let o = ''; for (let j = 1; j < 9; j++) { const off = g.h * j / 9; o += '<path d="' + P(g.ft.map((q) => [q[0], q[1] + off])) + '" stroke="' + dk(c, 0.12) + '" stroke-width="1.6" fill="none"/><path d="' + P(g.ft.map((q) => [q[0], q[1] + off + 1.5])) + '" stroke="' + lt(c, 0.3) + '" stroke-width="1" fill="none"/>'; } s += '<g' + clip + '>' + o + '</g>'; }
+      if (t.effect === 'ombre') { defs += '<linearGradient id="' + u + 'om' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c2 + '" stop-opacity="0"/><stop offset=".45" stop-color="' + c2 + '" stop-opacity=".15"/><stop offset="1" stop-color="' + c2 + '" stop-opacity=".95"/></linearGradient>'; s += '<rect x="' + R(cx - g.a - 2) + '" y="' + R(g.yT - (g.shape === 'dome' ? g.h : 0)) + '" width="' + R(g.w + 4) + '" height="' + R(g.h + g.b + (g.shape === 'dome' ? g.h : 0)) + '" fill="url(#' + u + 'om' + i + ')"' + clip + '/>'; }
+      if (t.effect === 'marble') { let o = ''; for (let j = 0; j < 7; j++) { const x0 = cx - g.a + r1() * g.w, y0 = g.yT + r1() * g.h; o += '<path d="M' + R(x0) + ' ' + R(y0) + ' C' + R(x0 + 30 * (r1() - 0.3)) + ' ' + R(y0 + 10 * r1()) + ' ' + R(x0 + 60 * (r1() - 0.2)) + ' ' + R(y0 - 10 * r1()) + ' ' + R(x0 + 70 + 40 * r1()) + ' ' + R(y0 + 20 * (r1() - 0.5)) + '" stroke="' + c2 + '" stroke-width="' + R(0.6 + r1() * 2.4) + '" fill="none" opacity="' + R(0.35 + r1() * 0.4) + '" filter="url(#' + u + 'soft)"/>'; } s += '<g' + clip + '>' + o + '</g>'; }
+      if (t.effect === 'knife') { let o = ''; const cols = [c2, '#FFFFFF', lt(c, 0.3), dk(c2, 0.15)]; for (let j = 0; j < 14; j++) { const x0 = cx - g.a + r1() * g.w, y0 = g.yT + r1() * g.h * 0.85, L = 10 + r1() * 22, hh = 3 + r1() * 6, sk = 4 + r1() * 6; o += '<path d="M' + R(x0) + ' ' + R(y0) + ' l' + R(L) + ' ' + R(-sk * 0.3) + ' l' + R(-sk * 0.4) + ' ' + R(hh) + ' l' + R(-L) + ' ' + R(sk * 0.3) + ' Z" fill="' + cols[j % 4] + '" opacity=".9"/>'; } s += '<g' + clip + '>' + o + '</g>'; }
+      if (coat === 'butter') { let o = ''; for (let j = 0; j < 4; j++) { const off = g.h * (0.2 + r1() * 0.65); o += '<path d="' + P(g.ft.filter((q, ii) => ii > g.ft.length * 0.15 && ii < g.ft.length * (0.45 + r1() * 0.4)).map((q) => [q[0], q[1] + off])) + '" stroke="' + lt(c, 0.25) + '" stroke-width=".8" fill="none" opacity=".6"/>'; } s += '<g' + clip + '>' + o + '</g>'; }
+      if (coat !== 'fondant') s += '<rect' + box + ' fill="#000" filter="url(#' + u + 'grain)"' + clip + ' opacity="' + (coat === 'butter' ? 0.7 : 1) + '"/>';
+      if (coat === 'fondant') s += '<path d="' + P(g.ft) + '" stroke="' + lt(c, 0.45) + '" stroke-width="2.2" fill="none" opacity=".8"/>';
+    }
+    // mặt trên
+    let top = g.shape === 'dome' ? '' : '<path d="' + g.topD + '" fill="url(#' + u + 'tp' + i + ')"/>';
+    if (naked && g.shape !== 'dome') top += '<path d="' + g.topD + '" fill="none" stroke="' + d.sponge.color + '" stroke-width="1.5" opacity=".6"/>';
+    // lá vàng trên thành bánh
+    if (d.acc.includes('gold')) { let gl = ''; for (let j = 0; j < 6; j++) { const px = cx + g.a * (0.15 + r1() * 0.75), py = g.yT + g.h * (0.06 + r1() * 0.3), sz = 2.5 + r1() * 4.5; gl += '<path d="M' + R(px) + ' ' + R(py - sz) + ' L' + R(px + sz * 0.9) + ' ' + R(py - sz * 0.25) + ' L' + R(px + sz * 0.4) + ' ' + R(py + sz) + ' L' + R(px - sz) + ' ' + R(py + sz * 0.35) + ' Z" fill="url(#' + u + 'gGold)"/>'; } s += '<g' + clip + '>' + gl + '</g>'; }
+    // nơ ruy băng quanh chân tầng đáy
+    if (d.acc.includes('ribbon') && i === 0 && g.shape !== 'dome') { const bh = Math.max(5, g.h * 0.16); s += '<path d="' + P(g.fb.map((q) => [q[0], q[1] - bh]).concat(g.fb.slice().reverse())) + ' Z" fill="' + d.ribbon + '"/><path d="' + P(g.fb.map((q) => [q[0], q[1] - bh * 0.7])) + '" stroke="#fff" stroke-width="1" opacity=".35" fill="none"/>'; front.push({ y: g.yB + 1, s: bow(cx - g.a * 0.45, g.fb[Math.round(g.fb.length * 0.66)][1] - bh / 2, Math.max(0.7, k / 9), d.ribbon) }); }
+    s += top;
+    s += borders(u, g, t, c, d, r1, i);
+    body += s;
+    // trang trí trên mặt tầng này
+    decorateTier(u, g, i, n, d, r1, back, front);
+    body += back.splice(0).map((o) => o.s).join('');
+  });
+  const gt = G[n - 1];
+  // tượng / bảng mica cắm phía sau mặt bánh
+  const ts = Math.min(1.15, Math.max(0.65, gt.w / 130)) * (tops.length > 2 ? 0.8 : 1);
+  tops.forEach((id, j) => {
+    const sp = Math.min(gt.w * 0.55 / Math.max(1, tops.length - 1), 70 * ts), px = cx + (j - (tops.length - 1) / 2) * (tops.length > 1 ? sp : 0);
+    const py = gt.shape === 'dome' ? gt.yT + 4 : gt.yT - gt.b * 0.25;
+    const svg = id === 'mica' ? micaTopper(u, d.micaText || 'Happy Birthday', d.font) : TOPPERS[id].replace(/UgGold/g, u + 'gGold');
+    body += '<g transform="translate(' + R(px) + ' ' + R(py) + ') scale(' + R(ts) + ')"><ellipse cx="0" cy="2" rx="22" ry="4" fill="#000" opacity=".12"/>' + photoOrTopper(id, svg) + '</g>';
+  });
+  body += front.sort((a, b) => a.y - b.y).map((o) => o.s).join('');
+  body += textOnCake(u, d, G, bg, cx, base, defs, (x) => { defs += x; });
+  // ghi kích thước cho thợ bánh
+  if (d.dims !== false) G.forEach((g, i) => { const yy = g.yT + g.h * 0.55; body += '<line x1="' + R(cx + g.a + 3) + '" y1="' + R(yy) + '" x2="' + R(cx + g.a + 9) + '" y2="' + R(yy) + '" stroke="#A8998C" stroke-width=".8"/><text x="' + R(cx + g.a + 11) + '" y="' + R(yy + 4) + '" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#8C7B6E">' + (d.shape === 'rect' ? diam(i) + '×' + Math.round(diam(i) * 0.72) : d.shape === 'oval' ? diam(i) + '×' + Math.round(diam(i) * 0.82) : diam(i)) + 'cm</text>'; });
+  if (d.shape === 'theme') body += '<g font-family="Be Vietnam Pro, sans-serif" text-anchor="middle"><rect x="' + (cx - 120) + '" y="' + R(gt.yT - gt.b - 52) + '" width="240" height="30" rx="15" fill="#2B211C" opacity=".85"/><text x="' + cx + '" y="' + R(gt.yT - gt.b - 32) + '" font-size="12.5" fill="#F6EDE0">Tạo hình 3D: tiệm tư vấn mẫu riêng</text></g>';
+  Object.keys(roseGrads).forEach((k2) => { if (k2.indexOf(u) === 0) { defs += roseGrads[k2]; delete roseGrads[k2]; } });
+  const tallest = tops.reduce((m, id) => Math.max(m, (TOPPER_H[id] || 40) * ts), 0);
+  const yMin = d.crop === false ? 0 : Math.max(0, gt.yT - gt.b - tallest - (d.shape === 'theme' ? 60 : 26));
+  const vb = '0 ' + R(yMin) + ' ' + W + ' ' + R(H - yMin);
+  return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="' + vb + '" preserveAspectRatio="xMidYMid meet"><defs>' + defs + '</defs>' + out + body + '</svg>';
+}
+function photoOrTopper(id, svg) { return PHOTO[id] ? '<image href="' + PHOTO[id] + '" x="-32" y="-70" width="64" height="70" preserveAspectRatio="xMidYMax meet"/>' : svg; }
+function domePath(g) { return 'M' + R(g.cx - g.a) + ' ' + R(g.yB) + ' A' + R(g.a) + ' ' + R(g.h) + ' 0 0 1 ' + R(g.cx + g.a) + ' ' + R(g.yB) + ' A' + R(g.a) + ' ' + R(g.b) + ' 0 0 1 ' + R(g.cx - g.a) + ' ' + R(g.yB) + ' Z'; }
+function bow(x, y, s, col) {
+  return '<g transform="translate(' + R(x) + ' ' + R(y) + ') scale(' + R(s) + ')"><path d="M0 0 C-10 -10 -18 -6 -16 1 C-14 7 -6 5 0 0 Z" fill="' + col + '"/><path d="M0 0 C10 -10 18 -6 16 1 C14 7 6 5 0 0 Z" fill="' + dk(col, 0.1) + '"/><path d="M-2 1 L-8 14 L-4 13 L-2 16 L0 2 Z" fill="' + dk(col, 0.15) + '"/><path d="M2 1 L8 14 L4 13 L2 16 L0 2 Z" fill="' + col + '"/><ellipse rx="3.2" ry="3" fill="' + lt(col, 0.12) + '"/><path d="M-13 -2 C-9 -6 -5 -4 -2 -1" stroke="#fff" stroke-width=".8" fill="none" opacity=".4"/></g>';
+}
+function micaTopper(u, text, f) {
+  const fs = Math.min(30, 300 / Math.max(6, text.length)) * (f.k || 1);
+  return '<g><rect x="-14" y="-6" width="2" height="14" fill="#C9A13C"/><rect x="12" y="-6" width="2" height="14" fill="#C9A13C"/><text y="-12" text-anchor="middle" font-family="' + esc(f.css) + '" font-size="' + R(fs) + '" font-weight="700" fill="url(#' + u + 'gGold)" stroke="#8E6A1E" stroke-width=".6">' + esc(text) + '</text></g>';
+}
+// viền bánh: vẽ bằng nét đứt dọc theo mép trên (cả vòng) và chân bánh (phía trước)
+function borders(u, g, t, c, d, r1, i) {
+  const bd = t.border, naked = d.coat === 'naked' || d.coat === 'seminaked', bc = naked ? '#FBF4E8' : c;
+  const sw = Math.max(3.5, Math.min(8, g.w / 34));
+  const topLoop = g.shape === 'dome' ? '' : g.topD, bot = g.shape === 'dome' ? P(outline('round', g.a, g.b, 120).map((q) => [g.cx + q[0], g.yB + q[1]]).slice(0, 61)) : P(g.fb);
+  const str = (dd, col, w, dash, extra) => dd ? '<path d="' + dd + '" fill="none" stroke="' + col + '" stroke-width="' + R(w) + '" stroke-linecap="round" stroke-linejoin="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + (extra || '') + '/>' : '';
+  const sh = ' transform="translate(0 1)" opacity=".25"';
+  let o = '';
+  const row = (dd, kind) => {
+    if (kind === 'shell') return str(dd, '#000', sw, R(sw * 0.95) + ' ' + R(sw * 0.35), sh) + str(dd, lt(bc, 0.14), sw, R(sw * 0.95) + ' ' + R(sw * 0.35)) + str(dd, dk(bc, 0.2), sw * 0.22, R(sw * 0.5) + ' ' + R(sw * 0.8)) + str(dd, '#fff', sw * 0.25, R(sw * 0.4) + ' ' + R(sw * 0.9), ' transform="translate(-.6 -1)" opacity=".6"');
+    if (kind === 'rope') return str(dd, '#000', sw * 0.85, R(sw * 1.1) + ' ' + R(sw * 0.25), sh) + str(dd, lt(bc, 0.12), sw * 0.85, R(sw * 1.1) + ' ' + R(sw * 0.25)) + str(dd, dk(bc, 0.15), sw * 0.85, R(sw * 0.4) + ' ' + R(sw * 0.95), ' stroke-dashoffset="' + R(sw * 0.6) + '" opacity=".55"') + str(dd, '#fff', sw * 0.2, R(sw * 0.5) + ' ' + R(sw * 0.85), ' opacity=".5" transform="translate(0 -1)"');
+    if (kind === 'pearl') { const pr = sw * 0.75; return str(dd, '#000', pr, '0 ' + R(pr * 1.3), sh) + str(dd, '#FBF7EE', pr, '0 ' + R(pr * 1.3)) + str(dd, '#D8CDBD', pr * 0.35, '0 ' + R(pr * 1.3), ' transform="translate(.5 .6)" opacity=".7"') + str(dd, '#FFFFFF', pr * 0.32, '0 ' + R(pr * 1.3), ' transform="translate(-.5 -.6)"'); }
+    if (kind === 'star') return str(dd, '#000', sw * 0.9, '0 ' + R(sw * 1.05), sh) + str(dd, lt(bc, 0.12), sw * 0.9, '0 ' + R(sw * 1.05)) + str(dd, dk(bc, 0.2), sw * 0.3, '0 ' + R(sw * 1.05)) + str(dd, '#fff', sw * 0.2, '0 ' + R(sw * 1.05), ' transform="translate(-.8 -.8)" opacity=".7"');
+    if (kind === 'ruffle') return str(dd, '#000', sw * 1.5, '.01 ' + R(sw * 0.75), sh) + str(dd, lt(bc, 0.1), sw * 1.5, '.01 ' + R(sw * 0.75)) + str(dd, dk(bc, 0.12), sw * 0.3, R(sw * 0.3) + ' ' + R(sw * 0.45), ' transform="translate(0 ' + R(sw * 0.35) + ')"') + str(dd, '#fff', sw * 0.4, '.01 ' + R(sw * 0.75), ' transform="translate(0 -1.2)" opacity=".5"');
+    return '';
+  };
+  if (bd === 'shell' || bd === 'rope' || bd === 'pearl' || bd === 'star' || bd === 'ruffle') o += row(topLoop, bd) + row(bot, bd);
+  else if (bd === 'lambeth') {
+    o += row(bot, 'ruffle') + '<g transform="translate(0 -' + R(sw) + ')">' + row(bot, 'pearl') + '</g>' + row(topLoop, 'shell');
+    const m = Math.max(4, Math.round(g.w / 45)), idx = (j) => Math.round((g.ft.length - 1) * (0.06 + 0.88 * j / m));
+    let sw2 = '';
+    for (let j = 0; j < m; j++) {
+      const p1 = g.ft[idx(j)], p2 = g.ft[idx(j + 1)], sag = g.h * 0.32, y1 = p1[1] + sw * 1.2, y2 = p2[1] + sw * 1.2;
+      const dd = 'M' + R(p1[0]) + ' ' + R(y1) + ' Q' + R((p1[0] + p2[0]) / 2) + ' ' + R((y1 + y2) / 2 + sag) + ' ' + R(p2[0]) + ' ' + R(y2);
+      sw2 += str(dd, '#000', sw * 0.7, '', sh) + str(dd, lt(bc, 0.16), sw * 0.7, '') + str(dd, '#FBF7EE', sw * 0.42, '0 ' + R(sw * 0.7));
+    }
+    for (let j = 0; j <= m; j++) { const p = g.ft[idx(j)], yy = p[1] + sw * 1.3, pr = sw * 0.5; sw2 += '<circle cx="' + R(p[0]) + '" cy="' + R(yy + 1) + '" r="' + R(pr * 1.15) + '" fill="#000" opacity=".18"/><circle cx="' + R(p[0]) + '" cy="' + R(yy) + '" r="' + R(pr * 1.15) + '" fill="' + lt(bc, 0.12) + '"/><circle cx="' + R(p[0]) + '" cy="' + R(yy + pr * 2.2) + '" r="' + R(pr * 0.75) + '" fill="#FBF7EE" stroke="#D8CDBD" stroke-width=".4"/><circle cx="' + R(p[0] - pr * 0.25) + '" cy="' + R(yy + pr * 2) + '" r="' + R(pr * 0.22) + '" fill="#fff"/>'; }
+    o += sw2;
+  } else if (bd === 'drip') {
+    const dc = d.dripColor || (lum(c) > 0.55 ? '#4A2818' : '#F6EEDF');
+    let p = ''; const L = g.ft.length;
+    p += '<path d="' + P(g.ft.concat(g.ft.slice().reverse().map((q) => [q[0], q[1] + 3]))) + ' Z" fill="' + dc + '"/>';
+    const drops = Math.max(7, Math.round(g.w / 15));
+    for (let j = 0; j < drops; j++) {
+      const q = g.ft[Math.round((L - 1) * (j + 0.3 + r1() * 0.4) / drops)], dw = Math.max(2, g.w / drops * 0.2), len = g.h * (d.pos === 'front' && i === 0 && (d.msg || d.sub) ? 0.12 + r1() * 0.15 : 0.15 + r1() * 0.45);
+      p += '<path d="M' + R(q[0] - dw) + ' ' + R(q[1]) + ' L' + R(q[0] - dw) + ' ' + R(q[1] + len - dw) + ' A' + R(dw) + ' ' + R(dw) + ' 0 0 0 ' + R(q[0] + dw) + ' ' + R(q[1] + len - dw) + ' L' + R(q[0] + dw) + ' ' + R(q[1]) + ' Z" fill="' + dc + '"/><path d="M' + R(q[0] - dw * 0.4) + ' ' + R(q[1] + 2) + ' L' + R(q[0] - dw * 0.4) + ' ' + R(q[1] + len - dw * 1.2) + '" stroke="#fff" stroke-width="' + R(dw * 0.35) + '" opacity=".25" stroke-linecap="round"/>';
+    }
+    o += p + '<path d="' + g.topD + '" fill="' + dc + '"/><path d="' + g.topD + '" fill="#fff" opacity=".1" transform="translate(' + R(-g.a * 0.15) + ' ' + R(-g.b * 0.1) + ') scale(1)"/>';
+  } else if (bd === 'none' && d.coat !== 'fondant' && g.shape !== 'dome') o += str(P(g.ft), lt(bc, 0.5), 1.4, '', ' opacity=".9"');
+  return o;
+}
+// hoa, trái cây, macaron, cốm, ảnh giấy gạo, bảng socola trên mặt bánh
+function decorateTier(u, g, i, n, d, r1, back, front) {
+  const isTop = i === n - 1, put = (pt, s) => (pt[1] < g.yT ? back : front).push({ y: pt[1], s });
+  if (g.shape === 'dome') { if (isTop && d.flowerType !== 'none') { const fc = d.flowerColor, rr = Math.max(6, g.w / 18); put([g.cx, g.yT + 8], rose(u, g.cx - rr, g.yT + rr * 0.9, rr, fc, d.flowerType === 'fresh') + rose(u, g.cx + rr * 0.9, g.yT + rr * 1.1, rr * 0.85, fc, d.flowerType === 'fresh')); } return; }
+  const fresh = d.flowerType === 'fresh', fc = d.flowerColor;
+  const rr = Math.max(5.5, Math.min(12, g.w / 17));
+  const flowerAt = (t, rf, sz) => { const p = onTop(g, t, rf); let o = leaf(u, p[0] - sz * 0.6, p[1] + sz * 0.3, sz * 0.75, 160 + r1() * 30) + leaf(u, p[0] + sz * 0.6, p[1] + sz * 0.2, sz * 0.75, -20 + r1() * 30); if (fresh) o += babysBreath(p[0] + sz * 0.8, p[1] - sz * 0.2, sz * 0.7, r1); o += rose(u, p[0], p[1], sz, (r1() > 0.75 && fc !== '#FBF5EC') ? lt(fc, 0.35) : fc, fresh); put(p, o); };
+  if (d.flowerType !== 'none') {
+    if (isTop) {
+      if (d.flowerLayout === 'wreath') { const m = Math.max(6, Math.round(g.w / 22)); for (let j = 0; j < m; j++) flowerAt(j / m, 0.8, rr * (j % 2 ? 0.8 : 1)); }
+      else if (d.flowerLayout === 'full') { [[0, 0], [0.4, 0.45], [0.9, 0.45], [0.65, 0.45], [0.15, 0.45]].forEach((q, j) => flowerAt(q[0], q[1], rr * 1.05)); const m = Math.max(7, Math.round(g.w / 20)); for (let j = 0; j < m; j++) flowerAt(j / m + 0.05, 0.86, rr * 0.85); }
+      else { [0.32, 0.4, 0.48, 0.56, 0.64].forEach((t, j) => flowerAt(t, 0.78, rr * [0.7, 0.9, 1.1, 0.9, 0.7][j])); }
+    } else if (d.flowerLayout !== 'full') { [0.1, 0.18].forEach((t, j) => flowerAt(t, 0.92, rr * (j ? 0.75 : 0.9))); }
+  }
+  if (isTop && d.fruits.length) {
+    const list = d.fruits, sc = Math.max(0.75, Math.min(1.45, g.w / 120));
+    const draw = (p, j) => { const f = list[j % list.length]; return f === 'strawberry' ? strawberry(u, p[0], p[1] - 4 * sc, sc, j % 3 === 2) : f === 'blueberry' ? blueberry(u, p[0], p[1] - 3 * sc, sc * 0.9) : f === 'grape' ? grape(u, p[0], p[1] - 4 * sc, sc * 0.9, j % 2) : mango(u, p[0], p[1] - 3 * sc, sc * 0.9, r1() * 50 - 25); };
+    if (d.fruitLayout === 'pile') { const hole = d.acc.includes('plaque') || d.acc.includes('photo'), m = 9 + list.length * 3; for (let j = 0; j < m; j++) { const p = hole ? onTop(g, 0.55 + r1() * 0.4, 0.62 + r1() * 0.25) : onTop(g, r1(), Math.sqrt(r1()) * 0.5); put(p, draw(p, j)); } }
+    else { const m = Math.max(8, Math.round(g.w / 15)); for (let j = 0; j < m; j++) { const t = j / m; if (d.flowerType !== 'none' && d.flowerLayout === 'crescent' && t > 0.26 && t < 0.7) continue; const p = onTop(g, t, 0.84); put(p, draw(p, j)); } }
+  }
+  if (isTop && d.acc.includes('macaron')) { const cols = ['#F2B8C6', '#BFE3CF', '#D9C6EE', '#F6DF9A'], m = Math.max(4, Math.round(g.w / 30)); for (let j = 0; j < m; j++) { const p = onTop(g, 0.58 + 0.34 * j / Math.max(1, m - 1), 0.72); put(p, macaron(p[0], p[1] - 3, Math.min(1.25, g.w / 150), cols[j % 4])); } }
+  if (isTop && d.acc.includes('sprinkle')) { let o = ''; const cols = ['#F2B8C6', '#FFFFFF', '#F6DF9A', '#BFE3CF', '#E9C95F']; for (let j = 0; j < 40; j++) { const p = onTop(g, r1(), Math.sqrt(r1()) * 0.9); o += j % 3 ? '<rect x="' + R(p[0]) + '" y="' + R(p[1]) + '" width="3.2" height="1.2" rx=".6" fill="' + cols[j % 5] + '" transform="rotate(' + R(r1() * 180) + ' ' + R(p[0]) + ' ' + R(p[1]) + ')"/>' : '<circle cx="' + R(p[0]) + '" cy="' + R(p[1]) + '" r="1.4" fill="#FBF7EE" stroke="#D8CDBD" stroke-width=".3"/>'; } back.push({ y: g.yT - 1, s: o }); }
+  if (isTop && (d.acc.includes('photo') || d.acc.includes('plaque'))) {
+    const rr2 = g.a * 0.5, sq = g.ratio, gid = u + 'ph';
+    let o = '<g transform="translate(' + R(g.cx) + ' ' + R(g.yT + g.b * 0.08) + ') scale(1 ' + R(sq) + ')">';
+    if (d.acc.includes('photo')) {
+      o += '<clipPath id="' + gid + '"><circle r="' + R(rr2) + '"/></clipPath>' + (d.photo ? '<image href="' + d.photo + '" x="' + R(-rr2) + '" y="' + R(-rr2) + '" width="' + R(rr2 * 2) + '" height="' + R(rr2 * 2) + '" preserveAspectRatio="xMidYMid slice" clip-path="url(#' + gid + ')"/>' : '<circle r="' + R(rr2) + '" fill="#E8EEF6"/><text y="4" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="' + R(rr2 * 0.32) + '" fill="#7B8BA5">Ảnh của bạn</text>') +
+        '<circle r="' + R(rr2) + '" fill="none" stroke="#FBF7EE" stroke-width="' + R(rr2 * 0.1) + '" stroke-dasharray="0 ' + R(rr2 * 0.16) + '" stroke-linecap="round"/>';
+    } else {
+      const pw = g.a * 1.05, ph = g.a * 0.42;
+      o += '<rect x="' + R(-pw / 2 + 2) + '" y="' + R(-ph / 2 + 4) + '" width="' + R(pw) + '" height="' + R(ph) + '" rx="' + R(ph * 0.2) + '" fill="#000" opacity=".2"/><rect x="' + R(-pw / 2) + '" y="' + R(-ph / 2) + '" width="' + R(pw) + '" height="' + R(ph) + '" rx="' + R(ph * 0.2) + '" fill="url(#' + u + 'gChoc)"/><text y="' + R(ph * 0.16) + '" text-anchor="middle" font-family="' + esc(d.font.css) + '" font-size="' + R(Math.min(ph * 0.5, pw * 1.5 / Math.max(6, (d.plaqueText || '').length))) + '" font-weight="700" fill="#FFF8EC">' + esc(d.plaqueText || 'Happy Birthday') + '</text>';
+    }
+    o += '</g>';
+    back.push({ y: g.yT, s: o });
+  }
+}
+// chữ trên thân bánh / mặt bánh / mặt trên của đế
+function textOnCake(u, d, G, bg, cx, base, defs, addDef) {
+  const msg = (d.msg || '').trim(), sub = (d.sub || '').trim(); if (!msg && !sub) return '';
+  const tc = d.tcolor, f = d.font, len = Math.max(6, msg.length);
+  const strokeFor = (bgc) => (Math.abs(lum(bgc) - lum(tc)) < 0.25 ? ' stroke="' + (lum(tc) > 0.7 ? 'rgba(0,0,0,.35)' : 'rgba(255,255,255,.65)') + '" stroke-width=".7" paint-order="stroke"' : '');
+  if (d.pos === 'front' && d.shape !== 'number') {
+    const g = G[0], bgc = d.coat === 'naked' || d.coat === 'seminaked' ? d.sponge.color : d.tiers[0].color;
+    const drip = d.tiers[0].border === 'drip', fs = Math.max(11, Math.min(34, g.w * (g.shape === 'heart' ? 1.15 : 1.5) / len)) * f.k, fs2 = Math.max(9, Math.min(16, fs * 0.5));
+    if (g.shape === 'dome') { return '<g text-anchor="middle" font-family="' + esc(f.css) + '" fill="' + tc + '">' + (msg ? '<text x="' + cx + '" y="' + R(g.yB - g.h * 0.35) + '" font-size="' + R(fs) + '" font-weight="700"' + strokeFor(bgc) + '>' + esc(msg) + '</text>' : '') + (sub ? '<text x="' + cx + '" y="' + R(g.yB - g.h * 0.35 + fs2 + 6) + '" font-size="' + R(fs2) + '" font-weight="600"' + strokeFor(bgc) + '>' + esc(sub) + '</text>' : '') + '</g>'; }
+    const off = g.h * (sub ? (drip ? 0.55 : 0.48) : (drip ? 0.68 : 0.6));
+    let src = g.ft;
+    if (g.shape === 'heart') { const ar = outline('round', g.a * 0.78, g.b * 0.55, 120), fi2 = frontIdx(ar); src = fi2.map((ii) => [g.cx + ar[ii][0], g.yT + ar[ii][1]]); }
+    const L = src.length, mid = src.slice(Math.round(L * 0.08), Math.round(L * 0.92)).reverse();
+    addDef('<path id="' + u + 'tpa" d="' + P(mid.map((q) => [q[0], q[1] + off])) + '"/><path id="' + u + 'tpb" d="' + P(mid.map((q) => [q[0], q[1] + off + fs2 + 4])) + '"/>');
+    return (msg ? '<text font-family="' + esc(f.css) + '" font-size="' + R(fs) + '" font-weight="700" fill="' + tc + '"' + strokeFor(bgc) + ' text-anchor="middle"><textPath href="#' + u + 'tpa" xlink:href="#' + u + 'tpa" startOffset="50%">' + esc(msg) + '</textPath></text>' : '') +
+      (sub ? '<text font-family="' + esc(f.css) + '" font-size="' + R(fs2) + '" font-weight="600" fill="' + tc + '"' + strokeFor(bgc) + ' text-anchor="middle"><textPath href="#' + u + 'tpb" xlink:href="#' + u + 'tpb" startOffset="50%">' + esc(sub) + '</textPath></text>' : '');
+  }
+  if (d.pos === 'top' && d.shape !== 'number' && d.shape !== 'dome') {
+    const g = G[G.length - 1], fs = Math.max(10, Math.min(30, g.w * 1.3 / len)) * f.k, fs2 = Math.max(9, fs * 0.55);
+    const bgc = g && d.tiers[Math.min(G.length - 1, d.tiers.length - 1)].border === 'drip' ? '#4A2818' : d.tiers[Math.min(G.length - 1, d.tiers.length - 1)].color;
+    return '<g transform="translate(' + cx + ' ' + R(g.yT + g.b * 0.35) + ') scale(1 ' + R(g.ratio) + ')" font-family="' + esc(f.css) + '" text-anchor="middle" fill="' + tc + '">' +
+      (msg ? '<text y="' + R(sub ? -fs2 * 0.1 : fs * 0.35) + '" font-size="' + R(fs) + '" font-weight="700"' + strokeFor(bgc) + '>' + esc(msg) + '</text>' : '') +
+      (sub ? '<text y="' + R(fs2 * 1.3) + '" font-size="' + R(fs2) + '" font-weight="600"' + strokeFor(bgc) + '>' + esc(sub) + '</text>' : '') + '</g>';
+  }
+  // mặt trên của đế bánh: chữ nằm phẳng trên dải đế phía trước bánh
+  const rIn = G.length ? G[0].a : bg.a - 40, rr = (rIn + bg.a) / 2, txt = [msg, sub].filter(Boolean).join(' · ');
+  const fs = Math.max(9, Math.min(16, Math.PI * rr * 0.9 / Math.max(10, txt.length) * 1.6)) * f.k;
+  const btc = Math.abs(lum(tc) - lum('#E5C77F')) < 0.3 ? '#5C1520' : tc;
+  addDef('<path id="' + u + 'tpd" d="M' + R(-rr) + ' 0 A' + R(rr) + ' ' + R(rr) + ' 0 0 0 ' + R(rr) + ' 0"/>');
+  return '<g transform="translate(' + cx + ' ' + R(bg.yT) + ') scale(1 ' + R(bg.ratio) + ')"><text font-family="' + esc(f.css) + '" font-size="' + R(fs * 1.6) + '" font-weight="700" fill="' + btc + '" text-anchor="middle" dy="' + R(fs * 0.55) + '"><textPath href="#' + u + 'tpd" xlink:href="#' + u + 'tpd" startOffset="50%">' + esc(txt) + '</textPath></text></g>';
+}
+// bánh hình chữ số / chữ cái: chữ được đúc nổi từ trên xuống
+function numberCake(d, u, defs, out, cx, base, k, bg) {
+  const txt = (d.digits || '1').slice(0, 3), c = d.tiers[0].color, h = 9 * k, sq = 0.5;
+  const naked = d.coat === 'naked' || d.coat === 'seminaked', sideC = naked ? d.sponge.color : c;
+  const fw = Math.min(330, D2px(d.cm, k) * (0.62 + 0.5 * (txt.length - 1))), fs = Math.min(260, fw / (0.62 * txt.length) );
+  const yT = base - h + 6;
+  const T = (fill, dy, extra) => '<text x="0" y="0" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-weight="700" font-size="' + R(fs) + '" textLength="' + R(fw) + '" lengthAdjust="spacingAndGlyphs" fill="' + fill + '" stroke="' + fill + '" stroke-width="' + R(fs * 0.06) + '" stroke-linejoin="round"' + (extra || '') + ' transform="translate(' + cx + ' ' + R(yT + dy) + ') scale(1 ' + sq + ')">' + esc(txt) + '</text>';
+  let s = '<ellipse cx="' + cx + '" cy="' + R(base + 4) + '" rx="' + R(fw * 0.55) + '" ry="' + R(fs * sq * 0.18) + '" fill="#3A2416" opacity=".2" filter="url(#' + u + 'blur)"/>';
+  for (let j = Math.round(h); j > 0; j -= 1.5) s += T(j > h - 2 ? dk(sideC, 0.25) : dk(sideC, 0.08 + 0.12 * (1 - j / h)), j);
+  s += T(naked ? '#FBF4E8' : lt(c, 0.12), 0);
+  if (d.tiers[0].border !== 'none' && d.tiers[0].border !== 'drip') s += T('#FBF7EE', -1, ' stroke-dasharray="0 ' + R(fs * 0.045) + '" stroke-linecap="round" fill-opacity="0"').replace('stroke-width="' + R(fs * 0.06) + '"', 'stroke-width="' + R(Math.max(3, fs * 0.025)) + '"');
+  // trái cây / hoa đặt dọc giữa mặt chữ
+  const r1 = rnd(txt.length * 31 + 7), y0 = yT - fs * sq * 0.35;
+  let deco = '';
+  const m = 5 + txt.length * 3;
+  for (let j = 0; j < m; j++) {
+    const x = cx - fw * 0.42 + fw * 0.84 * j / (m - 1), y = y0 + (r1() - 0.5) * fs * sq * 0.35;
+    if (d.flowerType !== 'none' && j % 3 === 0) deco += rose(u, x, y, Math.max(6, fs / 18), d.flowerColor, d.flowerType === 'fresh');
+    else if (d.fruits.length) { const f = d.fruits[j % d.fruits.length]; deco += f === 'strawberry' ? strawberry(u, x, y, 1.1, j % 2) : f === 'blueberry' ? blueberry(u, x, y, 1) : f === 'grape' ? grape(u, x, y, 1, j % 2) : mango(u, x, y, 1, j * 20); }
+    else if (d.acc.includes('macaron') && j % 2) deco += macaron(x, y, 0.9, ['#F2B8C6', '#BFE3CF', '#D9C6EE', '#F6DF9A'][j % 4]);
+  }
+  let defs2 = defs; Object.keys(roseGrads).forEach((k2) => { if (k2.indexOf(u) === 0) { defs2 += roseGrads[k2]; delete roseGrads[k2]; } });
+  const tx = textOnCake(u, Object.assign({}, d, { pos: d.pos === 'front' ? 'board' : d.pos }), [], bg, cx, base, defs2, (x) => { defs2 += x; });
+  const vb = d.crop === false ? '0 0 400 520' : '0 ' + R(Math.max(0, yT - fs * sq - 40)) + ' 400 ' + R(520 - Math.max(0, yT - fs * sq - 40));
+  return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="' + vb + '" preserveAspectRatio="xMidYMid meet"><defs>' + defs2 + '</defs>' + out + s + deco + tx + '</svg>';
+}
+const D2px = (cm, k) => cm * k;
+
+/* ---------- mặt cắt: cốt bánh và lớp nhân ---------- */
+function sectionSVG(d) {
+  const sp = d.sponge.color, fl = d.filling, naked = d.coat === 'naked' || d.coat === 'seminaked', coat = naked ? '#FBF4E8' : d.tiers[0].color, u = (d.uid || 'm') + 's';
+  let o = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><defs><filter id="' + u + 'c" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .18  0 0 0 0 .08  -1.8 0 0 0 1.1"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs><rect width="200" height="120" fill="#FBF6EE"/>';
+  o += '<path d="M30 102 L170 102 L170 22 L30 22 Z" fill="' + coat + '"/>';
+  const x0 = 30 + (naked ? 1 : 6), x1 = 170 - (naked ? 1 : 6), y0 = 22 + (naked ? 1 : 6), y1 = 102, lh = (y1 - y0) / 3;
+  for (let j = 0; j < 3; j++) { const yy = y0 + j * lh; o += '<rect x="' + x0 + '" y="' + R(yy) + '" width="' + (x1 - x0) + '" height="' + R(lh - 5) + '" fill="' + sp + '"/><rect x="' + x0 + '" y="' + R(yy) + '" width="' + (x1 - x0) + '" height="' + R(lh - 5) + '" fill="#000" filter="url(#' + u + 'c)" opacity=".5"/>'; if (j < 2) o += '<rect x="' + x0 + '" y="' + R(yy + lh - 5) + '" width="' + (x1 - x0) + '" height="5" fill="' + fl + '"/>'; }
+  o += '<rect x="20" y="102" width="160" height="5" rx="2" fill="#D9B86B"/>';
+  return o + '</svg>';
+}
+/* ---------- nhìn từ trên xuống: mặt bánh, mặt đế và chữ ---------- */
+function topViewSVG(d) {
+  const u = (d.uid || 'm') + 't', S0 = 90, single = d.shape === 'number' || d.shape === 'dome' || d.shape === 'theme';
+  const n = single ? 1 : d.tiers.length, D = d.cm, diam = (i) => Math.max(10, D - i * (D >= 24 ? 6 : 4));
+  const boardText = d.pos === 'board' && (d.msg || d.sub);
+  const wf = WIDTHF[d.shape] || 1, kk = (boardText ? 58 : 68) / (D * wf / 2);
+  const shp = d.shape === 'number' || d.shape === 'dome' || d.shape === 'theme' ? 'round' : d.shape;
+  const fac = { round: 1, oval: 0.82, square: 1, rect: 0.72, heart: 1.05 }[shp] || 1;
+  let o = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 180 180"><defs>' + defsCommon(u) + '</defs><rect width="180" height="180" fill="#FBF6EE"/>';
+  const bA = D * wf / 2 * kk + (boardText ? 26 : 10);
+  o += (shp === 'square' || shp === 'rect' ? '<path d="' + P(outline(shp, bA, bA * fac, 80).map((q) => [S0 + q[0], S0 + q[1]])) + ' Z"' : '<circle cx="' + S0 + '" cy="' + S0 + '" r="' + R(bA) + '"') + ' fill="#E5C77F" stroke="#B8913F"/>';
+  if (d.shape === 'number') { const t = d.tiers[0], col = (d.coat === 'naked' || d.coat === 'seminaked') ? '#F3E7D3' : t.color, txt = (d.digits || '1').slice(0, 3); o += '<text x="' + S0 + '" y="' + (S0 + 26) + '" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-weight="700" font-size="' + (txt.length > 1 ? 86 : 100) + '" textLength="' + (txt.length > 1 ? 110 : 60) + '" lengthAdjust="spacingAndGlyphs" fill="' + col + '" stroke="' + dk(col, 0.2) + '" stroke-width="1.5">' + esc(txt) + '</text>'; }
+  for (let i = 0; i < (d.shape === 'number' ? 0 : n); i++) {
+    const a = diam(i) * kk * wf / 2, t = d.tiers[Math.min(i, d.tiers.length - 1)], naked = d.coat === 'naked' || d.coat === 'seminaked';
+    const col = t.border === 'drip' ? (d.dripColor || (lum(t.color) > 0.55 ? '#4A2818' : '#F6EEDF')) : naked ? '#F3E7D3' : t.color;
+    const pts = outline(shp, a, a * fac, 100).map((q) => [S0 + q[0], S0 + q[1] + (shp === 'heart' ? a * 0.05 : 0)]);
+    o += '<path d="' + P(pts) + ' Z" fill="' + col + '" stroke="' + dk(col, 0.18) + '" stroke-width=".8"/>';
+    if (['shell', 'rope', 'pearl', 'star', 'ruffle', 'lambeth'].includes(t.border)) o += '<path d="' + P(pts) + ' Z" fill="none" stroke="' + (t.border === 'pearl' ? '#FBF7EE' : lt(col, 0.2)) + '" stroke-width="3.4" stroke-dasharray="0 4.6" stroke-linecap="round"/>';
+  }
+  const ta = diam(n - 1) * kk * wf / 2;
+  const at = (t, rf) => { const ang = t * Math.PI * 2; return [S0 + Math.cos(ang) * ta * rf, S0 + Math.sin(ang) * ta * fac * rf]; };
+  if (d.acc.includes('photo')) o += '<clipPath id="' + u + 'pc"><circle cx="' + S0 + '" cy="' + S0 + '" r="' + R(ta * 0.5) + '"/></clipPath>' + (d.photo ? '<image href="' + d.photo + '" x="' + R(S0 - ta * 0.5) + '" y="' + R(S0 - ta * 0.5) + '" width="' + R(ta) + '" height="' + R(ta) + '" preserveAspectRatio="xMidYMid slice" clip-path="url(#' + u + 'pc)"/>' : '<circle cx="' + S0 + '" cy="' + S0 + '" r="' + R(ta * 0.5) + '" fill="#E8EEF6"/>');
+  if (d.acc.includes('plaque')) o += '<rect x="' + R(S0 - ta * 0.52) + '" y="' + R(S0 - ta * 0.2) + '" width="' + R(ta * 1.04) + '" height="' + R(ta * 0.4) + '" rx="4" fill="url(#' + u + 'gChoc)"/><text x="' + S0 + '" y="' + R(S0 + 3) + '" text-anchor="middle" font-family="' + esc(d.font.css) + '" font-size="' + R(Math.min(12, ta * 1.5 / Math.max(6, (d.plaqueText || '').length))) + '" fill="#FFF8EC">' + esc(d.plaqueText || '') + '</text>';
+  if (d.shape !== 'number' && d.flowerType !== 'none') { const ts = d.flowerLayout === 'wreath' ? Array.from({ length: 9 }, (_, j) => j / 9) : d.flowerLayout === 'full' ? Array.from({ length: 10 }, (_, j) => j / 10) : [0.32, 0.4, 0.48, 0.56, 0.64]; ts.forEach((t) => { const p = at(t, 0.78); o += '<circle cx="' + R(p[0]) + '" cy="' + R(p[1]) + '" r="5" fill="' + d.flowerColor + '" stroke="' + dk(d.flowerColor, 0.3) + '" stroke-width=".6"/><circle cx="' + R(p[0]) + '" cy="' + R(p[1]) + '" r="2" fill="' + dk(d.flowerColor, 0.25) + '"/>'; }); }
+  if (d.shape !== 'number' && d.fruits.length) { const m = d.fruitLayout === 'pile' ? 10 : 14; for (let j = 0; j < m; j++) { const p = d.fruitLayout === 'pile' ? at(j / m, 0.25 + 0.15 * (j % 2)) : at(j / m, 0.86); const f = d.fruits[j % d.fruits.length]; o += '<circle cx="' + R(p[0]) + '" cy="' + R(p[1]) + '" r="' + (f === 'blueberry' ? 2.4 : 3.2) + '" fill="' + ({ strawberry: '#D81E2C', blueberry: '#2D3A6B', grape: '#8DB84A', mango: '#FFB632' })[f] + '"/>'; } }
+  if (d.shape !== 'number' && d.acc.includes('macaron')) for (let j = 0; j < 5; j++) { const p = at(0.6 + j * 0.075, 0.7); o += '<circle cx="' + R(p[0]) + '" cy="' + R(p[1]) + '" r="4" fill="' + ['#F2B8C6', '#BFE3CF', '#D9C6EE', '#F6DF9A', '#F2B8C6'][j] + '"/>'; }
+  const tops = d.acc.filter((x) => TOPPERS[x] || x === 'mica');
+  if (tops.length) o += '<rect x="' + R(S0 - 16) + '" y="' + R(S0 - ta * fac * 0.55) + '" width="32" height="5" rx="2.5" fill="url(#' + u + 'gGold)"/>';
+  const msg = (d.msg || '').trim(), sub = (d.sub || '').trim(), tc = d.tcolor, f = d.font;
+  if ((msg || sub) && (d.pos === 'top' || d.pos === 'board' || d.shape === 'number')) {
+    if (d.pos === 'top' && d.shape !== 'number') {
+      const fs = Math.max(8, Math.min(18, ta * 1.5 / Math.max(6, msg.length))) * f.k, yy = S0 + (d.acc.includes('photo') ? ta * 0.66 : d.acc.includes('plaque') ? -ta * 0.35 : 0);
+      o += '<g text-anchor="middle" font-family="' + esc(f.css) + '" fill="' + tc + '">' + (msg ? '<text x="' + S0 + '" y="' + R(yy + (sub ? 0 : fs * 0.35)) + '" font-size="' + R(fs) + '" font-weight="700">' + esc(msg) + '</text>' : '') + (sub ? '<text x="' + S0 + '" y="' + R(yy + fs * 0.9 + 2) + '" font-size="' + R(fs * 0.6) + '" font-weight="600">' + esc(sub) + '</text>' : '') + '</g>';
+    } else {
+      const rr = (diam(0) * kk * wf / 2 + bA) / 2, txt = [msg, sub].filter(Boolean).join(' · '), fs = Math.max(7, Math.min(13, Math.PI * rr / Math.max(8, txt.length) * 1.7)) * f.k;
+      const btc = Math.abs(lum(tc) - lum('#E5C77F')) < 0.3 ? '#5C1520' : tc;
+      o += '<path id="' + u + 'arc" d="M' + R(S0 - rr) + ' ' + S0 + ' A' + R(rr) + ' ' + R(rr) + ' 0 0 0 ' + R(S0 + rr) + ' ' + S0 + '" fill="none"/><text font-family="' + esc(f.css) + '" font-size="' + R(fs) + '" font-weight="700" fill="' + btc + '" text-anchor="middle" dy="' + R(fs * 0.35) + '"><textPath href="#' + u + 'arc" xlink:href="#' + u + 'arc" startOffset="50%">' + esc(txt) + '</textPath></text>';
+    }
+  }
+  return o + '</svg>';
+}
+
+/* ---------- Trạng thái xưởng bánh ---------- */
+const getF = (id) => pick(C.textFonts, id);
+const getTC = (id) => pick(C.textColors, id);
+const colHex = (id) => pick(C.colors, id).hex;
+const nm = (arr, id) => (arr.find((x) => x.id === id) || {}).name || '';
+const SINGLE = (sh) => !!(pick(C.shapes, sh).single);
+const defaultTier = (color, border) => ({ color: color || 'white', effect: 'smooth', color2: 'pink', border: border || 'shell' });
+const BASE = {
+  mode: 'custom', step: 1, activeTier: 0,
+  shape: 'round', digits: '18', tiersCount: 1, sizeIdx: 1, sponge: C.sponges[0].id, flavor: C.flavors[0].name, coat: 'whip',
+  tiers: [defaultTier('white', 'shell'), defaultTier('ivory', 'pearl'), defaultTier('white', 'pearl')],
+  flowerType: 'butter', flowerLayout: 'crescent', flowerColor: 'red', fruits: ['strawberry'], fruitLayout: 'ring',
+  acc: [], micaText: 'Happy Birthday', plaqueText: 'Happy Birthday', photo: '',
+  msg: 'Mừng sinh nhật', subMsg: '', textPos: 'front', textFont: 'script', textColor: 'wine',
+  note: '', date: '', slot: C.slots[2], confirmed: false, ref: '', readyId: C.readyCakes.length ? C.readyCakes[0].id : '', readyMsg: ''
+};
+const clone = (o) => JSON.parse(JSON.stringify(o));
+let S = clone(BASE);
+function withPreset(st, p) {
+  const o = Object.assign(clone(st), clone(p.set));
+  o.tiers = [0, 1, 2].map((i) => Object.assign(defaultTier(), (p.set.tiers || [])[i] || (p.set.tiers || [])[0] || {}));
+  return o;
+}
+function designOf(st) {
+  const fl = C.flavors.find((f) => f.name === st.flavor) || C.flavors[0];
+  const n = SINGLE(st.shape) ? 1 : st.tiersCount;
+  return {
+    cm: C.sizes[st.sizeIdx].cm, shape: st.shape, digits: st.digits, coat: st.coat, sponge: pick(C.sponges, st.sponge), filling: fl.color,
+    tiers: st.tiers.slice(0, n).map((t) => ({ color: colHex(t.color), color2: colHex(t.color2), effect: st.coat === 'naked' || st.coat === 'seminaked' ? 'smooth' : t.effect, border: st.shape === 'dome' && t.border === 'drip' ? 'pearl' : t.border })),
+    flowerType: st.flowerType, flowerLayout: st.flowerLayout, flowerColor: pick(C.flowerColors, st.flowerColor).hex, fruits: st.fruits.slice(), fruitLayout: st.fruitLayout,
+    acc: st.acc.slice(), micaText: st.micaText, plaqueText: st.plaqueText, photo: st.acc.includes('photo') ? st.photo : '', ribbon: C.ribbonColor || '#8A2636',
+    msg: st.msg, sub: st.subMsg, pos: st.shape === 'number' && st.textPos === 'front' ? 'board' : st.textPos, font: getF(st.textFont), tcolor: getTC(st.textColor).hex
+  };
+}
+function extrasOf(st) {
+  const n = SINGLE(st.shape) ? 1 : st.tiersCount, list = [];
+  const add = (arr, id) => { const x = arr.find((y) => y.id === id); if (x) list.push(x.extra === undefined ? 0 : x.extra); };
+  add(C.shapes, st.shape); add(C.sponges, st.sponge); add(C.coats, st.coat); add(C.flowerTypes, st.flowerType);
+  st.tiers.slice(0, n).forEach((t) => { add(C.borders, t.border); add(C.effects, t.effect); });
+  st.fruits.forEach((id) => add(C.fruits, id)); st.acc.forEach((id) => add(C.accessories, id));
+  return list;
+}
+function calcPrice() {
+  if (S.mode === 'ready') { const r = C.readyCakes.find((x) => x.id === S.readyId); return C.sizes[S.sizeIdx].price + (r ? r.extra || 0 : 0); }
+  const ex = extrasOf(S); if (ex.some((x) => x === null)) return null;
+  return C.sizes[S.sizeIdx].price + (C.tierExtra[SINGLE(S.shape) ? 1 : S.tiersCount] || 0) + ex.reduce((a, b) => a + b, 0);
+}
+function tierCm(i) { const D = C.sizes[S.sizeIdx].cm; return Math.max(10, D - i * (D >= 24 ? 6 : 4)); }
+function specRows() {
+  if (S.mode === 'ready') { const r = C.readyCakes.find((x) => x.id === S.readyId) || {}; return [['Mẫu', r.name || ''], ['Size & vị', C.sizes[S.sizeIdx].label + ' · ' + S.flavor], ['Tạm tính', money(calcPrice())]]; }
+  const n = SINGLE(S.shape) ? 1 : S.tiersCount, naked = S.coat === 'naked' || S.coat === 'seminaked';
+  const tiers = S.tiers.slice(0, n).map((t, i) => (n > 1 ? 'T' + (i + 1) + ' ' + tierCm(i) + 'cm: ' : '') + (naked ? '' : nm(C.colors, t.color) + ', ' + nm(C.effects, t.effect).toLowerCase() + ', ') + (t.border === 'none' ? 'không viền' : 'viền ' + nm(C.borders, t.border).toLowerCase().replace(/^viền /, ''))).join(' · ');
+  const fl = S.flowerType === 'none' ? 'Không' : nm(C.flowerTypes, S.flowerType) + ' ' + nm(C.flowerColors, S.flowerColor).toLowerCase() + ', ' + nm(C.flowerLayouts, S.flowerLayout).toLowerCase();
+  const acc = S.acc.map((id) => nm(C.accessories, id) + (id === 'mica' ? ' "' + S.micaText + '"' : id === 'plaque' ? ' "' + S.plaqueText + '"' : '')).join(', ');
+  return [
+    ['Hình dáng', nm(C.shapes, S.shape) + (S.shape === 'number' ? ' "' + S.digits + '"' : '')],
+    ['Cấu trúc', n + ' tầng · ' + C.sizes[S.sizeIdx].label + ' (' + C.sizes[S.sizeIdx].guests + ')'],
+    ['Cốt & nhân', nm(C.sponges, S.sponge) + ' · nhân ' + S.flavor],
+    ['Kem phủ', nm(C.coats, S.coat)],
+    ['Từng tầng', tiers],
+    ['Hoa', fl],
+    ['Trái cây', S.fruits.length ? S.fruits.map((id) => nm(C.fruits, id)).join(', ') + ' (' + nm(C.fruitLayouts, S.fruitLayout).toLowerCase() + ')' : 'Không'],
+    ['Phụ kiện', acc || 'Không'],
+    ['Tạm tính', calcPrice() == null ? 'Tiệm báo giá' : money(calcPrice())]
+  ];
+}
+function updatePreview() {
+  const ready = S.mode === 'ready', r = C.readyCakes.find((x) => x.id === S.readyId);
+  const img = $('#readyImg'), art = $('#cakeArt');
+  img.hidden = !ready; art.hidden = ready; $('#minis').hidden = ready;
+  if (ready) { if (r) { img.src = r.img; img.alt = r.name; } }
+  else {
+    const d = designOf(S);
+    art.innerHTML = cakeSVG(d);
+    $('#secArt').innerHTML = sectionSVG(d); $('#secCap').textContent = 'Mặt cắt: ' + nm(C.sponges, S.sponge) + ', nhân ' + S.flavor.toLowerCase();
+    $('#tvArt').innerHTML = topViewSVG(Object.assign({ uid: 'tv' }, d));
+    const mt = $('#mTop'); if (mt) mt.innerHTML = topViewSVG(Object.assign({ uid: 'tvm' }, d));
+    const ms = $('#mSec'); if (ms) ms.innerHTML = sectionSVG(Object.assign({ uid: 'sm' }, d));
+  }
+  const b = $('#studioBadge');
+  b.textContent = S.confirmed ? '✓ Đã chốt mẫu' : (ready ? 'Ảnh bánh thật của tiệm' : 'Bản phác thảo của bạn');
+  b.className = 'studio-badge' + (S.confirmed ? ' ok' : '');
+  $('#prevNote').textContent = ready ? 'Bánh làm theo đúng mẫu trong ảnh. Chữ trên bánh viết theo nội dung bạn nhập.'
+    : 'Bản phác thảo cho thấy hình dáng, số tầng, kích thước, kem, màu, viền, trang trí và vị trí chữ. Hoa, trái cây, tượng là đồ thật nên vị trí và kích cỡ có thể khác nhẹ. Tiệm gọi xác nhận trước khi làm.';
+  $('#prevNoteM').textContent = (ready || S.step === 1) ? $('#prevNote').textContent : '';
+  const refs = C.readyCakes.filter((x) => x.tiers === (SINGLE(S.shape) ? 1 : S.tiersCount));
+  $('#refWrap').hidden = ready || !refs.length;
+  $('#refs').innerHTML = refs.map((x) => '<button type="button" data-ref="' + esc(x.id) + '" aria-label="Xem mẫu thật: ' + esc(x.name) + '"><img src="' + esc(x.img) + '" alt="" loading="lazy"></button>').join('');
+  $('#cakeSpec').className = 'cake-spec' + (S.confirmed ? ' confirmed' : '');
+  $('#cakeSpec').innerHTML = specRows().map((x) => '<div class="spec-row"><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></div>').join('');
+}
+const priceTag = (x) => (x.extra === null ? ' <small>báo giá</small>' : x.extra ? ' <small>+' + money(x.extra) + '</small>' : '');
+const chips = (arr, key, val, multi) => '<div class="chips">' + arr.map((x) => { const on = multi ? val.includes(x.id) : val === x.id; return '<button class="chip" type="button" data-' + key + '="' + esc(x.id) + '" aria-pressed="' + on + '"' + (x.note ? ' title="' + esc(x.note) + '"' : '') + '>' + (multi ? (on ? '✓ ' : '+ ') : '') + esc(x.name) + priceTag(x) + '</button>'; }).join('') + '</div>';
+const swatches = (arr, key, val) => '<div class="chips">' + arr.map((c) => '<button class="swatch" type="button" data-' + key + '="' + c.id + '" aria-pressed="' + (val === c.id) + '"><i style="background:' + c.hex + '"></i>' + esc(c.name) + '</button>').join('') + '</div>';
+const noteOf = (arr, id) => { const x = arr.find((y) => y.id === id); return x && x.note ? '<p class="muted" style="font-size:14px">' + esc(x.note) + '</p>' : ''; };
+function sizeOpts() { return '<fieldset><legend>Kích thước ' + (S.tiersCount > 1 && S.mode === 'custom' && !SINGLE(S.shape) ? '(tầng đáy)' : '') + '</legend><div class="opts">' + C.sizes.map((s, i) => '<button class="opt" type="button" data-size="' + i + '" aria-pressed="' + (S.sizeIdx === i) + '"><b>' + esc(s.label) + '</b> · ' + esc(s.guests) + '<br><span class="muted" style="font-size:13px">' + money(s.price) + '</span></button>').join('') + '</div></fieldset>'; }
+function flavorOpts() { return '<fieldset><legend>Vị nhân</legend><div class="chips">' + C.flavors.map((f) => '<button class="chip" type="button" data-flavor="' + esc(f.name) + '" aria-pressed="' + (S.flavor === f.name) + '"><i style="width:14px;height:14px;border-radius:50%;background:' + f.color + ';border:1px solid rgba(0,0,0,.2)"></i>' + esc(f.name) + '</button>').join('') + '</div></fieldset>'; }
+function dateOpts() { return '<div class="opts"><label class="f">Ngày nhận bánh<input class="in" id="cDate" type="date" min="' + today() + '" value="' + esc(S.date) + '"></label><label class="f">Khung giờ<select class="in" id="cSlot">' + C.slots.map((s) => '<option' + (S.slot === s ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></label></div>'; }
+const nav = (b, f, label) => '<div style="display:flex;gap:8px">' + (b ? '<button class="btn btn-o" type="button" data-go="' + b + '">← Quay lại</button>' : '') + '<button class="btn btn-p" type="button" data-go="' + f + '" style="flex:1">' + label + '</button></div>';
+function renderStep() {
+  document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)));
+  $('#stepNav').hidden = S.mode === 'ready';
+  document.querySelectorAll('#stepNav button').forEach((b) => { b.className = +b.dataset.step === S.step ? 'on' : ''; });
+  const single = SINGLE(S.shape), naked = S.coat === 'naked' || S.coat === 'seminaked';
+  let h = '';
+  if (S.mode === 'ready') {
+    h = '<div class="form" style="margin-top:14px"><fieldset><legend>Chọn mẫu bánh</legend><div class="ready">' + C.readyCakes.map((r) =>
+      '<button class="rc" type="button" data-ready="' + esc(r.id) + '" aria-pressed="' + (S.readyId === r.id) + '"><span class="pic">' + picHTML(r.img, r.name) + '</span><b>' + esc(r.name) + '</b><span>' + (r.extra ? '+' + money(r.extra) + ' trang trí' : 'Giá theo size') + '</span></button>').join('') + '</div></fieldset>' +
+      sizeOpts() + flavorOpts() +
+      '<label class="f">Chữ viết trên bánh<input class="in" id="rMsg" maxlength="40" placeholder="VD: Mừng sinh nhật mẹ" value="' + esc(S.readyMsg) + '"></label>' +
+      '<label class="f">Ghi chú cho thợ bánh<textarea class="in" id="cNote" placeholder="VD: đổi hoa đỏ thành hoa trắng, ít ngọt">' + esc(S.note) + '</textarea></label>' + dateOpts() +
+      '<p class="err" id="cErr" hidden></p><button class="btn btn-p" type="button" id="btnAddCake">Thêm vào giỏ · ' + money(calcPrice()) + '</button></div>';
+  } else if (S.step === 1) {
+    h = '<div class="form"><fieldset><legend>Bắt đầu nhanh từ mẫu gợi ý</legend><div class="presets">' + C.presets.map((p, i) => '<button class="preset" type="button" data-preset="' + i + '">' + cakeSVG(Object.assign(designOf(withPreset(BASE, p)), { uid: 'p' + i, dims: false, msg: '', sub: '' })).replace('<svg ', '<svg aria-hidden="true" ') + esc(p.name) + '</button>').join('') + '</div></fieldset>' +
+      '<fieldset><legend>Hình dáng</legend>' + chips(C.shapes, 'shape', S.shape) + (single ? '<p class="muted" style="font-size:14px">Dáng này làm 1 tầng.</p>' : '') + '</fieldset>' +
+      (S.shape === 'number' ? '<label class="f">Chữ số / chữ cái (tối đa 3 ký tự)<input class="in" id="cDigits" maxlength="3" value="' + esc(S.digits) + '"></label>' : '') +
+      (single ? '' : '<fieldset><legend>Số tầng</legend><div class="opts" style="grid-template-columns:repeat(3,minmax(0,1fr))">' + [1, 2, 3].map((n) => '<button class="opt" type="button" data-tiers="' + n + '" aria-pressed="' + (S.tiersCount === n) + '">' + n + ' tầng' + (C.tierExtra[n] ? '<br><span class="muted" style="font-size:13px">+' + money(C.tierExtra[n]) + '</span>' : '') + '</button>').join('') + '</div></fieldset>') +
+      sizeOpts() +
+      '<fieldset><legend>Cốt bánh (bên trong)</legend>' + chips(C.sponges, 'sponge', S.sponge) + noteOf(C.sponges, S.sponge) + '</fieldset>' + flavorOpts() +
+      '<div class="m-only mini-m"><div id="mSec"></div><span class="prev-note">Mặt cắt bánh</span></div>' +
+      nav(0, 2, 'Tiếp tục: kem &amp; viền →') + '</div>';
+  } else if (S.step === 2) {
+    const n = single ? 1 : S.tiersCount, t = S.tiers[Math.min(S.activeTier, n - 1)], eff = pick(C.effects, t.effect);
+    h = '<div class="form"><fieldset><legend>Lớp kem phủ (bên ngoài)</legend>' + chips(C.coats, 'coat', S.coat) + noteOf(C.coats, S.coat) + '</fieldset>' +
+      (n > 1 ? '<div class="tier-tabs">' + Array.from({ length: n }, (_, i) => '<button type="button" data-atier="' + i + '" aria-pressed="' + (S.activeTier === i) + '">Tầng ' + (i + 1) + (i === 0 ? ' (đáy)' : i === n - 1 ? ' (trên)' : '') + '</button>').join('') + '</div>' : '') +
+      '<div class="tier-card">' +
+      '<fieldset><legend>' + (naked ? 'Màu viền &amp; hoa kem' : 'Màu kem') + (n > 1 ? ' tầng ' + (S.activeTier + 1) : '') + '</legend>' + swatches(C.colors, 'tcol', t.color) + '</fieldset>' +
+      (naked ? '' : '<fieldset><legend>Hiệu ứng thành bánh</legend>' + chips(C.effects, 'teff', t.effect) + '</fieldset>' + (eff.two ? '<fieldset><legend>Màu phụ cho hiệu ứng</legend>' + swatches(C.colors, 'tcol2', t.color2) + '</fieldset>' : '')) +
+      '<fieldset><legend>Viền bánh</legend>' + chips(C.borders.filter((x) => !(S.shape === 'dome' && x.id === 'drip')), 'tbord', t.border) + '</fieldset>' +
+      (n > 1 ? '<button class="link" type="button" data-copyall="1">Áp dụng cho tất cả các tầng</button>' : '') + '</div>' +
+      nav(1, 3, 'Tiếp tục: trang trí →') + '</div>';
+  } else if (S.step === 3) {
+    h = '<div class="form"><fieldset><legend>Phong cách (chọn nhanh)</legend>' + chips(C.styles, 'style', '') + '<p class="muted" style="font-size:14px">Bấm một phong cách để có sẵn hoa, trái cây, viền phù hợp, rồi chỉnh tiếp bên dưới.</p></fieldset>' +
+      '<fieldset><legend>Hoa</legend>' + chips(C.flowerTypes, 'ftype', S.flowerType) + '</fieldset>' +
+      (S.flowerType !== 'none' ? '<fieldset><legend>Cách xếp hoa</legend>' + chips(C.flowerLayouts, 'flay', S.flowerLayout) + '</fieldset><fieldset><legend>Màu hoa</legend>' + swatches(C.flowerColors, 'fcol', S.flowerColor) + '</fieldset>' : '') +
+      '<fieldset><legend>Trái cây tươi (chọn nhiều)</legend>' + chips(C.fruits, 'fruit', S.fruits, true) + '</fieldset>' +
+      (S.fruits.length ? '<fieldset><legend>Cách xếp trái cây</legend>' + chips(C.fruitLayouts, 'frlay', S.fruitLayout) + '</fieldset>' : '') +
+      '<fieldset><legend>Phụ kiện &amp; topper (chọn nhiều)</legend>' + chips(C.accessories, 'acc', S.acc, true) + '</fieldset>' +
+      (S.acc.includes('mica') ? '<label class="f">Chữ trên bảng mica<input class="in" id="cMica" maxlength="22" value="' + esc(S.micaText) + '"></label>' : '') +
+      (S.acc.includes('plaque') ? '<label class="f">Chữ trên bảng socola<input class="in" id="cPlaque" maxlength="22" value="' + esc(S.plaqueText) + '"></label>' : '') +
+      (S.acc.includes('photo') ? '<div class="upl">' + (S.photo ? '<img src="' + S.photo + '" alt="Ảnh in giấy gạo">' : '') + '<div style="flex:1"><b style="font-weight:600">Ảnh in giấy gạo</b><br><span class="muted">Ảnh rõ mặt, vuông là đẹp nhất.</span></div><label class="btn btn-o" style="cursor:pointer;min-height:44px">' + (S.photo ? 'Đổi ảnh' : 'Chọn ảnh') + '<input type="file" id="photoUpload" accept="image/*" hidden></label></div>' : '') +
+      '<label class="f">Mô tả thêm cho thợ bánh<textarea class="in" id="cNote" placeholder="VD: ít ngọt, hoa màu cam, thêm nến số 3">' + esc(S.note) + '</textarea></label>' +
+      '<div class="upl">' + (S.ref ? '<img src="' + S.ref + '" alt="Ảnh mẫu bạn tải lên">' : '') + '<div style="flex:1"><b style="font-weight:600">Có ảnh mẫu riêng?</b><br><span class="muted">Tải lên để gửi kèm đơn qua Zalo.</span></div><label class="btn btn-o" style="cursor:pointer;min-height:44px">' + (S.ref ? 'Đổi ảnh' : 'Tải ảnh') + '<input type="file" id="refUpload" accept="image/*" hidden></label></div>' +
+      nav(2, 4, 'Tiếp tục: chữ &amp; chốt →') + '</div>';
+  } else {
+    h = '<div class="form"><label class="f">Chữ chính trên bánh<input class="in" id="cMsg" maxlength="30" value="' + esc(S.msg) + '"></label>' +
+      '<label class="f">Dòng phụ (tên, tuổi, ngày)<input class="in" id="cSub" maxlength="24" value="' + esc(S.subMsg) + '"></label>' +
+      '<fieldset><legend>Vị trí chữ</legend><div class="opts" style="grid-template-columns:repeat(3,minmax(0,1fr))">' + C.textPos.map((p) => '<button class="opt" type="button" data-tpos="' + p.id + '" aria-pressed="' + (S.textPos === p.id) + '"' + (S.shape === 'number' && p.id === 'front' ? ' disabled' : '') + '>' + esc(p.name) + '</button>').join('') + '</div>' +
+      (S.textPos !== 'front' || S.shape === 'number' ? '<div class="m-only mini-m"><div id="mTop"></div><span class="prev-note">Nhìn từ trên xuống</span></div>' : '') + '</fieldset>' +
+      '<fieldset><legend>Kiểu chữ</legend><div class="opts">' + C.textFonts.map((f) => '<button class="opt" type="button" data-tfont="' + f.id + '" aria-pressed="' + (S.textFont === f.id) + '" style="font-family:' + esc(f.css) + ';font-size:17px">' + esc(f.name) + '</button>').join('') + '</div></fieldset>' +
+      '<fieldset><legend>Màu chữ</legend>' + swatches(C.textColors, 'txcol', S.textColor) + '</fieldset>' + dateOpts() +
+      '<label class="confirm-box' + (S.confirmed ? ' checked' : '') + '"><input type="checkbox" id="cConfirm"' + (S.confirmed ? ' checked' : '') + '><span><b>Chốt mẫu:</b> Tôi đã kiểm tra hình dáng, số tầng, kích thước, kem, màu, viền, trang trí và chữ trên bản phác thảo. Tôi hiểu hoa, trái cây, tượng là đồ thật nên chi tiết có thể khác nhẹ, và tiệm sẽ gọi xác nhận trước khi làm.</span></label>' +
+      '<p class="err" id="cErr" hidden></p><div style="display:flex;gap:8px"><button class="btn btn-o" type="button" data-go="3">← Quay lại</button><button class="btn btn-p" type="button" id="btnAddCake" style="flex:1"' + (S.confirmed ? '' : ' disabled') + '>Thêm vào giỏ · ' + (calcPrice() == null ? 'Báo giá' : money(calcPrice())) + '</button></div></div>';
+  }
+  $('#cakeBody').innerHTML = h;
+  fixImgs($('#cakeBody'));
+  updatePreview();
+}
+const unconfirm = () => { S.confirmed = false; };
+document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => { S.mode = b.dataset.mode; S.confirmed = false; renderStep(); }));
+$('#stepNav').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { S.step = +b.dataset.step; renderStep(); } });
+$('#refs').addEventListener('click', (e) => { const b = e.target.closest('[data-ref]'); if (b) { S.mode = 'ready'; S.readyId = b.dataset.ref; renderStep(); } });
+$('#wedStart').addEventListener('click', () => { applyPreset(0); $('#banh-kem').scrollIntoView(); });
+function toSteps() {
+  const navEl = $('#stepNav').hidden ? $('#cakeBody') : $('#stepNav'), left = $('.studio-left');
+  const sticky = getComputedStyle(left).position === 'sticky' && innerWidth < 760 ? left.offsetHeight : 0;
+  scrollTo({ top: navEl.getBoundingClientRect().top + scrollY - 58 - sticky - 8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+function applyPreset(i) {
+  const p = C.presets[i], keep = { date: S.date, slot: S.slot, ref: S.ref, photo: S.photo, readyId: S.readyId };
+  S = Object.assign(withPreset(BASE, p), keep, { mode: 'custom', step: 1, confirmed: false });
+  renderStep(); toast('Đã áp dụng mẫu "' + p.name + '". Chỉnh tiếp theo ý bạn.');
+}
+$('#cakeBody').addEventListener('input', (e) => {
+  const id = e.target.id, v = e.target.value;
+  if (id === 'cMsg') { S.msg = v; unconfirm(); updatePreview(); }
+  else if (id === 'cSub') { S.subMsg = v; unconfirm(); updatePreview(); }
+  else if (id === 'cDigits') { S.digits = v.trim() || '1'; unconfirm(); updatePreview(); }
+  else if (id === 'cMica') { S.micaText = v; unconfirm(); updatePreview(); }
+  else if (id === 'cPlaque') { S.plaqueText = v; unconfirm(); updatePreview(); }
+  else if (id === 'cNote') S.note = v;
+  else if (id === 'rMsg') S.readyMsg = v;
+  else if (id === 'cDate') S.date = v;
+});
+$('#cakeBody').addEventListener('change', (e) => {
+  const id = e.target.id;
+  if (id === 'cSlot') S.slot = e.target.value;
+  else if (id === 'cConfirm') { S.confirmed = e.target.checked; e.target.closest('.confirm-box').classList.toggle('checked', S.confirmed); $('#btnAddCake').disabled = !S.confirmed; updatePreview(); }
+  else if (id === 'refUpload' || id === 'photoUpload') {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    shrinkImage(f, id === 'photoUpload' ? 700 : 1200).then((url) => { if (id === 'photoUpload') { S.photo = url; unconfirm(); } else S.ref = url; renderStep(); toast(id === 'photoUpload' ? 'Đã đặt ảnh lên mặt bánh' : 'Đã đính kèm ảnh mẫu của bạn'); });
+  }
+});
+const toggle = (arr, id) => (arr.includes(id) ? arr.filter((x) => x !== id) : arr.concat(id));
+$('#cakeBody').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const ds = b.dataset, n = SINGLE(S.shape) ? 1 : S.tiersCount, t = S.tiers[Math.min(S.activeTier, n - 1)];
+  if (ds.go) { S.step = +ds.go; renderStep(); toSteps(); return; }
+  if (b.id === 'btnAddCake') { addCake(); return; }
+  if (ds.preset) { applyPreset(+ds.preset); return; }
+  if (ds.ready) S.readyId = ds.ready;
+  else if (ds.flavor) S.flavor = ds.flavor;
+  else if (ds.atier) S.activeTier = +ds.atier;
+  else if (ds.style) { const st = pick(C.styles, ds.style).set; Object.keys(st).forEach((k2) => { if (k2 === 'border' || k2 === 'effect') S.tiers.forEach((x) => { x[k2] = st[k2]; }); else S[k2] = clone(st[k2]); }); toast('Đã áp dụng phong cách ' + pick(C.styles, ds.style).name); }
+  else {
+    if (ds.shape) { S.shape = ds.shape; if (SINGLE(S.shape)) { S.tiersCount = 1; S.activeTier = 0; } }
+    else if (ds.tiers) { S.tiersCount = +ds.tiers; if (S.activeTier >= S.tiersCount) S.activeTier = 0; }
+    else if (ds.size) S.sizeIdx = +ds.size;
+    else if (ds.sponge) S.sponge = ds.sponge;
+    else if (ds.coat) S.coat = ds.coat;
+    else if (ds.tcol) t.color = ds.tcol;
+    else if (ds.tcol2) t.color2 = ds.tcol2;
+    else if (ds.teff) t.effect = ds.teff;
+    else if (ds.tbord) t.border = ds.tbord;
+    else if (ds.copyall) { for (let i = 0; i < 3; i++) S.tiers[i] = clone(t); toast('Đã áp dụng cho tất cả các tầng'); }
+    else if (ds.ftype) S.flowerType = ds.ftype;
+    else if (ds.flay) S.flowerLayout = ds.flay;
+    else if (ds.fcol) S.flowerColor = ds.fcol;
+    else if (ds.fruit) S.fruits = toggle(S.fruits, ds.fruit);
+    else if (ds.frlay) S.fruitLayout = ds.frlay;
+    else if (ds.acc) S.acc = toggle(S.acc, ds.acc);
+    else if (ds.tpos) S.textPos = ds.tpos;
+    else if (ds.tfont) S.textFont = ds.tfont;
+    else if (ds.txcol) S.textColor = ds.txcol;
+    else return;
+    unconfirm();
+  }
+  renderStep();
+});
+function addCake() {
+  const er = $('#cErr');
+  if (S.mode === 'custom' && !S.confirmed) { er.textContent = 'Vui lòng tick ô chốt mẫu.'; er.hidden = false; return; }
+  if (!S.date) { er.textContent = 'Vui lòng chọn ngày nhận bánh.'; er.hidden = false; $('#cDate').focus(); return; }
+  const when = 'Nhận ' + vnDate(S.date) + ', ' + S.slot;
+  if (S.mode === 'ready') {
+    const r = C.readyCakes.find((x) => x.id === S.readyId);
+    const detail = 'Mẫu: ' + r.name + ' · ' + C.sizes[S.sizeIdx].label + ' · Nhân ' + S.flavor + (S.readyMsg.trim() ? ' · Chữ: "' + S.readyMsg.trim() + '"' : '') + (S.note.trim() ? ' · Ghi chú: ' + S.note.trim() : '') + ' · ' + when;
+    addToCart({ key: 'cake-' + Date.now(), name: 'Bánh kem theo mẫu', detail, price: calcPrice(), img: r.img, date: S.date });
+    openCart(); return;
+  }
+  const d = designOf(S), fullMsg = [S.msg.trim(), S.subMsg.trim()].filter(Boolean).join(' / ');
+  const detail = '[ĐÃ CHỐT BẢN PHÁC THẢO] ' + specRows().filter((x) => x[0] !== 'Tạm tính').map((x) => x[0] + ': ' + x[1]).join(' · ') +
+    (fullMsg ? ' · Chữ (' + nm(C.textPos, d.pos) + ', ' + getF(S.textFont).name + ', ' + getTC(S.textColor).name + '): "' + fullMsg + '"' : '') +
+    (S.note.trim() ? ' · Mô tả: ' + S.note.trim() : '') + (S.acc.includes('photo') ? ' · Ảnh in giấy gạo (gửi qua Zalo)' : '') + (S.ref ? ' · Có ảnh mẫu riêng (gửi qua Zalo)' : '') + ' · ' + when;
+  const item = { key: 'cake-' + Date.now(), name: 'Bánh kem tự thiết kế (' + nm(C.shapes, S.shape).toLowerCase() + ', ' + (SINGLE(S.shape) ? 1 : S.tiersCount) + ' tầng)', detail, price: calcPrice(), img: '', design: Object.assign({}, d, { photo: '' }), date: S.date };
+  if (S.ref) refImages[item.key] = S.ref;
+  if (S.acc.includes('photo') && S.photo) photoImages[item.key] = S.photo;
+  const thumbD = Object.assign({}, d, { crop: false });
+  svgToImage(cakeSVG(thumbD), 240, 312, 'image/jpeg', 0.82).then((url) => { item.img = url; addToCart(item); openCart(); });
+  S.confirmed = false; renderStep();
+}
+
+/* ---------- Ảnh: thu nhỏ ảnh tải lên, đổi SVG thành ảnh để gửi Zalo ---------- */
+function shrinkImage(file, max) {
+  return new Promise((res) => {
+    const fr = new FileReader();
+    fr.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.85)); }; im.onerror = () => res(fr.result); im.src = fr.result; };
+    fr.readAsDataURL(file);
+  });
+}
+function svgToImage(svg, w, h, type, q) {
+  return new Promise((res) => {
+    const im = new Image();
+    im.onload = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h); try { res(c.toDataURL(type || 'image/png', q)); } catch (e) { res(''); } };
+    im.onerror = () => res('');
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+}
+// Ảnh phác thảo kèm thông số, để gửi qua Zalo cho tiệm
+function loadImg(svg) { return new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }); }
+// Ảnh phác thảo kèm mặt cắt, hình nhìn từ trên và thông số, để gửi qua Zalo cho tiệm
+async function sketchSheet(item, code) {
+  const d = Object.assign({}, item.design, { photo: photoImages[item.key] || '' });
+  const svg = cakeSVG(d), vb = (svg.match(/viewBox="([^"]+)"/) || [])[1].split(' ').map(Number);
+  const [im, sec, tv] = await Promise.all([loadImg(svg), loadImg(sectionSVG(d)), loadImg(topViewSVG(Object.assign({ uid: 'ex' }, d)))]);
+  if (!im) return null;
+  const W = 900, artH = Math.round(W * vb[3] / vb[2]), miniH = 300;
+  const m = document.createElement('canvas').getContext('2d'); m.font = '500 24px "Be Vietnam Pro", sans-serif';
+  const lines = [];
+  item.detail.replace('[ĐÃ CHỐT BẢN PHÁC THẢO] ', '').split(' · ').forEach((wd) => { let line = ''; wd.split(' ').forEach((p) => { if (m.measureText(line + p).width > W - 64 && line) { lines.push(line); line = '   '; } line += p + ' '; }); lines.push(line); });
+  const c = document.createElement('canvas'); c.width = W; c.height = 80 + artH + miniH + 40 + lines.length * 34 + 70; const x = c.getContext('2d');
+  x.fillStyle = '#FAF6F0'; x.fillRect(0, 0, W, c.height);
+  x.drawImage(im, 0, 80, W, artH);
+  if (sec) x.drawImage(sec, 24, 80 + artH + 20, 420, 252);
+  if (tv) x.drawImage(tv, 486, 80 + artH + 6, 280, 280);
+  x.fillStyle = '#6B5E55'; x.font = '500 18px "Be Vietnam Pro", sans-serif'; x.fillText('Mặt cắt', 24, 80 + artH + miniH + 4); x.fillText('Nhìn từ trên', 486, 80 + artH + miniH + 4);
+  x.fillStyle = '#5C1520'; x.fillRect(0, 0, W, 80);
+  x.fillStyle = '#F6EDE0'; x.font = '600 34px "Playfair Display", serif'; x.fillText(C.shop.name + ' · Bản phác thảo ' + (code || ''), 32, 52);
+  x.fillStyle = '#2B211C'; x.font = '500 24px "Be Vietnam Pro", sans-serif';
+  let yy = 80 + artH + miniH + 50; lines.forEach((l) => { x.fillText(l, 32, yy); yy += 34; });
+  x.font = '600 28px "Be Vietnam Pro", sans-serif'; x.fillStyle = '#7A1F2B'; x.fillText('Tạm tính: ' + (item.price == null ? 'tiệm báo giá' : money(item.price * item.qty)), 32, yy + 16);
+  return new Promise((res) => c.toBlob((b) => res(b), 'image/png'));
+}
+
+/* ---------- BÁN LẺ MỨT THEO GRAM ---------- */
+let weigh = { id: '', g: 250 };
+function openWeigh(p) { weigh = { id: p.id, g: 250 }; openPanel(p.name); renderWeigh(); }
+function renderWeigh() {
+  const p = C.products.find((x) => x.id === weigh.id);
+  $('#pBody').innerHTML = '<div class="form"><div class="pic" style="aspect-ratio:4/3">' + picHTML(p.img, p.name) + '</div>' +
+    '<p>Giá: <b>' + money(p.per100g * 10) + '/kg</b> (' + money(p.per100g) + '/100g)</p>' +
+    '<div class="opts" style="grid-template-columns:repeat(4,minmax(0,1fr))">' + C.weightPresets.map((g) => '<button class="opt" type="button" data-g="' + g + '" aria-pressed="' + (weigh.g === g) + '">' + fmtG(g) + '</button>').join('') + '</div>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between"><span>Chỉnh từng ' + p.step + 'g</span><div class="qty"><button type="button" data-wg="-1" aria-label="Bớt ' + p.step + 'g">−</button><span style="min-width:64px">' + fmtG(weigh.g) + '</span><button type="button" data-wg="1" aria-label="Thêm ' + p.step + 'g">+</button></div></div>' +
+    '<div class="sum" style="font-size:17px;padding-top:10px;border-top:1px solid var(--line)"><span>' + fmtG(weigh.g) + ' ' + esc(p.name) + '</span><b>' + money(gPrice(p, weigh.g)) + '</b></div></div>';
+  fixImgs($('#pBody'));
+  $('#pFoot').innerHTML = '<button class="btn btn-p" type="button" id="weighAdd">Thêm vào giỏ · ' + money(gPrice(p, weigh.g)) + '</button>';
+}
+
+/* ---------- MIX HỘP QUÀ TẾT ---------- */
+const mixItems = C.products.filter((p) => p.mix);
+let box = { i: 0, order: [], grams: {}, qty: 1 };
+C.boxDefault.forEach((x) => { if (mixItems.some((p) => p.id === x[0])) { box.order.push(x[0]); box.grams[x[0]] = x[1]; } });
+function boxCalc() {
+  const B = C.boxes[box.i]; let g = 0, sum = 0;
+  box.order.forEach((id) => { const p = mixItems.find((x) => x.id === id); g += box.grams[id]; sum += gPrice(p, box.grams[id]); });
+  return { B, g, sum, one: sum + B.price, total: (sum + B.price) * box.qty };
+}
+function renderBox() {
+  const k = boxCalc(), B = k.B;
+  $('#boxName').textContent = 'Hộp ' + B.n + ' ngăn · tối đa ' + fmtG(B.maxGram);
+  $('#boxFill').textContent = fmtG(k.g) + ' / ' + fmtG(B.maxGram);
+  $('#boxBar').style.width = Math.min(100, k.g / B.maxGram * 100) + '%';
+  const sl = $('#slots'); sl.style.gridTemplateColumns = 'repeat(' + (B.n === 4 ? 2 : 3) + ',minmax(0,1fr))';
+  sl.innerHTML = Array.from({ length: B.n }, (_, i) => {
+    const id = box.order[i], p = mixItems.find((x) => x.id === id);
+    return p ? '<button class="slot full" type="button" data-rm="' + esc(id) + '" style="border-bottom:3px solid ' + esc(p.color) + '" aria-label="Bỏ ' + esc(p.name) + '">' + esc(p.name.replace(/^Mứt /, '').replace(/ xào đậu phộng/, ' xào')) + '<br><small>' + fmtG(box.grams[id]) + '</small></button>' : '<button class="slot" type="button" disabled>Trống</button>';
+  }).join('');
+  $('#boxSizes').innerHTML = C.boxes.map((b, i) => '<button class="opt" type="button" data-box="' + i + '" aria-pressed="' + (box.i === i) + '"><b>' + b.n + ' ngăn</b><br><small>tối đa ' + fmtG(b.maxGram) + '</small><br><small class="muted">vỏ ' + money(b.price) + '</small></button>').join('');
+  const room = B.maxGram - k.g, slotsLeft = B.n - box.order.length;
+  $('#mixList').innerHTML = mixItems.map((p) => {
+    const g = box.grams[p.id] || 0;
+    const ctrl = g ? '<div class="qty"><button type="button" data-mg="-1" data-id="' + esc(p.id) + '" aria-label="Bớt 50g ' + esc(p.name) + '">−</button><span style="min-width:52px">' + fmtG(g) + '</span><button type="button" data-mg="1" data-id="' + esc(p.id) + '" aria-label="Thêm 50g ' + esc(p.name) + '"' + (room < p.step ? ' disabled' : '') + '>+</button></div>'
+      : '<button class="btn btn-o" type="button" data-mix="' + esc(p.id) + '" style="min-height:40px;padding:0 12px;font-size:14px"' + (slotsLeft < 1 || room < p.minGram ? ' disabled' : '') + '>+' + p.minGram + 'g</button>';
+    return '<div class="mix"><div class="pic">' + picHTML(p.img, p.name) + '</div><div><b>' + esc(p.name) + '</b><div class="muted" style="font-size:13px">' + money(p.per100g * 10) + '/kg' + (g ? ' · <b style="color:var(--ink)">' + money(gPrice(p, g)) + '</b>' : '') + '</div></div>' + ctrl + '</div>';
+  }).join('');
+  fixImgs($('#mixList'));
+  $('#mixHint').textContent = slotsLeft < 1 ? 'Hộp đã đủ ' + B.n + ' vị. Bỏ bớt một vị để chọn vị khác.' : room <= 0 ? 'Hộp đã đầy. Chọn hộp lớn hơn để thêm mứt.' : 'Còn ' + slotsLeft + ' ngăn trống, thêm được ' + fmtG(room) + '.';
+  $('#bQty').textContent = box.qty;
+  $('#boxSum').innerHTML = '<div class="sum"><span>Mứt ' + fmtG(k.g) + '</span><b>' + money(k.sum) + '</b></div><div class="sum"><span>Vỏ hộp ' + B.n + ' ngăn</span><b>' + money(B.price) + '</b></div><div class="sum" style="padding-top:8px;border-top:1px solid var(--line)"><span>' + box.qty + ' hộp × ' + money(k.one) + '</span><b style="color:var(--acc)">' + money(k.total) + '</b></div>';
+  const add = $('#boxAdd'); add.disabled = !box.order.length; add.textContent = box.order.length ? 'Thêm ' + box.qty + ' hộp vào giỏ · ' + money(k.total) : 'Chọn ít nhất 1 vị';
+}
+$('#hop-qua').addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t || t.disabled) return;
+  const B = C.boxes[box.i];
+  if (t.dataset.box) { box.i = +t.dataset.box; while (box.order.length > C.boxes[box.i].n) { const id = box.order.pop(); delete box.grams[id]; } while (boxCalc().g > C.boxes[box.i].maxGram && box.order.length) { const id = box.order.pop(); delete box.grams[id]; } renderBox(); }
+  else if (t.dataset.mix) { const p = mixItems.find((x) => x.id === t.dataset.mix); box.order.push(p.id); box.grams[p.id] = p.minGram; renderBox(); }
+  else if (t.dataset.mg) {
+    const id = t.dataset.id, p = mixItems.find((x) => x.id === id), d = p.step * +t.dataset.mg, ng = box.grams[id] + d;
+    if (ng < p.minGram) { box.order = box.order.filter((x) => x !== id); delete box.grams[id]; } else if (boxCalc().g + d <= B.maxGram) box.grams[id] = ng;
+    renderBox();
+  }
+  else if (t.dataset.rm) { box.order = box.order.filter((x) => x !== t.dataset.rm); delete box.grams[t.dataset.rm]; renderBox(); }
+  else if (t.id === 'bPlus') { box.qty++; renderBox(); }
+  else if (t.id === 'bMinus') { box.qty = Math.max(1, box.qty - 1); renderBox(); }
+  else if (t.id === 'boxAdd') {
+    const k = boxCalc(), msg = $('#boxMsg').value.trim();
+    const detail = box.order.map((id) => mixItems.find((p) => p.id === id).name + ' ' + fmtG(box.grams[id])).join(', ') + ' · Tổng ' + fmtG(k.g) + (msg ? ' · Thiệp: "' + msg + '"' : '');
+    addToCart({ key: 'box-' + Date.now(), name: 'Hộp quà Tết ' + B.n + ' ngăn', detail, price: k.one, img: mixItems[0].img }, box.qty);
+    $('#boxMsg').value = ''; box.qty = 1; renderBox(); openCart();
+  }
+});
+
+/* ---------- PANEL + GIỎ HÀNG ---------- */
+const ov = $('#ov');
+let lastFocus = null;
+function openPanel(title) { lastFocus = document.activeElement; $('#pTitle').textContent = title; ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; setTimeout(() => $('#pClose').focus(), 30); }
+function closePanel() { ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+$('#pClose').addEventListener('click', closePanel);
+ov.addEventListener('click', (e) => { if (e.target === ov) closePanel(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ov.classList.contains('open')) closePanel(); });
+
+const refImages = {}, photoImages = {};
+let cart = store.get('tbk-cart', []);
+let co = store.get('tbk-customer', { name: '', phone: '', ship: 'Giao tận nơi', addr: '', date: '', slot: C.slots[2], note: '' });
+function saveCart() {
+  store.set('tbk-cart', cart);
+  const n = cart.reduce((s, i) => s + i.qty, 0); const b = $('#cartCount'); b.textContent = n; b.hidden = !n;
+  $('#mCart').textContent = n ? 'Giỏ hàng (' + n + ')' : 'Giỏ hàng';
+}
+function addToCart(item, qty) {
+  const q = qty || 1, f = cart.find((i) => i.key === item.key);
+  if (f) f.qty += q; else cart.push(Object.assign({ qty: q }, item));
+  saveCart(); toast('Đã thêm ' + item.name + ' vào giỏ');
+}
+function openCart() { openPanel('Giỏ hàng'); renderCart(); }
+function renderCart() {
+  const body = $('#pBody'), foot = $('#pFoot');
+  if (!cart.length) { body.innerHTML = '<p class="muted" style="margin-bottom:16px">Giỏ hàng đang trống.</p><a class="btn btn-o" href="#banh-kem" data-close style="width:100%">Đặt bánh kem</a><a class="btn btn-o" href="#hop-qua" data-close style="width:100%;margin-top:8px">Mix hộp mứt Tết</a>'; foot.innerHTML = ''; return; }
+  const sum = cart.reduce((s, i) => s + (i.price || 0) * i.qty, 0), unknown = cart.some((i) => i.price == null);
+  const cakeDate = (cart.find((i) => i.date) || {}).date;
+  if (!co.date && cakeDate) co.date = cakeDate;
+  const ships = ['Giao tận nơi'].concat(C.shop.pickup.map((p) => 'Nhận tại ' + p));
+  body.innerHTML = cart.map((i, k) =>
+    '<div class="ci">' + (i.img ? '<img class="thumb" src="' + esc(i.img) + '" alt="">' : '<span class="thumb"></span>') + '<div class="grow"><b>' + esc(i.name) + '</b><small>' + esc(i.detail) + '</small>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px"><div class="qty"><button type="button" data-q="-1" data-k="' + k + '" aria-label="Giảm">−</button><span>' + i.qty + '</span><button type="button" data-q="1" data-k="' + k + '" aria-label="Tăng">+</button></div><b>' + (i.price != null ? money(i.price * i.qty) : 'Báo giá') + '</b></div>' +
+    '<button class="link" type="button" data-del="' + k + '">Xóa</button></div></div>').join('') +
+    '<form class="form" id="coForm" novalidate style="margin-top:22px"><h3 style="font-size:21px">Thông tin nhận hàng</h3>' +
+    '<label class="f">Họ tên<input class="in" id="coName" autocomplete="name" value="' + esc(co.name) + '"></label>' +
+    '<label class="f">Số điện thoại<input class="in" id="coPhone" type="tel" inputmode="tel" autocomplete="tel" value="' + esc(co.phone) + '"></label>' +
+    '<label class="f">Hình thức nhận<select class="in" id="coShip">' + ships.map((s) => '<option' + (co.ship === s ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></label>' +
+    (co.ship === 'Giao tận nơi' ? '<label class="f">Địa chỉ giao<input class="in" id="coAddr" autocomplete="street-address" placeholder="Số nhà, đường, xã/phường" value="' + esc(co.addr) + '"></label>' : '') +
+    '<div class="opts"><label class="f">Ngày nhận<input class="in" id="coDate" type="date" min="' + today() + '" value="' + esc(co.date) + '"></label><label class="f">Khung giờ<select class="in" id="coSlot">' + C.slots.map((s) => '<option' + (co.slot === s ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></label></div>' +
+    '<label class="f">Ghi chú<textarea class="in" id="coNote" rows="2">' + esc(co.note) + '</textarea></label><p class="err" id="coErr" hidden></p></form>';
+  fixImgs(body);
+  foot.innerHTML = '<div class="sum"><span>Tạm tính</span><b>' + money(sum) + (unknown ? ' + món báo giá' : '') + '</b></div><button class="btn btn-p" type="button" id="coSend">Gửi đơn đặt hàng</button><p class="muted" style="font-size:13px;text-align:center">Không cần tài khoản. Tiệm gọi hoặc nhắn Zalo để xác nhận.</p>';
+}
+function readCo() {
+  const v = (id) => { const el = $('#' + id); return el ? el.value.trim() : null; };
+  ['name:coName', 'phone:coPhone', 'ship:coShip', 'addr:coAddr', 'date:coDate', 'slot:coSlot', 'note:coNote'].forEach((p) => { const [k, id] = p.split(':'); const x = v(id); if (x !== null) co[k] = x; });
+  store.set('tbk-customer', co);
+}
+$('#pBody').addEventListener('input', () => { if ($('#coForm')) readCo(); });
+$('#pBody').addEventListener('change', (e) => { if (e.target.id === 'coShip') { readCo(); renderCart(); } });
+$('#pBody').addEventListener('click', (e) => {
+  if (e.target.closest('[data-close]')) { closePanel(); return; }
+  const b = e.target.closest('button'); if (!b) return;
+  const p = C.products.find((x) => x.id === weigh.id);
+  if (b.dataset.g) { weigh.g = +b.dataset.g; renderWeigh(); }
+  else if (b.dataset.wg) { weigh.g = Math.max(p.minGram, weigh.g + p.step * +b.dataset.wg); renderWeigh(); }
+  else if (b.dataset.q) { const it = cart[+b.dataset.k]; it.qty = Math.max(1, it.qty + +b.dataset.q); saveCart(); renderCart(); }
+  else if (b.dataset.del) { cart.splice(+b.dataset.del, 1); saveCart(); renderCart(); }
+  else if (b.id === 'btnCopy') copyOrder(b);
+  else if (b.id === 'btnShare') shareOrder(b);
+});
+$('#pFoot').addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'weighAdd') { const p = C.products.find((x) => x.id === weigh.id); addToCart({ key: p.id + '-' + weigh.g, name: p.name, detail: fmtG(weigh.g), price: gPrice(p, weigh.g), img: p.img }); openCart(); }
+  else if (t.id === 'coSend') sendOrder();
+  else if (t.id === 'doneClose') closePanel();
+});
+
+let lastOrder = null;
+function sendOrder() {
+  readCo();
+  const er = $('#coErr');
+  const bad = !co.name ? 'Vui lòng nhập họ tên.' : digits(co.phone).length < 9 ? 'Số điện thoại chưa đúng.' : (co.ship === 'Giao tận nơi' && !co.addr) ? 'Vui lòng nhập địa chỉ giao.' : !co.date ? 'Vui lòng chọn ngày nhận.' : '';
+  if (bad) { er.textContent = bad; er.hidden = false; er.scrollIntoView({ block: 'center' }); return; }
+  const code = 'DH' + String(Date.now()).slice(-6), sum = cart.reduce((s, i) => s + (i.price || 0) * i.qty, 0);
+  const text = 'ĐƠN HÀNG ' + code + '\nKhách: ' + co.name + ' – ' + co.phone + '\n' + co.ship + ', ngày ' + vnDate(co.date) + ' ' + co.slot + (co.ship === 'Giao tận nơi' ? '\nĐịa chỉ: ' + co.addr : '') + '\n\n' +
+    cart.map((i) => '- ' + i.qty + ' × ' + i.name + '\n  ' + i.detail + ' (' + (i.price != null ? money(i.price * i.qty) : 'báo giá') + ')').join('\n') + '\n\nTạm tính: ' + money(sum) + (co.note ? '\nGhi chú: ' + co.note : '');
+  lastOrder = { code, text, items: cart.slice() };
+  if (C.orderWebhook) { try { fetch(C.orderWebhook, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ code, customer: co, items: cart.map((i) => ({ name: i.name, detail: i.detail, qty: i.qty, price: i.price })), total: sum, text }) }).catch(() => {}); } catch (e) {} }
+  const hasImg = cart.some((i) => i.design || refImages[i.key] || photoImages[i.key]);
+  $('#pTitle').textContent = 'Đã tạo đơn ' + code;
+  $('#pBody').innerHTML = '<div class="form" style="gap:14px"><p><b>Bước cuối:</b> gửi đơn' + (hasImg ? ' kèm ảnh phác thảo' : '') + ' qua Zalo <b>' + esc(C.shop.phone) + '</b> để tiệm xác nhận.</p>' +
+    (hasImg ? '<button class="btn btn-p" type="button" id="btnShare"><span class="zl">Z</span>Gửi đơn + ảnh qua Zalo</button><p class="muted" style="font-size:13px">Trên điện thoại: chọn Zalo trong bảng chia sẻ. Trên máy tính: ảnh được tải về, bạn gửi kèm trong Zalo.</p>' : '') +
+    '<pre class="order" id="orderText"></pre><button class="btn btn-o" type="button" id="btnCopy">Sao chép nội dung đơn</button>' +
+    '<a class="btn ' + (hasImg ? 'btn-o' : 'btn-p') + '" href="' + zaloUrl() + '" target="_blank" rel="noopener"><span class="zl">Z</span>Mở Zalo ' + esc(C.shop.phone) + '</a></div>';
+  $('#orderText').textContent = text;
+  $('#pFoot').innerHTML = '<button class="btn btn-o" type="button" id="doneClose">Đóng</button>';
+  cart = []; saveCart();
+}
+function copyOrder(btn) {
+  const txt = lastOrder ? lastOrder.text : '';
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents($('#orderText')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Đã chọn sẵn, bấm giữ để sao chép'; };
+  try { navigator.clipboard.writeText(txt).then(() => { btn.textContent = 'Đã sao chép ✓'; }, fallback); } catch (e) { fallback(); }
+}
+function dataBlob(url) { const [h, b64] = url.split(','); const bin = atob(b64); const a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type: (h.match(/:(.*?);/) || [])[1] || 'image/jpeg' }); }
+async function shareOrder(btn) {
+  if (!lastOrder) return;
+  btn.disabled = true; btn.textContent = 'Đang chuẩn bị ảnh…';
+  const files = [];
+  for (const [i, it] of lastOrder.items.entries()) {
+    if (it.design) { const b = await sketchSheet(it, lastOrder.code); if (b) files.push(new File([b], 'phac-thao-' + lastOrder.code + '-' + (i + 1) + '.png', { type: 'image/png' })); }
+    if (photoImages[it.key]) files.push(new File([dataBlob(photoImages[it.key])], 'anh-giay-gao-' + lastOrder.code + '-' + (i + 1) + '.jpg', { type: 'image/jpeg' }));
+    if (refImages[it.key]) { const b = dataBlob(refImages[it.key]); files.push(new File([b], 'anh-mau-' + lastOrder.code + '-' + (i + 1) + '.jpg', { type: 'image/jpeg' })); }
+  }
+  btn.disabled = false; btn.innerHTML = '<span class="zl">Z</span>Gửi đơn + ảnh qua Zalo';
+  try { navigator.clipboard.writeText(lastOrder.text).catch(() => {}); } catch (e) {}
+  if (files.length && navigator.canShare && navigator.canShare({ files })) {
+    try { await navigator.share({ files, text: lastOrder.text, title: 'Đơn ' + lastOrder.code }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  files.forEach((f) => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); });
+  toast('Đã tải ảnh và sao chép nội dung đơn. Mở Zalo để gửi cho tiệm.');
+}
+$('#cartBtn').addEventListener('click', openCart);
+$('#mCart').addEventListener('click', openCart);
+
+function renderAbout() {
+  const A = C.about; if (!A) { $('#gioi-thieu').hidden = true; return; }
+  $('#aboutLbl').textContent = A.label || ''; $('#aboutTitle').textContent = A.title || ''; $('#aboutStory').textContent = A.story || '';
+  if (A.img) { const im = document.createElement('img'); im.src = A.img; im.alt = A.title || ''; im.loading = 'lazy'; im.addEventListener('error', () => im.remove()); $('#aboutArt').appendChild(im); }
+  $('#aboutPoints').innerHTML = (A.points || []).map((p, i) => '<li class="reveal" style="transition-delay:' + (0.3 + i * 0.12).toFixed(2) + 's"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>' + esc(p.title) + '</b><span>' + esc(p.text) + '</span></div></li>').join('');
+}
+renderAbout();
+// Hiệu ứng: khi cuộn tới phần giới thiệu, cành hoa mọc ra, hoa nở và chữ hiện dần
+(function () {
+  const sec = $('#gioi-thieu'), items = () => [$('#aboutArt')].concat([...sec.querySelectorAll('.reveal')]);
+  const show = () => items().forEach((el) => el.classList.add('shown'));
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { show(); return; }
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { show(); io.disconnect(); } }, { threshold: 0.25 });
+  io.observe(sec);
+})();
+renderTabs(); renderGrid(); renderBox(); renderStep(); saveCart(); fixImgs(document);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => updatePreview());
+}
+</script>
+</body>
+</html>
