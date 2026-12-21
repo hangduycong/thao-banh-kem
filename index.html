@@ -242,6 +242,41 @@ pre.order{white-space:pre-wrap;background:var(--card);border:1px solid var(--lin
   .note-m{display:block!important}
   .note-m:empty{display:none!important}
 }
+
+/* nhãn, lọc theo dịp, gọi/zalo, xem ảnh to, lưu ý đặt bánh */
+
+.pbadge{position:absolute;left:8px;top:8px;right:auto;width:auto;z-index:2;padding:4px 10px;border-radius:14px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em;box-shadow:0 2px 6px rgba(43,33,28,.2)}
+.pbadge.new{background:var(--gold)}
+.price s{color:var(--muted);font-weight:400;margin-left:4px}
+.occ{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-10px 0 18px}
+.occ::-webkit-scrollbar{display:none}
+.occ .chip{flex:none}
+.qa{display:flex;gap:6px;margin-top:2px}
+.qa a{flex:1;min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line2);border-radius:19px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--card)}
+.qa a.z{border-color:#0068FF;color:#0068FF}
+.pic img[data-zoom]{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(18,10,8,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 20px;color:#fff;animation:lbIn .2s ease}
+.lb.open{display:flex}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+.lb-img{max-width:min(920px,100%);max-height:calc(100vh - 210px);object-fit:contain;border-radius:8px;touch-action:pan-y}
+.lb-x,.lb-nav{position:absolute;width:46px;height:46px;border-radius:23px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center}
+.lb-x{top:10px;right:10px}
+.lb-nav{top:calc(50% - 50px)}.lb-prev{left:10px}.lb-next{right:10px}
+.lb-cap{margin-top:14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:520px}
+.lb-cap b{font-size:17px}.lb-cap small{opacity:.8}
+.lb-dots{display:flex;gap:6px}.lb-dots i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.35)}.lb-dots i.on{background:#fff}
+.lb .btn{min-width:200px}
+.notes{margin-top:clamp(28px,4vw,44px);border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:clamp(18px,3vw,28px)}
+.notes h3{font-size:22px;margin-bottom:14px}
+.notes ul{list-style:none;display:grid;gap:14px;margin:0;padding:0}
+.notes li{display:flex;gap:12px;align-items:flex-start}
+.notes li i{flex:none;width:38px;height:38px;border-radius:19px;background:var(--sel);color:var(--acc);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px}
+.notes li b{display:block;font-size:15px}
+.notes li span{font-size:14px;color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);margin-top:-4px}
+.hint.warn{color:var(--acc);font-weight:600}
+.ship-ok{font-size:13px;color:#2E7D4F;font-weight:600}
+@media(min-width:760px){.notes ul{grid-template-columns:1fr 1fr}}
 @media(min-width:760px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .split{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
@@ -380,6 +415,7 @@ pre.order{white-space:pre-wrap;background:var(--card);border:1px solid var(--lin
 <h2>Mứt Tết &amp; Bánh các loại</h2>
 <div class="tabs" id="tabs" role="toolbar" aria-label="Lọc theo danh mục"></div>
 <p class="filter-note" id="filterNote" hidden></p>
+<div class="occ" id="occ" role="toolbar" aria-label="Lọc mẫu bánh theo dịp" hidden></div>
 <div class="grid" id="grid"></div>
 </div>
 </section>
@@ -416,6 +452,7 @@ pre.order{white-space:pre-wrap;background:var(--card);border:1px solid var(--lin
   <div id="cakeBody"></div>
 </div>
 </div>
+<div class="wrap"><div class="notes" id="orderNotes"></div></div>
 </section>
 
 <section class="sec" id="hop-qua" data-cats="tet">
@@ -489,6 +526,13 @@ pre.order{white-space:pre-wrap;background:var(--card);border:1px solid var(--lin
 <div class="pfoot" id="pFoot"></div>
 </div>
 </div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh bánh">
+  <button class="lb-x" type="button" data-lb="x" aria-label="Đóng">×</button>
+  <button class="lb-nav lb-prev" type="button" data-lb="-1" aria-label="Ảnh trước">‹</button>
+  <img class="lb-img" id="lbImg" alt="">
+  <button class="lb-nav lb-next" type="button" data-lb="1" aria-label="Ảnh sau">›</button>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -519,6 +563,31 @@ window.CONFIG = {
   // Tùy chọn: dán link Google Apps Script để đơn tự về Google Sheets (xem HUONG-DAN.md)
   orderWebhook: '',
 
+  // LƯU Ý KHI ĐẶT BÁNH (hiện dưới phần đặt bánh kem). icon: cal | clock | candle | ship | cold | gift | heart freeShipFrom = bánh từ bao nhiêu tiền thì miễn phí giao
+  orderNotes: {
+    title: 'Lưu ý khi đặt bánh',
+    freeShipFrom: 200000,
+    items: [
+      { icon: 'cal', title: 'Đặt trước 1 ngày', text: 'Để tiệm chuẩn bị bánh tươi, đúng mẫu.' },
+      { icon: 'clock', title: 'Cần gấp? Sớm nhất 3 tiếng', text: 'Gọi hoặc nhắn Zalo 0946 783 608 để tiệm xếp lịch.' },
+      { icon: 'candle', title: 'Kèm dao và đèn cầy', text: 'Mỗi ổ bánh kem đều có sẵn, không tính thêm.' },
+      { icon: 'ship', title: 'Miễn phí giao bánh từ 200.000đ', text: 'Ổ bánh dưới 200.000đ, tiệm báo phí giao khi xác nhận đơn.' },
+      { icon: 'cold', title: 'Bảo quản ngăn mát tủ lạnh', text: 'Bánh làm tự nhiên, không chất bảo quản. Ngon nhất khi dùng trong ngày.' }
+    ]
+  },
+
+  // NHÃN (tùy chọn) cho sản phẩm và mẫu bánh: badge: 'Bán chạy' hoặc 'Mới'
+  // Giá cũ gạch ngang khi khuyến mãi: oldPrice (sản phẩm), oldFrom (mẫu có sẵn, giá 'Từ ...' cũ)
+  // Dịp của mẫu có sẵn: occasion: 'sinhnhat' | 'cuoi' | 'kyniem' | 'be' | 'me'
+  // Nhiều ảnh cho một mẫu: imgs: ['images/a.jpg', 'images/b.jpg'] (bấm vào ảnh để xem to, vuốt qua lại)
+  occasions: [
+    { id: 'sinhnhat', name: 'Sinh nhật' },
+    { id: 'cuoi', name: 'Cưới hỏi' },
+    { id: 'kyniem', name: 'Kỷ niệm' },
+    { id: 'be', name: 'Cho bé' },
+    { id: 'me', name: 'Tặng mẹ' }
+  ],
+
   categories: [
     { id: 'tet', name: 'Mứt & kẹo Tết' },
     { id: 'kem', name: 'Bánh kem' },
@@ -534,7 +603,7 @@ window.CONFIG = {
     { id: 'chuoixao',  cat: 'tet', name: 'Mứt chuối xào đậu phộng', per100g: 15000, step: 50, minGram: 100, img: 'images/mut-chuoi-xao.jpg', mix: true, color: '#8A5638' },
     { id: 'keokhom',   cat: 'tet', name: 'Kẹo khóm',                per100g: 12000, step: 50, minGram: 100, img: 'images/keo-khom.jpg',      mix: true, color: '#E0C46C' },
     { id: 'mexung',    cat: 'tet', name: 'Kẹo mè xửng',             per100g: 12000, step: 50, minGram: 100, img: 'images/keo-me-xung.jpg',   mix: true, color: '#B98A4E' },
-    { id: 'kemsua',    cat: 'kem', name: 'Bánh kem thiết kế (1–3 tầng)', unit: 'Size 16–30 cm', price: null, img: 'images/hero-banh-cuoi.jpg', cake: true },
+    { id: 'kemsua',    cat: 'kem', name: 'Bánh kem thiết kế (1–3 tầng)', unit: 'Size 16–30 cm', price: null, img: 'images/hero-banh-cuoi.jpg', cake: true, badge: 'Bán chạy' },
     { id: 'banhnuong', cat: 'trungthu', name: 'Bánh Trung thu nướng', unit: 'Cái 150g', price: null, img: 'images/banh-trung-thu.jpg' }
   ],
 
@@ -550,11 +619,11 @@ window.CONFIG = {
   // MẪU CÓ SẴN: CHỈ dùng ảnh bánh tiệm đã tự làm, để khách nhận đúng như ảnh.
   // tiers = số tầng (để gợi ý ảnh tham khảo khi tự thiết kế) · extra = phụ thu thêm vào giá size
   readyCakes: [
-    { id: 'cuoi-hoa-hong', name: 'Cưới hoa hồng đỏ, topper vàng', img: 'images/hero-banh-cuoi.jpg', tiers: 1, extra: 150000 },
-    { id: 'trai-tim',      name: 'Trái tim hoa trắng, nhẫn cưới', img: 'images/mau-banh-trai-tim.jpg', tiers: 1, extra: 120000 },
-    { id: 'ky-niem',       name: 'Kỷ niệm ngày cưới, topper đen', img: 'images/mau-banh-ky-niem.jpg', tiers: 1, extra: 130000 },
-    { id: 'toi-gian-chu',  name: 'Tối giản, chữ nhũ vàng', img: 'images/mau-banh-chu.jpg', tiers: 1, extra: 0 },
-    { id: 'cuoi-silhouette', name: 'Cưới hoa hồng, topper cầu hôn', img: 'images/banh-cuoi.jpg', tiers: 1, extra: 150000 }
+    { id: 'cuoi-hoa-hong', name: 'Cưới hoa hồng đỏ, topper vàng', img: 'images/hero-banh-cuoi.jpg', tiers: 1, occasion: 'cuoi', extra: 150000 },
+    { id: 'trai-tim',      name: 'Trái tim hoa trắng, nhẫn cưới', img: 'images/mau-banh-trai-tim.jpg', tiers: 1, occasion: 'cuoi', extra: 120000 },
+    { id: 'ky-niem',       name: 'Kỷ niệm ngày cưới, topper đen', img: 'images/mau-banh-ky-niem.jpg', tiers: 1, occasion: 'kyniem', extra: 130000 },
+    { id: 'toi-gian-chu',  name: 'Tối giản, chữ nhũ vàng', img: 'images/mau-banh-chu.jpg', tiers: 1, occasion: 'sinhnhat', extra: 0 },
+    { id: 'cuoi-silhouette', name: 'Cưới hoa hồng, topper cầu hôn', img: 'images/banh-cuoi.jpg', tiers: 1, occasion: 'cuoi', extra: 150000 }
   ],
 
   sizes: [
@@ -735,17 +804,28 @@ function renderTabs() {
   const list = [{ id: 'all', name: 'Tất cả' }].concat(C.categories);
   $('#tabs').innerHTML = list.map((c) => '<button class="tab" type="button" data-tab="' + esc(c.id) + '" aria-pressed="' + (c.id === activeTab) + '">' + esc(c.name) + '</button>').join('');
 }
+let activeOcc = 'all';
+const badgeHTML = (b) => b ? '<span class="pbadge' + (/mới/i.test(b) ? ' new' : '') + '">' + esc(b) + '</span>' : '';
+const qaHTML = (name) => '<div class="qa"><a href="tel:' + esc(digits(C.shop.phone)) + '" aria-label="Gọi đặt ' + esc(name) + '">📞 Gọi</a><a class="z" href="' + zaloUrl() + '" target="_blank" rel="noopener" aria-label="Nhắn Zalo đặt ' + esc(name) + '">Zalo</a></div>';
+const zoomImg = (src, label, key) => src ? '<div class="ph">' + esc(label) + '</div><img src="' + esc(src) + '" alt="' + esc(label) + '" loading="lazy" data-zoom="' + esc(key) + '">' : picHTML(src, label);
+function renderOcc() {
+  const el = $('#occ'), used = (C.occasions || []).filter((o) => C.readyCakes.some((r) => r.occasion === o.id));
+  el.hidden = activeTab !== 'kem' || used.length < 2;
+  if (el.hidden) return;
+  el.innerHTML = [{ id: 'all', name: 'Tất cả mẫu' }].concat(used).map((o) => '<button class="chip" type="button" data-occ="' + esc(o.id) + '" aria-pressed="' + (activeOcc === o.id) + '">' + esc(o.name) + '</button>').join('');
+}
 function renderGrid() {
   const items = C.products.filter((p) => activeTab === 'all' || p.cat === activeTab);
   const plus = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  renderOcc();
   let h = items.map((p) =>
-    '<article class="card"><div class="pic">' + (p.cake ? cakeSVG(Object.assign(designOf(withPreset(BASE, C.presets[1])), { uid: 'gc', dims: false, msg: '', sub: '' })) : picHTML(p.img, p.name)) +
+    '<article class="card"><div class="pic">' + (p.cake ? cakeSVG(Object.assign(designOf(withPreset(BASE, C.presets[1])), { uid: 'gc', dims: false, msg: '', sub: '' })) : zoomImg(p.img, p.name, 'p:' + p.id)) + badgeHTML(p.badge) +
     '<button class="add" type="button" data-add="' + esc(p.id) + '" aria-label="' + (p.cake ? 'Đặt ' : 'Chọn ') + esc(p.name) + '">' + plus + '</button></div>' +
     '<div><h3>' + esc(p.name) + '</h3><p class="price">' +
-    (byWeight(p) ? '<b>' + money(p.per100g * 10) + '/kg</b> · ' + money(p.per100g) + '/100g' : esc(p.unit) + ' · <b>' + (p.cake ? 'Từ ' + money(C.sizes[0].price) : money(p.price)) + '</b>') +
-    '</p></div></article>').join('');
-  // Tab Bánh kem: hiện thêm các mẫu bánh có sẵn của tiệm
-  if (activeTab === 'kem') h += C.readyCakes.map((r) => '<article class="card"><div class="pic">' + picHTML(r.img, r.name) + '<button class="add" type="button" data-readycard="' + esc(r.id) + '" aria-label="Đặt mẫu ' + esc(r.name) + '">' + plus + '</button></div><div><h3>' + esc(r.name) + '</h3><p class="price">Mẫu có sẵn · <b>Từ ' + money(C.sizes[0].price + (r.extra || 0)) + '</b></p></div></article>').join('');
+    (byWeight(p) ? '<b>' + money(p.per100g * 10) + '/kg</b> · ' + money(p.per100g) + '/100g' : esc(p.unit) + ' · <b>' + (p.cake ? 'Từ ' + money(C.sizes[0].price) : money(p.price)) + '</b>' + (p.oldPrice ? '<s>' + money(p.oldPrice) + '</s>' : '')) +
+    '</p>' + (p.cake ? qaHTML(p.name) : '') + '</div></article>').join('');
+  // Tab Bánh kem: hiện thêm các mẫu bánh có sẵn của tiệm (lọc theo dịp nếu có)
+  if (activeTab === 'kem') h += C.readyCakes.filter((r) => activeOcc === 'all' || r.occasion === activeOcc).map((r) => '<article class="card"><div class="pic">' + zoomImg(r.img, r.name, 'r:' + r.id) + badgeHTML(r.badge) + '<button class="add" type="button" data-readycard="' + esc(r.id) + '" aria-label="Đặt mẫu ' + esc(r.name) + '">' + plus + '</button></div><div><h3>' + esc(r.name) + '</h3><p class="price">Mẫu có sẵn · <b>Từ ' + money(C.sizes[0].price + (r.extra || 0)) + '</b>' + (r.oldFrom ? '<s>' + money(r.oldFrom) + '</s>' : '') + '</p>' + qaHTML(r.name) + '</div></article>').join('');
   $('#grid').innerHTML = h;
   fixImgs($('#grid'));
   // Chọn danh mục nào thì cả trang chỉ hiện phần của danh mục đó
@@ -754,7 +834,8 @@ function renderGrid() {
   fn.hidden = !cat;
   if (cat) fn.innerHTML = '<span>Đang xem: <b style="color:var(--ink)">' + esc(cat.name) + '</b>' + (activeTab === 'kem' ? ' · kèm phần đặt bánh và bánh cưới bên dưới' : activeTab === 'tet' ? ' · kèm phần mix hộp quà bên dưới' : '') + '</span><button class="link" type="button" data-tab="all">Xem tất cả</button>';
 }
-$('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) { activeTab = b.dataset.tab; renderTabs(); renderGrid(); } });
+$('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) { activeTab = b.dataset.tab; activeOcc = 'all'; renderTabs(); renderGrid(); } });
+$('#occ').addEventListener('click', (e) => { const b = e.target.closest('[data-occ]'); if (b) { activeOcc = b.dataset.occ; renderGrid(); } });
 $('#filterNote').addEventListener('click', (e) => { if (e.target.closest('[data-tab]')) { activeTab = 'all'; renderTabs(); renderGrid(); } });
 // Bấm link tới phần đang bị ẩn (VD menu "Đặt bánh kem" khi đang lọc Mứt Tết) thì bỏ lọc trước khi cuộn
 document.addEventListener('click', (e) => {
@@ -764,6 +845,7 @@ document.addEventListener('click', (e) => {
   if (sec && sec.hidden) { activeTab = 'all'; renderTabs(); renderGrid(); }
 }, true);
 $('#grid').addEventListener('click', (e) => {
+  const z = e.target.closest('[data-zoom]'); if (z) { openLB(z.dataset.zoom); return; }
   const rc = e.target.closest('[data-readycard]');
   if (rc) { S.mode = 'ready'; S.readyId = rc.dataset.readycard; S.confirmed = false; renderStep(); $('#banh-kem').scrollIntoView(); return; }
   const b = e.target.closest('[data-add]'); if (!b) return;
@@ -1279,7 +1361,7 @@ const swatches = (arr, key, val) => '<div class="chips">' + arr.map((c) => '<but
 const noteOf = (arr, id) => { const x = arr.find((y) => y.id === id); return x && x.note ? '<p class="muted" style="font-size:14px">' + esc(x.note) + '</p>' : ''; };
 function sizeOpts() { return '<fieldset><legend>Kích thước ' + (S.tiersCount > 1 && S.mode === 'custom' && !SINGLE(S.shape) ? '(tầng đáy)' : '') + '</legend><div class="opts">' + C.sizes.map((s, i) => '<button class="opt" type="button" data-size="' + i + '" aria-pressed="' + (S.sizeIdx === i) + '"><b>' + esc(s.label) + '</b> · ' + esc(s.guests) + '<br><span class="muted" style="font-size:13px">' + money(s.price) + '</span></button>').join('') + '</div></fieldset>'; }
 function flavorOpts() { return '<fieldset><legend>Vị nhân</legend><div class="chips">' + C.flavors.map((f) => '<button class="chip" type="button" data-flavor="' + esc(f.name) + '" aria-pressed="' + (S.flavor === f.name) + '"><i style="width:14px;height:14px;border-radius:50%;background:' + f.color + ';border:1px solid rgba(0,0,0,.2)"></i>' + esc(f.name) + '</button>').join('') + '</div></fieldset>'; }
-function dateOpts() { return '<div class="opts"><label class="f">Ngày nhận bánh<input class="in" id="cDate" type="date" min="' + today() + '" value="' + esc(S.date) + '"></label><label class="f">Khung giờ<select class="in" id="cSlot">' + C.slots.map((s) => '<option' + (S.slot === s ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></label></div>'; }
+function dateOpts() { return '<div class="opts"><label class="f">Ngày nhận bánh<input class="in" id="cDate" type="date" min="' + today() + '" value="' + esc(S.date) + '"></label><label class="f">Khung giờ<select class="in" id="cSlot">' + C.slots.map((s) => '<option' + (S.slot === s ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></label></div><div id="cLead">' + leadHint(S.date) + '</div>'; }
 const nav = (b, f, label) => '<div style="display:flex;gap:8px">' + (b ? '<button class="btn btn-o" type="button" data-go="' + b + '">← Quay lại</button>' : '') + '<button class="btn btn-p" type="button" data-go="' + f + '" style="flex:1">' + label + '</button></div>';
 function renderStep() {
   document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)));
@@ -1364,7 +1446,7 @@ $('#cakeBody').addEventListener('input', (e) => {
   else if (id === 'cPlaque') { S.plaqueText = v; unconfirm(); updatePreview(); }
   else if (id === 'cNote') S.note = v;
   else if (id === 'rMsg') S.readyMsg = v;
-  else if (id === 'cDate') S.date = v;
+  else if (id === 'cDate') { S.date = v; const L = $('#cLead'); if (L) L.innerHTML = leadHint(v); }
 });
 $('#cakeBody').addEventListener('change', (e) => {
   const id = e.target.id;
@@ -1584,6 +1666,7 @@ function renderCart() {
     '<label class="f">Hình thức nhận<select class="in" id="coShip">' + ships.map((s) => '<option' + (co.ship === s ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></label>' +
     (co.ship === 'Giao tận nơi' ? '<label class="f">Địa chỉ giao<input class="in" id="coAddr" autocomplete="street-address" placeholder="Số nhà, đường, xã/phường" value="' + esc(co.addr) + '"></label>' : '') +
     '<div class="opts"><label class="f">Ngày nhận<input class="in" id="coDate" type="date" min="' + today() + '" value="' + esc(co.date) + '"></label><label class="f">Khung giờ<select class="in" id="coSlot">' + C.slots.map((s) => '<option' + (co.slot === s ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></label></div>' +
+    '<div id="coLead">' + leadHint(co.date) + '</div>' + (co.ship === 'Giao tận nơi' ? '<p class="' + (shipFree() ? 'ship-ok' : 'hint') + '">' + shipMsg() + '</p>' : '') +
     '<label class="f">Ghi chú<textarea class="in" id="coNote" rows="2">' + esc(co.note) + '</textarea></label><p class="err" id="coErr" hidden></p></form>';
   fixImgs(body);
   foot.innerHTML = '<div class="sum"><span>Tạm tính</span><b>' + money(sum) + (unknown ? ' + món báo giá' : '') + '</b></div><button class="btn btn-p" type="button" id="coSend">Gửi đơn đặt hàng</button><p class="muted" style="font-size:13px;text-align:center">Không cần tài khoản. Tiệm gọi hoặc nhắn Zalo để xác nhận.</p>';
@@ -1593,7 +1676,10 @@ function readCo() {
   ['name:coName', 'phone:coPhone', 'ship:coShip', 'addr:coAddr', 'date:coDate', 'slot:coSlot', 'note:coNote'].forEach((p) => { const [k, id] = p.split(':'); const x = v(id); if (x !== null) co[k] = x; });
   store.set('tbk-customer', co);
 }
-$('#pBody').addEventListener('input', () => { if ($('#coForm')) readCo(); });
+const freeFrom = () => (C.orderNotes && C.orderNotes.freeShipFrom) || 0;
+const shipFree = () => freeFrom() > 0 && cart.some((i) => String(i.key).startsWith('cake-') && (i.price || 0) >= freeFrom());
+const shipMsg = () => shipFree() ? '✓ Miễn phí giao (bánh từ ' + money(freeFrom()) + ')' : 'Phí giao tiệm báo khi xác nhận đơn' + (freeFrom() ? ' · miễn phí với ổ bánh kem từ ' + money(freeFrom()) : '') + '.';
+$('#pBody').addEventListener('input', (e) => { if ($('#coForm')) readCo(); if (e.target.id === 'coDate') { const L = $('#coLead'); if (L) L.innerHTML = leadHint(e.target.value); } });
 $('#pBody').addEventListener('change', (e) => { if (e.target.id === 'coShip') { readCo(); renderCart(); } });
 $('#pBody').addEventListener('click', (e) => {
   if (e.target.closest('[data-close]')) { closePanel(); return; }
@@ -1620,7 +1706,7 @@ function sendOrder() {
   const bad = !co.name ? 'Vui lòng nhập họ tên.' : digits(co.phone).length < 9 ? 'Số điện thoại chưa đúng.' : (co.ship === 'Giao tận nơi' && !co.addr) ? 'Vui lòng nhập địa chỉ giao.' : !co.date ? 'Vui lòng chọn ngày nhận.' : '';
   if (bad) { er.textContent = bad; er.hidden = false; er.scrollIntoView({ block: 'center' }); return; }
   const code = 'DH' + String(Date.now()).slice(-6), sum = cart.reduce((s, i) => s + (i.price || 0) * i.qty, 0);
-  const text = 'ĐƠN HÀNG ' + code + '\nKhách: ' + co.name + ' – ' + co.phone + '\n' + co.ship + ', ngày ' + vnDate(co.date) + ' ' + co.slot + (co.ship === 'Giao tận nơi' ? '\nĐịa chỉ: ' + co.addr : '') + '\n\n' +
+  const text = 'ĐƠN HÀNG ' + code + '\nKhách: ' + co.name + ' – ' + co.phone + '\n' + co.ship + ', ngày ' + vnDate(co.date) + ' ' + co.slot + (co.ship === 'Giao tận nơi' ? '\nĐịa chỉ: ' + co.addr + '\n' + (shipFree() ? 'Miễn phí giao' : 'Phí giao: tiệm báo') : '') + '\n\n' +
     cart.map((i) => '- ' + i.qty + ' × ' + i.name + '\n  ' + i.detail + ' (' + (i.price != null ? money(i.price * i.qty) : 'báo giá') + ')').join('\n') + '\n\nTạm tính: ' + money(sum) + (co.note ? '\nGhi chú: ' + co.note : '');
   lastOrder = { code, text, items: cart.slice() };
   if (C.orderWebhook) { try { fetch(C.orderWebhook, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ code, customer: co, items: cart.map((i) => ({ name: i.name, detail: i.detail, qty: i.qty, price: i.price })), total: sum, text }) }).catch(() => {}); } catch (e) {} }
@@ -1675,6 +1761,57 @@ renderAbout();
   const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { show(); io.disconnect(); } }, { threshold: 0.25 });
   io.observe(sec);
 })();
+
+/* XEM ẢNH TO: bấm ảnh sản phẩm / mẫu bánh, vuốt hoặc bấm ‹ › để đổi ảnh */
+const lb = { list: [], i: 0, key: '' };
+function openLB(key) {
+  const [t, id] = key.split(':'), it = t === 'r' ? C.readyCakes.find((x) => x.id === id) : C.products.find((x) => x.id === id);
+  if (!it) return;
+  lb.list = (it.imgs && it.imgs.length ? it.imgs : [it.img]).filter(Boolean); lb.i = 0; lb.key = key; lb.it = it; lb.t = t;
+  if (!lb.list.length) return;
+  lb.back = document.activeElement;
+  $('#lb').classList.add('open'); document.body.style.overflow = 'hidden'; drawLB(); $('#lb .lb-x').focus();
+}
+function drawLB() {
+  const it = lb.it, many = lb.list.length > 1, img = $('#lbImg');
+  img.src = lb.list[lb.i]; img.alt = it.name;
+  document.querySelectorAll('#lb .lb-nav').forEach((b) => { b.hidden = !many; });
+  const price = lb.t === 'r' ? 'Mẫu có sẵn · Từ ' + money(C.sizes[0].price + (it.extra || 0)) : byWeight(it) ? money(it.per100g) + '/100g' : it.price != null ? money(it.price) : '';
+  $('#lbCap').innerHTML = (many ? '<div class="lb-dots">' + lb.list.map((_, k) => '<i class="' + (k === lb.i ? 'on' : '') + '"></i>').join('') + '</div>' : '') +
+    '<b>' + esc(it.name) + '</b>' + (price ? '<small>' + esc(price) + '</small>' : '') +
+    '<button class="btn btn-p" type="button" data-lb="order">' + (lb.t === 'r' ? 'Đặt mẫu này' : byWeight(it) ? 'Chọn số gram' : 'Thêm vào giỏ') + '</button>';
+}
+function closeLB() { $('#lb').classList.remove('open'); document.body.style.overflow = ''; if (lb.back && lb.back.focus) lb.back.focus(); }
+function stepLB(d) { if (lb.list.length < 2) return; lb.i = (lb.i + d + lb.list.length) % lb.list.length; drawLB(); }
+$('#lb').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-lb]');
+  if (!b) { if (e.target.id === 'lb') closeLB(); return; }
+  const a = b.dataset.lb;
+  if (a === 'x') closeLB();
+  else if (a === 'order') {
+    closeLB();
+    if (lb.t === 'r') { S.mode = 'ready'; S.readyId = lb.it.id; S.confirmed = false; renderStep(); $('#banh-kem').scrollIntoView(); }
+    else { const p = lb.it; if (p.cake) $('#banh-kem').scrollIntoView(); else if (byWeight(p)) openWeigh(p); else addToCart({ key: p.id, name: p.name, detail: p.unit, price: p.price, img: p.img }); }
+  } else stepLB(+a);
+});
+document.addEventListener('keydown', (e) => {
+  if (!$('#lb').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLB(); else if (e.key === 'ArrowLeft') stepLB(-1); else if (e.key === 'ArrowRight') stepLB(1);
+});
+(() => { let x0 = null; const el = $('#lbImg');
+  el.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  el.addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) stepLB(dx < 0 ? 1 : -1); x0 = null; });
+})();
+
+/* LƯU Ý KHI ĐẶT BÁNH */
+const NOTE_ICONS = {cal: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>', clock: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>', candle: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21V11h6v10M7 21h10M12 11V8"/><path d="M12 3c1.3 1.4 1.6 2.6.6 3.6-.6.6-1.6.4-1.9-.4-.3-.9.2-2 1.3-3.2z"/></svg>', ship: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="M9 17.5h6M3 12h9l2-5h3l2 5v5.5M12 12V7H5"/></svg>', cold: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 6.5l16 11M20 6.5l-16 11M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg>', gift: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M12 9v11M3.5 13h17M12 9c-1.5-3-5-3.5-5-1.2C7 9 9.5 9 12 9zm0 0c1.5-3 5-3.5 5-1.2C17 9 14.5 9 12 9z"/></svg>', heart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'};
+(() => { const n = C.orderNotes, el = $('#orderNotes');
+  if (!n || !n.items || !n.items.length) { el.parentNode.hidden = true; return; }
+  el.innerHTML = '<h3>' + esc(n.title || 'Lưu ý khi đặt bánh') + '</h3><ul>' + n.items.map((x) => '<li><i aria-hidden="true">' + (NOTE_ICONS[x.icon] || NOTE_ICONS.heart) + '</i><div><b>' + esc(x.title) + '</b><span>' + esc(x.text || '') + '</span></div></li>').join('') + '</ul>';
+})();
+const leadHint = (d) => d && d === today()
+  ? '<p class="hint warn">Nhận trong hôm nay: vui lòng gọi ' + esc(C.shop.phone) + ' để tiệm xác nhận (sớm nhất 3 tiếng).</p>'
+  : '<p class="hint">Nên đặt trước 1 ngày. Cần gấp trong ngày, gọi ' + esc(C.shop.phone) + '.</p>';
 renderTabs(); renderGrid(); renderBox(); renderStep(); saveCart(); fixImgs(document);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => updatePreview());
 }
