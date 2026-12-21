@@ -1718,6 +1718,7 @@ function renderCart() {
     '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px"><div class="qty"><button type="button" data-q="-1" data-k="' + k + '" aria-label="Giảm">−</button><span>' + i.qty + '</span><button type="button" data-q="1" data-k="' + k + '" aria-label="Tăng">+</button></div><b>' + (i.price != null ? money(i.price * i.qty) : 'Báo giá') + '</b></div>' +
     '<button class="link" type="button" data-del="' + k + '">Xóa</button></div></div>').join('') +
     '<form class="form" id="coForm" novalidate style="margin-top:22px"><h3 style="font-size:21px">Thông tin nhận hàng</h3>' +
+    (co.name && co.phone ? '<p class="hint">Chào ' + esc(co.name) + '! Thông tin lần trước đã được điền sẵn, bạn chỉ cần chọn ngày nhận.</p>' : '') +
     '<label class="f">Họ tên<input class="in" id="coName" autocomplete="name" value="' + esc(co.name) + '"></label>' +
     '<label class="f">Số điện thoại<input class="in" id="coPhone" type="tel" inputmode="tel" autocomplete="tel" value="' + esc(co.phone) + '"></label>' +
     '<label class="f">Hình thức nhận<select class="in" id="coShip">' + ships.map((s) => '<option' + (co.ship === s ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></label>' +
@@ -1787,6 +1788,7 @@ function sendOrder() {
   $('#orderText').textContent = text;
   $('#pFoot').innerHTML = '<button class="btn btn-o" type="button" id="doneClose">Đóng</button>';
   cart = []; saveCart();
+  co.date = ''; co.note = ''; store.set('tbk-customer', co);   // giữ tên, SĐT, địa chỉ cho lần sau
 }
 function copyOrder(btn) {
   const txt = lastOrder ? lastOrder.text : '';

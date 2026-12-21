@@ -92,11 +92,16 @@ Món nào có ảnh, bản phác thảo sẽ dùng ảnh thật. Món nào chưa
 
 ```javascript
 function doPost(e) {
-  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  if (sh.getLastRow() === 0) sh.appendRow(['Thời gian', 'Mã', 'Tên', 'SĐT', 'Nhận', 'Ngày', 'Tổng', 'Nội dung']);
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheets()[0];
   var d = JSON.parse(e.postData.contents), c = d.customer || {};
   sh.appendRow([new Date(), d.code, c.name, "'" + c.phone, c.ship, c.date, d.total, d.text]);
-  // Báo đơn mới qua email (điện thoại có app Gmail sẽ hiện thông báo). Thay bằng email của tiệm:
+  // Danh sách khách hàng: mỗi SĐT một dòng, tự cập nhật sau mỗi đơn
+  var kh = ss.getSheetByName('Khách hàng') || ss.insertSheet('Khách hàng');
+  if (kh.getLastRow() === 0) kh.appendRow(['SĐT', 'Tên', 'Địa chỉ', 'Số đơn', 'Tổng đã mua', 'Đơn gần nhất', 'Lần đặt gần nhất']);
+  var phone = String(c.phone || '').replace(/\D/g, ''), rows = kh.getDataRange().getValues(), r = -1;
+  for (var i = 1; i < rows.length; i++) if (String(rows[i][0]).replace(/\D/g, '') === phone) { r = i + 1; break; }
+  if (r < 0) kh.appendRow(["'" + phone, c.name, c.addr || '', 1, d.total || 0, d.code, new Date()]);
+  else { var o = rows[r - 1]; kh.getRange(r, 2, 1, 6).setValues([[c.name, c.addr || o[2], Number(o[3] || 0) + 1, Number(o[4] || 0) + (d.total || 0), d.code, new Date()]]); }
   MailApp.sendEmail('EMAIL-CUA-TIEM@gmail.com', 'Đơn mới ' + d.code + ' – ' + c.name + ' ' + c.phone, d.text);
   return ContentService.createTextOutput('ok');
 }
