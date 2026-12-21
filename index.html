@@ -1749,7 +1749,12 @@ $('#pBody').addEventListener('click', (e) => {
   else if (b.id === 'btnCopy') copyOrder(b);
   else if (b.id === 'btnShare') shareOrder(b);
 });
-$('#pBody').addEventListener('click', (e) => { if (e.target.closest('#btnZalo') && lastOrder) { try { navigator.clipboard.writeText(lastOrder.text).catch(() => {}); } catch (er) {} } });
+$('#pBody').addEventListener('click', (e) => {
+  if (!e.target.closest('#btnZalo') || !lastOrder) return;
+  try { navigator.clipboard.writeText(lastOrder.text).catch(() => {}); } catch (er) {}
+  // Điện thoại: mở bảng chia sẻ để khách chọn Zalo, đơn đã nằm sẵn trong tin nhắn (không phải dán)
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) { e.preventDefault(); navigator.share({ title: 'Đơn ' + lastOrder.code, text: lastOrder.text }).catch(() => { window.open(zaloUrl(), '_blank'); }); }
+});
 $('#pFoot').addEventListener('click', (e) => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.id === 'weighAdd') { const p = C.products.find((x) => x.id === weigh.id); addToCart({ key: p.id + '-' + weigh.g, name: p.name, detail: fmtG(weigh.g), price: gPrice(p, weigh.g), img: p.img }); openCart(); }
