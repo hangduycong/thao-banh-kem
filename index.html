@@ -10,7 +10,7 @@
 <meta property="og:title" content="Thảo Bánh Kem – Bánh kem vẽ mẫu & Mứt Tết nhà làm">
 <meta property="og:description" content="Tự thiết kế bánh kem, xem bản phác thảo ngay. Mix hộp mứt Tết theo gram. Giao tận nơi.">
 <meta property="og:url" content="https://thaobanhkem.com/">
-<meta property="og:image" content="https://thaobanhkem.com/images/hero-banh-cuoi.jpg">
+<meta property="og:image" content="https://thaobanhkem.com/images/banh-vu-quy.jpg">
 <link rel="canonical" href="https://thaobanhkem.com/">
 <meta name="theme-color" content="#5C1520">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,6 +63,16 @@ button,select{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-co
 .hero .wrap{display:grid;gap:20px;padding-block:24px 44px}
 .arch{position:relative;width:min(280px,70%);aspect-ratio:4/5;margin:0 auto;border-radius:999px 999px 6px 6px;overflow:hidden;outline:1px solid #C9A96A;outline-offset:8px;background:#4A1019}
 .arch img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
+.slides{position:absolute;inset:0;z-index:1}
+.slides img{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;transform:scale(1.04)}
+.slides img.on{opacity:1;animation:kb 7s ease-out forwards}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+.slide-cap{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;white-space:nowrap;padding:6px 14px;border-radius:16px;background:rgba(58,14,20,.78);color:#F6EDE0;font-size:13px;font-weight:600;transition:opacity .4s}
+.hero-pic{display:flex;flex-direction:column;gap:22px}
+.slide-dots{display:flex;justify-content:center;gap:7px}
+.slide-dots i{width:7px;height:7px;border-radius:4px;background:rgba(246,237,224,.35);transition:width .3s,background .3s}
+.slide-dots i.on{width:20px;background:#E2C99A}
+@media (prefers-reduced-motion:reduce){.slides img{transition:none}.slides img.on{animation:none;transform:none}}
 .htext{display:flex;flex-direction:column;gap:14px;text-align:center;align-items:center;max-width:560px;margin:0 auto}
 .htext h1{font-size:clamp(32px,5vw,48px);line-height:1.12;color:#fff}
 .htext p{font-size:17px;color:#EBDDCB}
@@ -322,9 +332,13 @@ pre.order{white-space:pre-wrap;background:var(--card);border:1px solid var(--lin
 <main>
 <section class="hero">
 <div class="wrap">
+<div class="hero-pic">
 <div class="arch">
   <div class="ph" style="color:#E9DCCB">Ảnh bánh của tiệm</div>
-  <img src="images/hero-banh-cuoi.jpg" alt="Bánh kem cưới hoa hồng đỏ của Thảo Bánh Kem" fetchpriority="high">
+  <div class="slides" id="heroSlides"><img class="on" src="images/banh-vu-quy.jpg" alt="Bánh cưới hoa hồng trắng của Thảo Bánh Kem" fetchpriority="high"></div>
+  <span class="slide-cap" id="heroCap">Bánh cưới hoa hồng trắng</span>
+</div>
+<div class="slide-dots" id="heroDots" aria-hidden="true"></div>
 </div>
 <div class="htext">
 <p class="lbl" style="color:#E2C99A;margin:0">Nhà làm mỗi ngày · Xuân Đinh Mùi 2027</p>
@@ -589,6 +603,18 @@ window.CONFIG = {
     { id: 'thayco', name: 'Thầy cô' }
   ],
 
+  // ẢNH CHỦ ĐẠO đầu trang: tự chuyển ảnh, ảnh đầu tiên hiện trước. cap = chữ nhỏ trên ảnh
+  heroSlides: [
+    { img: 'images/banh-vu-quy.jpg', cap: 'Bánh cưới hoa hồng trắng' },
+    { img: 'images/tm-hoa-cuc.jpg', cap: 'Bông lan trứng muối chà bông' },
+    { img: 'images/le-thanh-hon.jpg', cap: 'Bánh lễ thành hôn' },
+    { img: 'images/day-thang-be-gai.jpg', cap: 'Bánh đầy tháng bé gái' },
+    { img: 'images/tm-trai-tim-me.jpg', cap: 'Trái tim trứng muối mừng thọ' },
+    { img: 'images/hero-banh-cuoi.jpg', cap: 'Bánh cưới hoa hồng đỏ' },
+    { img: 'images/red-velvet.jpg', cap: 'Red velvet sinh nhật' },
+    { img: 'images/bo-hoa-me.jpg', cap: 'Bó hoa kem tặng mẹ' }
+  ],
+
   categories: [
     { id: 'tet', name: 'Mứt & kẹo Tết' },
     { id: 'kem', name: 'Bánh kem' },
@@ -622,11 +648,11 @@ window.CONFIG = {
   // tiers = số tầng (để gợi ý ảnh tham khảo khi tự thiết kế) · extra = phụ thu thêm vào giá size
   readyCakes: [
     // Ảnh bánh thật của tiệm. extra = phụ thu thêm vào giá size · range: [thấp, cao] = mẫu có khoảng giá riêng (tiệm báo giá theo size)
-    { id: 'tm-hoa-cuc', name: 'Trứng muối chà bông, hoa cúc trắng', img: 'images/tm-hoa-cuc.jpg', imgs: ['images/tm-hoa-cuc.jpg', 'images/tm-hoa-cuc-2.jpg'], tiers: 1, occasion: 'sinhnhat', badge: 'Bán chạy', range: [150000, 500000], extra: 0 },
-    { id: 'tm-trai-tim-me', name: 'Trái tim trứng muối, mừng thọ mẹ', img: 'images/tm-trai-tim-me.jpg', tiers: 1, occasion: 'me', badge: 'Bán chạy', range: [150000, 500000], extra: 0 },
-    { id: 'tm-ky-niem', name: 'Trứng muối chà bông, topper cô dâu chú rể', img: 'images/tm-ky-niem.jpg', tiers: 1, occasion: 'kyniem', badge: 'Bán chạy', range: [150000, 500000], extra: 0 },
-    { id: 'tm-mat-cuoi', name: 'Trứng muối mặt cười, cho bé', img: 'images/tm-mat-cuoi.jpg', tiers: 1, occasion: 'be', badge: 'Bán chạy', range: [150000, 500000], extra: 0 },
-    { id: 'tm-mo-cam', name: 'Trứng muối mơ cam, topper cô gái nón hoa', img: 'images/tm-mo-cam.jpg', tiers: 1, occasion: 'sinhnhat', badge: 'Bán chạy', range: [150000, 500000], extra: 0 },
+    { id: 'tm-hoa-cuc', name: 'Trứng muối chà bông, hoa cúc trắng', img: 'images/tm-hoa-cuc.jpg', imgs: ['images/tm-hoa-cuc.jpg', 'images/tm-hoa-cuc-2.jpg'], tiers: 1, occasion: 'sinhnhat', badge: 'Bán chạy', extra: 0 },
+    { id: 'tm-trai-tim-me', name: 'Trái tim trứng muối, mừng thọ mẹ', img: 'images/tm-trai-tim-me.jpg', tiers: 1, occasion: 'me', badge: 'Bán chạy', extra: 0 },
+    { id: 'tm-ky-niem', name: 'Trứng muối chà bông, topper cô dâu chú rể', img: 'images/tm-ky-niem.jpg', tiers: 1, occasion: 'kyniem', badge: 'Bán chạy', extra: 0 },
+    { id: 'tm-mat-cuoi', name: 'Trứng muối mặt cười, cho bé', img: 'images/tm-mat-cuoi.jpg', tiers: 1, occasion: 'be', badge: 'Bán chạy', extra: 0 },
+    { id: 'tm-mo-cam', name: 'Trứng muối mơ cam, topper cô gái nón hoa', img: 'images/tm-mo-cam.jpg', tiers: 1, occasion: 'sinhnhat', badge: 'Bán chạy', extra: 0 },
     { id: 'le-thanh-hon', name: 'Hoa hồng kem đỏ, topper vòm cưới', img: 'images/le-thanh-hon.jpg', tiers: 1, occasion: 'cuoi', extra: 0 },
     { id: 'day-thang-be-gai', name: 'Đầy tháng bé gái, tông hồng', img: 'images/day-thang-be-gai.jpg', tiers: 1, occasion: 'be', extra: 0 },
     { id: 'bo-hoa-me', name: 'Bó hoa kem trên nền sô-cô-la', img: 'images/bo-hoa-me.jpg', tiers: 1, occasion: 'me', extra: 0 },
@@ -639,14 +665,18 @@ window.CONFIG = {
     { id: 'cuoi-silhouette', name: 'Cưới hoa hồng, topper cầu hôn', img: 'images/banh-cuoi.jpg', tiers: 1, occasion: 'cuoi', extra: 150000 }
   ],
 
+  // GIÁ BÁNH 1 TẦNG theo size
   sizes: [
-    { cm: 16, label: '16 cm', guests: '4–6 khách', price: 250000 },
-    { cm: 20, label: '20 cm', guests: '8–12 khách', price: 390000 },
-    { cm: 24, label: '24 cm', guests: '15–18 khách', price: 540000 },
-    { cm: 26, label: '26 cm', guests: '18–22 khách', price: 620000 },
-    { cm: 30, label: '30 cm', guests: 'tiệc cưới', price: 850000 }
+    { cm: 16, label: '16 cm', guests: '4–6 khách', price: 150000 },
+    { cm: 18, label: '18 cm', guests: '6–8 khách', price: 200000 },
+    { cm: 20, label: '20 cm', guests: '8–12 khách', price: 220000 },
+    { cm: 22, label: '22 cm', guests: '12–15 khách', price: 250000 },
+    { cm: 24, label: '24 cm', guests: '15–18 khách', price: 300000 },
+    { cm: 26, label: '26 cm', guests: '18–22 khách', price: 400000 },
+    { cm: 28, label: '28 cm', guests: '22–28 khách', price: 500000 }
   ],
-  tierExtra: { 1: 0, 2: 280000, 3: 580000 },   // phụ thu theo số tầng (tầng trên nhỏ dần)
+  // GIÁ BÁNH NHIỀU TẦNG (trọn bánh): [thấp nhất, cao nhất] tùy kích thước — tiệm báo giá chính xác khi xác nhận
+  tierPrice: { 2: [600000, 700000], 3: [800000, 1000000] },
 
   // extra = phụ thu (đồng). 0 = không phụ thu. null = tiệm báo giá sau.
   // CÁC MỤC MỚI ĐANG ĐỂ 0đ: ĐIỀN GIÁ THẬT CỦA TIỆM. Không đổi id (id quyết định cách vẽ).
@@ -778,13 +808,13 @@ window.CONFIG = {
     { id: 'board', name: 'Mặt đế bánh' }
   ],
   presets: [
-    { name: 'Cưới sang trọng', set: { shape: 'round', tiersCount: 2, sizeIdx: 4, coat: 'butter', tiers: [{ color: 'white', border: 'lambeth' }, { color: 'ivory', border: 'pearl' }], flowerType: 'fresh', flowerLayout: 'crescent', flowerColor: 'white', fruits: [], acc: ['couple', 'gold'], msg: 'Nhân & Thảo', subMsg: '20.12.2026', textPos: 'board', textFont: 'script', textColor: 'wine' } },
-    { name: 'Sinh nhật bé trai', set: { shape: 'round', tiersCount: 1, sizeIdx: 1, coat: 'whip', tiers: [{ color: 'blue', effect: 'ombre', color2: 'white', border: 'drip' }], flowerType: 'none', fruits: ['blueberry'], fruitLayout: 'ring', acc: ['dino', 'car', 'sprinkle'], msg: 'Happy Birthday', subMsg: 'Bé Bin 3 tuổi', textPos: 'front', textFont: 'cute', textColor: 'choco' } },
-    { name: 'Trái tim bé gái', set: { shape: 'heart', tiersCount: 1, sizeIdx: 1, coat: 'whip', tiers: [{ color: 'pink', border: 'ruffle' }], flowerType: 'butter', flowerLayout: 'crescent', flowerColor: 'white', fruits: ['strawberry'], acc: ['crown', 'macaron'], msg: 'Bé Na', subMsg: 'Tròn 1 tuổi', textPos: 'top', textFont: 'cute', textColor: 'wine' } },
-    { name: 'Trái cây tươi', set: { shape: 'round', tiersCount: 1, sizeIdx: 1, coat: 'seminaked', sponge: 'chiffon', tiers: [{ color: 'white', border: 'none' }], flowerType: 'none', fruits: ['strawberry', 'blueberry', 'grape', 'mango'], fruitLayout: 'pile', acc: ['plaque'], plaqueText: 'Happy Birthday', msg: '', subMsg: '', textPos: 'front' } },
+    { name: 'Cưới sang trọng', set: { shape: 'round', tiersCount: 2, sizeIdx: 6, coat: 'butter', tiers: [{ color: 'white', border: 'lambeth' }, { color: 'ivory', border: 'pearl' }], flowerType: 'fresh', flowerLayout: 'crescent', flowerColor: 'white', fruits: [], acc: ['couple', 'gold'], msg: 'Nhân & Thảo', subMsg: '20.12.2026', textPos: 'board', textFont: 'script', textColor: 'wine' } },
+    { name: 'Sinh nhật bé trai', set: { shape: 'round', tiersCount: 1, sizeIdx: 2, coat: 'whip', tiers: [{ color: 'blue', effect: 'ombre', color2: 'white', border: 'drip' }], flowerType: 'none', fruits: ['blueberry'], fruitLayout: 'ring', acc: ['dino', 'car', 'sprinkle'], msg: 'Happy Birthday', subMsg: 'Bé Bin 3 tuổi', textPos: 'front', textFont: 'cute', textColor: 'choco' } },
+    { name: 'Trái tim bé gái', set: { shape: 'heart', tiersCount: 1, sizeIdx: 2, coat: 'whip', tiers: [{ color: 'pink', border: 'ruffle' }], flowerType: 'butter', flowerLayout: 'crescent', flowerColor: 'white', fruits: ['strawberry'], acc: ['crown', 'macaron'], msg: 'Bé Na', subMsg: 'Tròn 1 tuổi', textPos: 'top', textFont: 'cute', textColor: 'wine' } },
+    { name: 'Trái cây tươi', set: { shape: 'round', tiersCount: 1, sizeIdx: 2, coat: 'seminaked', sponge: 'chiffon', tiers: [{ color: 'white', border: 'none' }], flowerType: 'none', fruits: ['strawberry', 'blueberry', 'grape', 'mango'], fruitLayout: 'pile', acc: ['plaque'], plaqueText: 'Happy Birthday', msg: '', subMsg: '', textPos: 'front' } },
     { name: 'Tối giản Hàn Quốc', set: { shape: 'square', tiersCount: 1, sizeIdx: 0, coat: 'whip', tiers: [{ color: 'peach', border: 'none', effect: 'smooth' }], flowerType: 'none', fruits: [], acc: [], msg: 'Happy day', subMsg: 'love you', textPos: 'top', textFont: 'script', textColor: 'choco' } },
-    { name: 'Bánh số tuổi', set: { shape: 'number', digits: '18', sizeIdx: 2, coat: 'whip', tiers: [{ color: 'white', border: 'pearl' }], flowerType: 'butter', flowerColor: 'pink', fruits: ['strawberry', 'blueberry'], acc: ['macaron'], msg: 'Chúc mừng sinh nhật', subMsg: '', textPos: 'board', textFont: 'script', textColor: 'wine' } },
-    { name: 'Hoa hồng tươi & baby', set: { shape: 'round', tiersCount: 1, sizeIdx: 1, coat: 'whip', tiers: [{ color: 'white', effect: 'comb', border: 'pearl' }], flowerType: 'fresh', flowerLayout: 'crescent', flowerColor: 'red', fruits: [], acc: [], msg: '', subMsg: '', textPos: 'front' } }
+    { name: 'Bánh số tuổi', set: { shape: 'number', digits: '18', sizeIdx: 4, coat: 'whip', tiers: [{ color: 'white', border: 'pearl' }], flowerType: 'butter', flowerColor: 'pink', fruits: ['strawberry', 'blueberry'], acc: ['macaron'], msg: 'Chúc mừng sinh nhật', subMsg: '', textPos: 'board', textFont: 'script', textColor: 'wine' } },
+    { name: 'Hoa hồng tươi & baby', set: { shape: 'round', tiersCount: 1, sizeIdx: 2, coat: 'whip', tiers: [{ color: 'white', effect: 'comb', border: 'pearl' }], flowerType: 'fresh', flowerLayout: 'crescent', flowerColor: 'red', fruits: [], acc: [], msg: '', subMsg: '', textPos: 'front' } }
   ],
   slots: ['08:00 – 11:00', '11:00 – 14:00', '14:00 – 17:00', '17:00 – 20:00']
 };
@@ -1290,7 +1320,7 @@ const SINGLE = (sh) => !!(pick(C.shapes, sh).single);
 const defaultTier = (color, border) => ({ color: color || 'white', effect: 'smooth', color2: 'pink', border: border || 'shell' });
 const BASE = {
   mode: 'custom', step: 1, activeTier: 0,
-  shape: 'round', digits: '18', tiersCount: 1, sizeIdx: 1, sponge: C.sponges[0].id, flavor: C.flavors[0].name, coat: 'whip',
+  shape: 'round', digits: '18', tiersCount: 1, sizeIdx: 2, sponge: C.sponges[0].id, flavor: C.flavors[0].name, coat: 'whip',
   tiers: [defaultTier('white', 'shell'), defaultTier('ivory', 'pearl'), defaultTier('white', 'pearl')],
   flowerType: 'butter', flowerLayout: 'crescent', flowerColor: 'red', fruits: ['strawberry'], fruitLayout: 'ring',
   acc: [], micaText: 'Happy Birthday', plaqueText: 'Happy Birthday', photo: '',
@@ -1326,7 +1356,14 @@ function extrasOf(st) {
 function calcPrice() {
   if (S.mode === 'ready') { const r = C.readyCakes.find((x) => x.id === S.readyId); if (r && r.range) return null; return C.sizes[S.sizeIdx].price + (r ? r.extra || 0 : 0); }
   const ex = extrasOf(S); if (ex.some((x) => x === null)) return null;
-  return C.sizes[S.sizeIdx].price + (C.tierExtra[SINGLE(S.shape) ? 1 : S.tiersCount] || 0) + ex.reduce((a, b) => a + b, 0);
+  if (!SINGLE(S.shape) && S.tiersCount > 1) return null;   // nhiều tầng: tiệm báo giá theo kích thước
+  return C.sizes[S.sizeIdx].price + ex.reduce((a, b) => a + b, 0);
+}
+const multiTier = () => S.mode === 'custom' && !SINGLE(S.shape) && S.tiersCount > 1;
+function priceText() {
+  if (S.mode === 'ready') { const r = C.readyCakes.find((x) => x.id === S.readyId) || {}; return r.range ? rangeTxt(r.range) : money(calcPrice()); }
+  if (multiTier()) { const ex = extrasOf(S), sum = ex.reduce((a, b) => a + (b || 0), 0), tp = (C.tierPrice || {})[S.tiersCount]; return (tp ? rangeTxt(tp) : 'Tiệm báo giá') + (sum ? ' + ' + money(sum) + ' trang trí' : ''); }
+  const p = calcPrice(); return p == null ? 'Tiệm báo giá' : money(p);
 }
 function tierCm(i) { const D = C.sizes[S.sizeIdx].cm; return Math.max(10, D - i * (D >= 24 ? 6 : 4)); }
 function specRows() {
@@ -1344,7 +1381,7 @@ function specRows() {
     ['Hoa', fl],
     ['Trái cây', S.fruits.length ? S.fruits.map((id) => nm(C.fruits, id)).join(', ') + ' (' + nm(C.fruitLayouts, S.fruitLayout).toLowerCase() + ')' : 'Không'],
     ['Phụ kiện', acc || 'Không'],
-    ['Tạm tính', calcPrice() == null ? 'Tiệm báo giá' : money(calcPrice())]
+    ['Tạm tính', priceText() + (multiTier() ? ' (tùy kích thước)' : '')]
   ];
 }
 function updatePreview() {
@@ -1376,7 +1413,7 @@ const priceTag = (x) => (x.extra === null ? ' <small>báo giá</small>' : x.extr
 const chips = (arr, key, val, multi) => '<div class="chips">' + arr.map((x) => { const on = multi ? val.includes(x.id) : val === x.id; return '<button class="chip" type="button" data-' + key + '="' + esc(x.id) + '" aria-pressed="' + on + '"' + (x.note ? ' title="' + esc(x.note) + '"' : '') + '>' + (multi ? (on ? '✓ ' : '+ ') : '') + esc(x.name) + priceTag(x) + '</button>'; }).join('') + '</div>';
 const swatches = (arr, key, val) => '<div class="chips">' + arr.map((c) => '<button class="swatch" type="button" data-' + key + '="' + c.id + '" aria-pressed="' + (val === c.id) + '"><i style="background:' + c.hex + '"></i>' + esc(c.name) + '</button>').join('') + '</div>';
 const noteOf = (arr, id) => { const x = arr.find((y) => y.id === id); return x && x.note ? '<p class="muted" style="font-size:14px">' + esc(x.note) + '</p>' : ''; };
-function sizeOpts() { return '<fieldset><legend>Kích thước ' + (S.tiersCount > 1 && S.mode === 'custom' && !SINGLE(S.shape) ? '(tầng đáy)' : '') + '</legend><div class="opts">' + C.sizes.map((s, i) => '<button class="opt" type="button" data-size="' + i + '" aria-pressed="' + (S.sizeIdx === i) + '"><b>' + esc(s.label) + '</b> · ' + esc(s.guests) + '<br><span class="muted" style="font-size:13px">' + money(s.price) + '</span></button>').join('') + '</div></fieldset>'; }
+function sizeOpts() { return '<fieldset><legend>Kích thước ' + (S.tiersCount > 1 && S.mode === 'custom' && !SINGLE(S.shape) ? '(tầng đáy)' : '') + '</legend><div class="opts">' + C.sizes.map((s, i) => '<button class="opt" type="button" data-size="' + i + '" aria-pressed="' + (S.sizeIdx === i) + '"><b>' + esc(s.label) + '</b> · ' + esc(s.guests) + (multiTier() ? '' : '<br><span class="muted" style="font-size:13px">' + money(s.price) + '</span>') + '</button>').join('') + '</div></fieldset>'; }
 function flavorOpts() { return '<fieldset><legend>Vị nhân</legend><div class="chips">' + C.flavors.map((f) => '<button class="chip" type="button" data-flavor="' + esc(f.name) + '" aria-pressed="' + (S.flavor === f.name) + '"><i style="width:14px;height:14px;border-radius:50%;background:' + f.color + ';border:1px solid rgba(0,0,0,.2)"></i>' + esc(f.name) + '</button>').join('') + '</div></fieldset>'; }
 function dateOpts() { return '<div class="opts"><label class="f">Ngày nhận bánh<input class="in" id="cDate" type="date" min="' + today() + '" value="' + esc(S.date) + '"></label><label class="f">Khung giờ<select class="in" id="cSlot">' + C.slots.map((s) => '<option' + (S.slot === s ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></label></div><div id="cLead">' + leadHint(S.date) + '</div>'; }
 const nav = (b, f, label) => '<div style="display:flex;gap:8px">' + (b ? '<button class="btn btn-o" type="button" data-go="' + b + '">← Quay lại</button>' : '') + '<button class="btn btn-p" type="button" data-go="' + f + '" style="flex:1">' + label + '</button></div>';
@@ -1398,7 +1435,7 @@ function renderStep() {
     h = '<div class="form"><fieldset><legend>Bắt đầu nhanh từ mẫu gợi ý</legend><div class="presets">' + C.presets.map((p, i) => '<button class="preset" type="button" data-preset="' + i + '">' + cakeSVG(Object.assign(designOf(withPreset(BASE, p)), { uid: 'p' + i, dims: false, msg: '', sub: '' })).replace('<svg ', '<svg aria-hidden="true" ') + esc(p.name) + '</button>').join('') + '</div></fieldset>' +
       '<fieldset><legend>Hình dáng</legend>' + chips(C.shapes, 'shape', S.shape) + (single ? '<p class="muted" style="font-size:14px">Dáng này làm 1 tầng.</p>' : '') + '</fieldset>' +
       (S.shape === 'number' ? '<label class="f">Chữ số / chữ cái (tối đa 3 ký tự)<input class="in" id="cDigits" maxlength="3" value="' + esc(S.digits) + '"></label>' : '') +
-      (single ? '' : '<fieldset><legend>Số tầng</legend><div class="opts" style="grid-template-columns:repeat(3,minmax(0,1fr))">' + [1, 2, 3].map((n) => '<button class="opt" type="button" data-tiers="' + n + '" aria-pressed="' + (S.tiersCount === n) + '">' + n + ' tầng' + (C.tierExtra[n] ? '<br><span class="muted" style="font-size:13px">+' + money(C.tierExtra[n]) + '</span>' : '') + '</button>').join('') + '</div></fieldset>') +
+      (single ? '' : '<fieldset><legend>Số tầng</legend><div class="opts" style="grid-template-columns:repeat(3,minmax(0,1fr))">' + [1, 2, 3].map((n) => '<button class="opt" type="button" data-tiers="' + n + '" aria-pressed="' + (S.tiersCount === n) + '">' + n + ' tầng' + '<br><span class="muted" style="font-size:13px">' + (n > 1 && C.tierPrice && C.tierPrice[n] ? rangeTxt(C.tierPrice[n]) : 'Giá theo size') + '</span>' + '</button>').join('') + '</div></fieldset>') +
       sizeOpts() +
       '<fieldset><legend>Cốt bánh (bên trong)</legend>' + chips(C.sponges, 'sponge', S.sponge) + noteOf(C.sponges, S.sponge) + '</fieldset>' + flavorOpts() +
       '<div class="m-only mini-m"><div id="mSec"></div><span class="prev-note">Mặt cắt bánh</span></div>' +
@@ -1434,7 +1471,7 @@ function renderStep() {
       '<fieldset><legend>Kiểu chữ</legend><div class="opts">' + C.textFonts.map((f) => '<button class="opt" type="button" data-tfont="' + f.id + '" aria-pressed="' + (S.textFont === f.id) + '" style="font-family:' + esc(f.css) + ';font-size:17px">' + esc(f.name) + '</button>').join('') + '</div></fieldset>' +
       '<fieldset><legend>Màu chữ</legend>' + swatches(C.textColors, 'txcol', S.textColor) + '</fieldset>' + dateOpts() +
       '<label class="confirm-box' + (S.confirmed ? ' checked' : '') + '"><input type="checkbox" id="cConfirm"' + (S.confirmed ? ' checked' : '') + '><span><b>Chốt mẫu:</b> Tôi đã kiểm tra hình dáng, số tầng, kích thước, kem, màu, viền, trang trí và chữ trên bản phác thảo. Tôi hiểu hoa, trái cây, tượng là đồ thật nên chi tiết có thể khác nhẹ, và tiệm sẽ gọi xác nhận trước khi làm.</span></label>' +
-      '<p class="err" id="cErr" hidden></p><div style="display:flex;gap:8px"><button class="btn btn-o" type="button" data-go="3">← Quay lại</button><button class="btn btn-p" type="button" id="btnAddCake" style="flex:1"' + (S.confirmed ? '' : ' disabled') + '>Thêm vào giỏ · ' + (calcPrice() == null ? 'Báo giá' : money(calcPrice())) + '</button></div></div>';
+      '<p class="err" id="cErr" hidden></p><div style="display:flex;gap:8px"><button class="btn btn-o" type="button" data-go="3">← Quay lại</button><button class="btn btn-p" type="button" id="btnAddCake" style="flex:1"' + (S.confirmed ? '' : ' disabled') + '>Thêm vào giỏ · ' + priceText() + '</button></div></div>';
   }
   $('#cakeBody').innerHTML = h;
   fixImgs($('#cakeBody'));
@@ -1525,7 +1562,7 @@ function addCake() {
   const d = designOf(S), fullMsg = [S.msg.trim(), S.subMsg.trim()].filter(Boolean).join(' / ');
   const detail = '[ĐÃ CHỐT BẢN PHÁC THẢO] ' + specRows().filter((x) => x[0] !== 'Tạm tính').map((x) => x[0] + ': ' + x[1]).join(' · ') +
     (fullMsg ? ' · Chữ (' + nm(C.textPos, d.pos) + ', ' + getF(S.textFont).name + ', ' + getTC(S.textColor).name + '): "' + fullMsg + '"' : '') +
-    (S.note.trim() ? ' · Mô tả: ' + S.note.trim() : '') + (S.acc.includes('photo') ? ' · Ảnh in giấy gạo (gửi qua Zalo)' : '') + (S.ref ? ' · Có ảnh mẫu riêng (gửi qua Zalo)' : '') + ' · ' + when;
+    (S.note.trim() ? ' · Mô tả: ' + S.note.trim() : '') + (S.acc.includes('photo') ? ' · Ảnh in giấy gạo (gửi qua Zalo)' : '') + (S.ref ? ' · Có ảnh mẫu riêng (gửi qua Zalo)' : '') + ' · ' + when + (multiTier() ? ' · Giá ' + priceText() + ', tiệm báo theo kích thước' : '');
   const item = { key: 'cake-' + Date.now(), name: 'Bánh kem tự thiết kế (' + nm(C.shapes, S.shape).toLowerCase() + ', ' + (SINGLE(S.shape) ? 1 : S.tiersCount) + ' tầng)', detail, price: calcPrice(), img: '', design: Object.assign({}, d, { photo: '' }), date: S.date };
   if (S.ref) refImages[item.key] = S.ref;
   if (S.acc.includes('photo') && S.photo) photoImages[item.key] = S.photo;
@@ -1830,6 +1867,24 @@ const NOTE_ICONS = {cal: '<svg width="20" height="20" viewBox="0 0 24 24" fill="
 const leadHint = (d) => d && d === today()
   ? '<p class="hint warn">Nhận trong hôm nay: vui lòng gọi ' + esc(C.shop.phone) + ' để tiệm xác nhận (sớm nhất 3 tiếng).</p>'
   : '<p class="hint">Nên đặt trước 1 ngày. Cần gấp trong ngày, gọi ' + esc(C.shop.phone) + '.</p>';
+
+/* ẢNH CHỦ ĐẠO: tự chuyển các kiểu bánh */
+(() => {
+  const list = (C.heroSlides || []).filter((x) => x && x.img); if (list.length < 2) return;
+  const box = $('#heroSlides'), cap = $('#heroCap'), dots = $('#heroDots');
+  box.innerHTML = list.map((x, i) => '<img' + (i ? ' loading="lazy"' : ' class="on" fetchpriority="high"') + ' src="' + esc(x.img) + '" alt="' + esc(x.cap || 'Bánh của Thảo Bánh Kem') + '">').join('');
+  dots.innerHTML = list.map((_, i) => '<i class="' + (i ? '' : 'on') + '"></i>').join('');
+  cap.textContent = list[0].cap || '';
+  const imgs = box.querySelectorAll('img'), ds = dots.querySelectorAll('i'); let k = 0, t = null;
+  const go = (n) => { imgs[k].classList.remove('on'); ds[k].classList.remove('on'); k = (n + list.length) % list.length; imgs[k].classList.add('on'); ds[k].classList.add('on'); cap.style.opacity = 0; setTimeout(() => { cap.textContent = list[k].cap || ''; cap.style.opacity = 1; }, 300); };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = () => { if (!reduce && !t) t = setInterval(() => go(k + 1), 3800); };
+  const stop = () => { clearInterval(t); t = null; };
+  document.addEventListener('visibilitychange', () => { document.hidden ? stop() : start(); });
+  let x0 = null; box.parentNode.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.parentNode.addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { stop(); go(k + (dx < 0 ? 1 : -1)); start(); } x0 = null; });
+  start();
+})();
 renderTabs(); renderGrid(); renderBox(); renderStep(); saveCart(); fixImgs(document);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => updatePreview());
 }
